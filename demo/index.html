@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ctext x=%2216%22 y=%2225%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2226%22 fill=%22%23592A2E%22%3ER%3C/text%3E%3C/svg%3E">
+<title>Reviewing and Verifying Theoretical Research for Better Scientific Discovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200..800;1,200..800&family=Source+Serif+4:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1c1d;overflow:hidden;font-family:'IBM Plex Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+h1,h2,h3{font-weight:600}
+hr{margin:0;border:0}
+a{color:inherit}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.contour{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide.active .rise{animation:rise .6s ease-out both}
+.d1{animation-delay:.1s!important}.d2{animation-delay:.25s!important}.d3{animation-delay:.4s!important}.d4{animation-delay:.55s!important}.d5{animation-delay:.7s!important}
+@media (prefers-reduced-motion:reduce){.slide.active .rise{animation:none}.slide{transition:none}}
+/* controls */
+#ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;background:rgba(28,28,29,.82);border:1px solid rgba(255,255,255,.12);border-radius:999px;backdrop-filter:blur(8px);opacity:0;transition:opacity .3s;z-index:10}
+body.show-ui #ui,#ui:focus-within{opacity:1}
+#ui button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;color:#f3f2f1}
+#ui button:hover{background:rgba(255,255,255,.12)}
+#ui button:focus-visible{outline:2px solid #c9a0a4}
+#ui svg{width:18px;height:18px}
+#count{font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbc6c6;min-width:54px;text-align:center}
+#progress{position:fixed;left:0;top:0;height:3px;background:#592A2E;transition:width .4s ease;z-index:10}
+#notes{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);width:min(900px,92vw);max-height:40vh;overflow:auto;padding:18px 22px;background:rgba(28,28,29,.92);color:#f3f2f1;border:1px solid rgba(255,255,255,.14);border-radius:12px;font:15px/1.55 'IBM Plex Sans',sans-serif;white-space:pre-line;display:none;z-index:10}
+#notes.on{display:block}
+#notes b{display:block;font:500 11px 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#c9a0a4;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<main id="viewport"><div id="stage">
+<section class="slide" id="cover" aria-label="Slide 1 of 8" data-notes="Hello and welcome. In this video, we introduce a new approach to reviewing and verifying theoretical research." style="background:#f3f2f1">
+  <canvas class="contour" data-seed="23" data-t="8"></canvas>
+  <div style="position:absolute; top:72px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#545052">ProReview · LeanNexus</p>
+  </div>
+  <div style="position:absolute; top:300px; left:128px; width:1500px; display:flex; flex-direction:column; gap:40px">
+    <div style="display:flex; flex-direction:row; align-items:center; gap:18px">
+<hr style="width:44px; border-top:2px solid #592A2E">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:#545052">A new approach</p>
+</div>
+    <h1 class="rise d1" style="font-family:Newsreader, Georgia, serif; font-size:116px; font-weight:300; line-height:1.04; letter-spacing:-3.2px; color:#1c1c1d"><span style="color:#592a2e"><i>Reviewing and Verifying</i></span> Theoretical Research for <span style="color:#592a2e"><i>Better Scientific Discovery</i></span></h1>
+  </div>
+</section>
+<section class="slide" id="questions" aria-label="Slide 2 of 8" data-notes="Meaningful scientific discovery involves three fundamental questions: Why, What, and How. &quot;Why&quot; addresses the significance of the research problem. &quot;What&quot; defines the problem and its scientific contributions. &quot;How&quot; concerns the methodology and the correctness of the underlying arguments.
+Recent advances in AI for mathematics have largely focused on the &quot;How.&quot; However, for AI to conduct meaningful scientific research, it must also understand the &quot;Why&quot; and &quot;What&quot;—knowledge that currently comes primarily from experienced human researchers." style="display:flex; flex-direction:column; justify-content:space-between; padding:190px 128px 150px; background:#fdfcfb">
+  <div style="position:absolute; top:52px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid #cbc6c6">
+    <p style="font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; font-style:italic; line-height:1; color:#592a2e">Reviewing and Verifying Theoretical Research</p>
+  </div>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:56px; font-weight:600; line-height:1.12; letter-spacing:-0.5px; color:#1c1c1d">Three Questions Behind Meaningful Discovery</h2>
+  <div style="display:flex; flex-direction:row">
+    <div class="rise d1" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 56px 8px 0px; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:96px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">Why</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.5; color:#545052">The significance of the research problem.</p>
+    </div>
+    <div class="rise d2" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 56px 8px 56px; border-left:1px solid #cbc6c6; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:96px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">What</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.5; color:#545052">The problem and its scientific contributions.</p>
+    </div>
+    <div class="rise d3" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 56px 8px 56px; border-left:1px solid #cbc6c6; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:96px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">How</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.5; color:#545052">The methodology and the correctness of the arguments.</p>
+    </div>
+  </div>
+  <p class="rise d4" style="font-family:'Source Serif 4', Georgia, serif; font-size:34px; line-height:1.4; color:#1c1c1d; padding-top:40px; border-top:1px solid #cbc6c6">AI for mathematics has focused on the <i>How</i>. Meaningful research also needs the <span style="color:#592a2e"><i>Why</i> and <i>What</i></span>, which today come from experienced researchers.</p>
+  <div style="position:absolute; bottom:48px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#6f696a">RigorisAI</p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">02</p>
+  </div>
+</section>
+<section class="slide" id="tools" aria-label="Slide 3 of 8" data-notes="With this motivation, we introduce two complementary tools. First, ProReview, an AI-assisted platform designed to make scientific peer review faster and more efficient. Second, LeanNexus, an interactive formalization platform that helps researchers understand and verify mathematical arguments." style="display:flex; flex-direction:column; justify-content:space-between; padding:190px 128px 150px; background:#fdfcfb">
+  <div style="position:absolute; top:52px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid #cbc6c6">
+    <p style="font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; font-style:italic; line-height:1; color:#592a2e">Reviewing and Verifying Theoretical Research</p>
+  </div>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:56px; font-weight:600; line-height:1.12; letter-spacing:-0.5px; color:#1c1c1d">Two Complementary Tools</h2>
+  <div style="display:flex; flex-direction:row">
+    <div class="rise d1" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 56px 8px 0px; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:88px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">ProReview</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.5; color:#545052">An AI-assisted platform that makes scientific peer review faster and more efficient.</p>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">proreview.leannexus.ai</p>
+    </div>
+    <div class="rise d2" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 56px 8px 56px; border-left:1px solid #cbc6c6; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:88px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">LeanNexus</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; line-height:1.5; color:#545052">An interactive formalization platform that helps researchers understand and verify mathematical arguments.</p>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">atlas.leannexus.ai</p>
+    </div>
+  </div>
+  <p class="rise d4" style="font-family:'Source Serif 4', Georgia, serif; font-size:34px; line-height:1.4; color:#1c1c1d; padding-top:40px; border-top:1px solid #cbc6c6">Together, they bridge <span style="color:#592a2e"><i>scientific understanding</i></span> and <span style="color:#592a2e"><i>technical verification</i></span>.</p>
+  <div style="position:absolute; bottom:48px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#6f696a">RigorisAI</p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">03</p>
+  </div>
+</section>
+<section class="slide" id="screening" aria-label="Slide 4 of 8" data-notes="For ProReview. It support a few features that are needed for editors in the screening page. That is, they need to make fair and efficient editorial decision due to the gradually increasing volume of manuscripts.
+For instance, for understanding the manuscript quickly it supports different layouts for screening questions, such that you can understand the manuscript without looking at the paper that much. Also it supports AI-assisted interactive reading so you can ask questions regarding to a specific part inside the pdf.
+It also have other handy features such as suggesting referees and AI-assisted drafting for decision letters." style="display:flex; flex-direction:column; justify-content:space-between; padding:190px 128px 150px; background:#fdfcfb">
+  <div style="position:absolute; top:52px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid #cbc6c6">
+    <p style="font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; font-style:italic; line-height:1; color:#592a2e">Reviewing and Verifying Theoretical Research</p>
+  </div>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:56px; font-weight:600; line-height:1.12; letter-spacing:-0.5px; color:#1c1c1d">ProReview: Screening for Fair and Efficient Decisions</h2>
+  <div style="display:flex; flex-direction:row">
+    <div class="rise d1" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 48px 8px 0px; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:56px; font-weight:400; font-style:italic; line-height:1.05; color:#592a2e">Screening layouts</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#545052">Different layouts for screening questions, so editors understand a manuscript without relying on the full paper.</p>
+    </div>
+    <div class="rise d2" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 48px 8px 48px; border-left:1px solid #cbc6c6; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:56px; font-weight:400; font-style:italic; line-height:1.05; color:#592a2e">Interactive reading</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#545052">AI-assisted reading: ask questions about a specific part of the PDF.</p>
+    </div>
+    <div class="rise d3" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 48px 8px 48px; border-left:1px solid #cbc6c6; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:56px; font-weight:400; font-style:italic; line-height:1.05; color:#592a2e">Referee suggestions</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#545052">Suggested referees for each manuscript.</p>
+    </div>
+    <div class="rise d4" style="flex:1; display:flex; flex-direction:column; gap:28px; padding:8px 48px 8px 48px; border-left:1px solid #cbc6c6; ">
+      <h3 style="font-family:Newsreader, Georgia, serif; font-size:56px; font-weight:400; font-style:italic; line-height:1.05; color:#592a2e">Decision letters</h3>
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.5; color:#545052">AI-assisted drafting of decision letters.</p>
+    </div>
+  </div>
+  <p class="rise d5" style="font-family:'Source Serif 4', Georgia, serif; font-size:34px; line-height:1.4; color:#1c1c1d; padding-top:40px; border-top:1px solid #cbc6c6">Built for editors facing a <span style="color:#592a2e"><i>gradually increasing volume</i></span> of manuscripts.</p>
+  <div style="position:absolute; bottom:48px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#6f696a">RigorisAI</p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">04</p>
+  </div>
+</section>
+<section class="slide" id="review" aria-label="Slide 5 of 8" data-notes="Moreover, we understand that peer-review has its lifecircle. It is not just about editor understanding the manuscript, but also about the collective understanding of the manuscript among authors, referees, and editors.
+Henceforth, our pipeline support other features such as summary of the review process so they can clearly visualize the improvements among different versions, what has been accomplished, and what hasn&#x27;t. This helps referees reach a faster consensus." style="display:flex; flex-direction:column; justify-content:space-between; padding:160px 128px 140px; background:#fdfcfb">
+  <div style="position:absolute; top:52px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid #cbc6c6">
+    <p style="font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; font-style:italic; line-height:1; color:#592a2e">Reviewing and Verifying Theoretical Research</p>
+  </div>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:56px; font-weight:600; line-height:1.12; letter-spacing:-0.5px; color:#1c1c1d">The Review Lifecycle: A Collective Understanding</h2>
+  <div style="display:flex; flex-direction:row; align-items:center; gap:96px">
+    <div class="rise d1" style="position:relative; width:900px; height:560px; flex:none">
+      <svg aria-label="Editors, referees and authors around ProReview, linked in a cycle: exchange, reach consensus, improve" width="900" height="560" viewBox="0 0 900 560" style="position:absolute; left:0; top:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#592A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#8F898A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="M450.0 196.0L450.0 148.0" stroke="#8F898A" stroke-width="2" stroke-linecap="round" marker-start="url(#ag)" marker-end="url(#ag)"/><path d="M524.5 325.0L566.0 349.0" stroke="#8F898A" stroke-width="2" stroke-linecap="round" marker-start="url(#ag)" marker-end="url(#ag)"/><path d="M375.5 325.0L334.0 349.0" stroke="#8F898A" stroke-width="2" stroke-linecap="round" marker-start="url(#ag)" marker-end="url(#ag)"/><path d="M535.4 90.2A210 210 0 0 1 658.8 304.0" fill="none" stroke="#592A2E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><path d="M573.4 451.9A210 210 0 0 1 326.6 451.9" fill="none" stroke="#592A2E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><path d="M241.2 304.0A210 210 0 0 1 364.6 90.2" fill="none" stroke="#592A2E" stroke-width="2.4" stroke-linecap="round" marker-end="url(#ah)"/><circle cx="450" cy="282.0" r="74" fill="#592A2E"/><circle cx="450.0" cy="72.0" r="64" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="631.9" cy="387.0" r="64" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="268.1" cy="387.0" r="64" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/></svg>
+      <p style="position:absolute; left:380px; top:57px; width:140px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1; color:#1c1c1d">Editors</p><p style="position:absolute; left:562px; top:372px; width:140px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1; color:#1c1c1d">Referees</p><p style="position:absolute; left:198px; top:372px; width:140px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1; color:#1c1c1d">Authors</p><p style="position:absolute; left:370px; top:267px; width:160px; text-align:center; font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; line-height:1.1; color:#f3f2f1">ProReview</p><p style="position:absolute; left:650px; top:149px; width:240px; text-align:left; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e">Exchange</p><p style="position:absolute; left:250px; top:510px; width:400px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e">Reach consensus</p><p style="position:absolute; left:10px; top:149px; width:240px; text-align:right; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e">Improve</p>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; padding-left:56px; border-left:1px solid #cbc6c6">
+      <div class="rise d2" style="display:flex; flex-direction:column; gap:10px; padding:0px 0 28px; ">
+        <h3 style="font-family:Newsreader, Georgia, serif; font-size:48px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">Improvements</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.45; color:#545052">How the manuscript changed across versions.</p>
+      </div>
+      <div class="rise d3" style="display:flex; flex-direction:column; gap:10px; padding:28px 0 28px; border-top:1px solid #cbc6c6; ">
+        <h3 style="font-family:Newsreader, Georgia, serif; font-size:48px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">Accomplished</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.45; color:#545052">Which review points have been addressed.</p>
+      </div>
+      <div class="rise d4" style="display:flex; flex-direction:column; gap:10px; padding:28px 0 28px; border-top:1px solid #cbc6c6; ">
+        <h3 style="font-family:Newsreader, Georgia, serif; font-size:48px; font-weight:400; font-style:italic; line-height:1; color:#592a2e">Outstanding</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.45; color:#545052">What has not been addressed yet.</p>
+      </div>
+    </div>
+  </div>
+  <p class="rise d5" style="font-family:'Source Serif 4', Georgia, serif; font-size:34px; line-height:1.4; color:#1c1c1d; padding-top:36px; border-top:1px solid #cbc6c6">One platform where <span style="color:#592a2e"><i>authors, referees, and editors</i></span> exchange ideas, reach consensus, and improve.</p>
+  <div style="position:absolute; bottom:48px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#6f696a">RigorisAI</p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">05</p>
+  </div>
+</section>
+<section class="slide" id="leannexus" aria-label="Slide 6 of 8" data-notes="Lastly, let us introduce LeanNexus, our mathematical formalization and verification engine.
+Recent advances in AI have enabled increasingly sophisticated mathematical formalization. LeanNexus aims to automatically transform mathematical manuscripts into interpretable, Lean-based graphs that represent the structure and correctness of mathematical arguments.
+This process involves multiple steps, including interpreting mathematical statements, understanding their logical relationships, identifying dependencies, translating arguments into Lean, and verifying the resulting code." style="display:flex; flex-direction:column; justify-content:space-between; padding:180px 128px 150px; background:#fdfcfb">
+  <div style="position:absolute; top:52px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid #cbc6c6">
+    <p style="font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; font-style:italic; line-height:1; color:#592a2e">Reviewing and Verifying Theoretical Research</p>
+  </div>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:56px; font-weight:600; line-height:1.12; letter-spacing:-0.5px; color:#1c1c1d">LeanNexus: From Manuscript to Verified Lean Graph</h2>
+  <div class="rise d1" style="position:relative; width:1664px; height:390px; flex:none">
+      <svg aria-label="LeanNexus workflow: manuscript, then interpret statements, understand logical relationships, identify dependencies, translate into Lean, verify the code, producing a verified Lean graph. The first four steps use specialized AI models; the last is verification." width="1664" height="390" viewBox="0 0 1664 390" style="position:absolute; left:0; top:0"><defs><marker id="b6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#592A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="M10 80H82L114 112V222H10Z" fill="#FDFCFB" stroke="#592A2E" stroke-width="2" stroke-linejoin="round"/><path d="M82 80V112H114" fill="none" stroke="#592A2E" stroke-width="2" stroke-linejoin="round"/><path d="M28 128H96" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M28 148H72" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M28 168H96" stroke="#592A2E" stroke-width="5" stroke-linecap="round"/><path d="M28 188H72" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M28 206H96" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M138 150H230" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M366 150H480" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M616 150H730" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M866 150H980" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M1116 150H1230" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M1366 150H1434" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><circle cx="300" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="550" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="800" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="1050" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="1300" cy="150" r="56" fill="#592A2E" stroke="#592A2E" stroke-width="2"/><path d="M800 130L782 166M800 130L818 166" stroke="#592A2E" stroke-width="2.2"/><circle cx="800" cy="130" r="7" fill="#FDFCFB" stroke="#592A2E" stroke-width="2.2"/><circle cx="782" cy="166" r="7" fill="#FDFCFB" stroke="#592A2E" stroke-width="2.2"/><circle cx="818" cy="166" r="7" fill="#FDFCFB" stroke="#592A2E" stroke-width="2.2"/><path d="M1288.0 150.8l7.5 7.5l16.5 -16.5" fill="none" stroke="#F3F2F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1464 210L1494 150" stroke="#8F898A" stroke-width="2"/><path d="M1524 210L1494 150" stroke="#8F898A" stroke-width="2"/><path d="M1524 210L1614 150" stroke="#8F898A" stroke-width="2"/><path d="M1584 210L1614 150" stroke="#8F898A" stroke-width="2"/><path d="M1644 210L1614 150" stroke="#8F898A" stroke-width="2"/><path d="M1494 150L1554 90" stroke="#8F898A" stroke-width="2"/><path d="M1614 150L1554 90" stroke="#8F898A" stroke-width="2"/><circle cx="1554" cy="90" r="15" fill="#592A2E" stroke="#592A2E" stroke-width="2"/><path d="M1548.8 90.3l3.2 3.2l7.1 -7.1" fill="none" stroke="#F3F2F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1494" cy="150" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1489.9 150.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1614" cy="150" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1609.9 150.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1464" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1459.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1524" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1519.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1584" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1579.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1644" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1639.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 306V318H1106V306" fill="none" stroke="#592A2E" stroke-width="1.6"/><path d="M1244 306V318H1356V306" fill="none" stroke="#592A2E" stroke-width="1.6"/></svg>
+      <p style="position:absolute; left:240px; top:120px; width:120px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#592a2e">∀x</p><p style="position:absolute; left:490px; top:120px; width:120px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:56px; line-height:1; color:#592a2e">⇒</p><p style="position:absolute; left:990px; top:120px; width:120px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#592a2e">λ</p><p style="position:absolute; left:185px; top:226px; width:230px; text-align:center; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.3; color:#333234">Interpret statements</p><p style="position:absolute; left:435px; top:226px; width:230px; text-align:center; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.3; color:#333234">Understand logical relationships</p><p style="position:absolute; left:685px; top:226px; width:230px; text-align:center; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.3; color:#333234">Identify dependencies</p><p style="position:absolute; left:935px; top:226px; width:230px; text-align:center; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.3; color:#333234">Translate into Lean</p><p style="position:absolute; left:1185px; top:226px; width:230px; text-align:center; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.3; color:#333234">Verify the code</p><p style="position:absolute; left:0px; top:240px; width:200px; text-align:left; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1.1; color:#592a2e">Manuscript</p><p style="position:absolute; left:1454px; top:240px; width:210px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1.1; color:#592a2e">Lean graph</p><p style="position:absolute; left:244px; top:336px; width:862px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e; line-height:1">Specialized AI models</p><p style="position:absolute; left:1160px; top:336px; width:280px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e; line-height:1">Verification</p>
+  </div>
+  <p class="rise d5" style="font-family:'Source Serif 4', Georgia, serif; font-size:34px; line-height:1.4; color:#1c1c1d; padding-top:36px; border-top:1px solid #cbc6c6">Each step requires <span style="color:#592a2e"><i>different capabilities</i></span>, so each has its own specialized model or verification procedure.</p>
+  <div style="position:absolute; bottom:48px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#6f696a">RigorisAI</p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">06</p>
+  </div>
+</section>
+<section class="slide" id="workflows" aria-label="Slide 7 of 8" data-notes="Each step requires different capabilities, so LeanNexus uses a customized automated workflow that combines specialized AI models and verification procedures, rather than relying on a fully agentic approach. For complex, long-context tasks, this structured design offers greater predictability and consistency.
+Our goal is not simply to formalize mathematical proofs, but to make mathematical reasoning more interpretable and accessible, supporting better scientific discovery." style="display:flex; flex-direction:column; justify-content:space-between; padding:180px 128px 150px; background:#fdfcfb">
+  <div style="position:absolute; top:52px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; padding:0 0 18px; border-bottom:1px solid #cbc6c6">
+    <p style="font-family:'Source Serif 4', Georgia, serif; font-size:26px; font-weight:600; font-style:italic; line-height:1; color:#592a2e">Reviewing and Verifying Theoretical Research</p>
+  </div>
+  <h2 style="font-family:'Source Serif 4', Georgia, serif; font-size:56px; font-weight:600; line-height:1.12; letter-spacing:-0.5px; color:#1c1c1d">LeanNexus: A Structured Workflow, Not a Fully Agentic Approach</h2>
+  <div class="rise d1" style="position:relative; width:1664px; height:440px; flex:none">
+      <svg aria-label="Comparison: a fully agentic approach takes a winding, unpredictable path; the LeanNexus structured workflow takes a straight path through five checked steps." width="1664" height="300" viewBox="0 0 1664 300" style="position:absolute; left:0; top:0"><path d="M40 150C160 0 300 280 220 190S100 60 340 70S510 300 420 240S370 30 560 90S704 220 744 150" fill="none" stroke="#8F898A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="40" cy="150" r="12" fill="#FDFCFB" stroke="#8F898A" stroke-width="2.4"/><circle cx="744" cy="150" r="12" fill="#8F898A"/><path d="M832 20V280" stroke="#CBC6C6" stroke-width="1"/><path d="M920 150H1624" stroke="#592A2E" stroke-width="2.4"/><circle cx="990" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M982.8 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1131" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1123.6 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1272" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1264.4 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1413" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1405.2 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1554" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1546.0 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="920" cy="150" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2.4"/><circle cx="1624" cy="150" r="12" fill="#592A2E"/></svg>
+      <p style="position:absolute; left:40px; top:290px; width:704px; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#6f696a">Fully agentic</p><p style="position:absolute; left:40px; top:360px; width:704px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.4; color:#545052">One agent decides each next step on its own.</p><p style="position:absolute; left:920px; top:290px; width:704px; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#592a2e">Structured workflow</p><p style="position:absolute; left:920px; top:360px; width:704px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.4; color:#545052">Fixed steps and checks: more predictable and consistent on complex, long-context tasks.</p>
+  </div>
+  <p class="rise d5" style="font-family:'Source Serif 4', Georgia, serif; font-size:34px; line-height:1.4; color:#1c1c1d; padding-top:36px; border-top:1px solid #cbc6c6">Our goal: make mathematical reasoning more <span style="color:#592a2e"><i>interpretable and accessible</i></span>, supporting better scientific discovery.</p>
+  <div style="position:absolute; bottom:48px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#6f696a">RigorisAI</p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6f696a">07</p>
+  </div>
+</section>
+<section class="slide" id="closing" aria-label="Slide 8 of 8" data-notes="Together, these tools aim to bridge scientific understanding and technical verification, supporting more meaningful scientific discovery in the age of AI." style="background:#f3f2f1">
+  <canvas class="contour" data-seed="23" data-t="8"></canvas>
+  <div style="position:absolute; top:72px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#545052">ProReview · LeanNexus</p>
+  </div>
+  <div style="position:absolute; top:300px; left:128px; width:1500px; display:flex; flex-direction:column; gap:40px">
+    <div style="display:flex; flex-direction:row; align-items:center; gap:18px">
+<hr style="width:44px; border-top:2px solid #592A2E">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:#545052">Reviewing and verifying theoretical research</p>
+</div>
+    <h1 class="rise d1" style="font-family:Newsreader, Georgia, serif; font-size:116px; font-weight:300; line-height:1.04; letter-spacing:-3.2px; color:#1c1c1d">Thank you. Together, toward <span style="color:#592a2e"><i>Better Scientific Discovery</i></span></h1>
+  </div>
+  <div style="position:absolute; bottom:80px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between; border-top:1px solid #cbc6c6; padding:28px 0 0">
+    <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:28px; line-height:1.3; color:#545052">Bridging <i>scientific understanding</i> and <i>technical verification</i></p>
+    <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; letter-spacing:3px; text-transform:uppercase; color:#545052">proreview.leannexus.ai · atlas.leannexus.ai</p>
+  </div>
+</section>
+</div></main>
+<div id="notes" role="region" aria-label="Speaker notes"><b>Script</b><span id="notes-text"></span></div>
+<nav id="ui" aria-label="Slide controls">
+<button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<span id="count">1 / 8</span>
+<button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+<button id="nbtn" aria-label="Toggle script (N)" title="Script (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button id="fs" aria-label="Fullscreen (F)" title="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],N=slides.length;
+const count=document.getElementById('count'),prog=document.getElementById('progress'),notes=document.getElementById('notes'),nt=document.getElementById('notes-text');
+let cur=0,scale=1;
+function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+scale+')';contours.forEach(c=>c.size())}
+function go(i,push){i=Math.max(0,Math.min(N-1,i));
+ slides.forEach((s,k)=>{const on=k===i;s.classList.toggle('active',on);s.setAttribute('aria-hidden',on?'false':'true')});
+ cur=i;count.textContent=(i+1)+' / '+N;prog.style.width=((i+1)/N*100)+'%';nt.textContent=slides[i].dataset.notes||'';
+ const h='#'+slides[i].id;if(push!==false&&location.hash!==h)history.replaceState(null,'',h)}
+function fromHash(){const id=location.hash.slice(1),k=slides.findIndex(s=>s.id===id);go(k<0?0:k,false)}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='f'||k==='F')toggleFs();else if(k==='n'||k==='N')notes.classList.toggle('on')});
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');document.getElementById('fs').onclick=toggleFs;
+function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth*0.3?cur+1:cur-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?cur+1:cur-1);tx=null});
+let hideT;addEventListener('mousemove',()=>{document.body.classList.add('show-ui');clearTimeout(hideT);hideT=setTimeout(()=>document.body.classList.remove('show-ui'),2200)});
+addEventListener('hashchange',fromHash);
+/* contour backdrop (marching squares), ported from the RigorisAI hero */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function Contour(c){const x=c.getContext('2d'),w=1920,h=1080,seed=+c.dataset.seed,t0=+c.dataset.t,slide=c.closest('.slide');
+ const cell=Math.round(w/76),cols=Math.ceil(w/cell)+1,rows=Math.ceil(h/cell)+1,g=new Float32Array(cols*rows);let lo0=0,hi0=1,first=true;
+ function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ const r=R(seed),B=[];for(let i=0;i<7;i++)B.push({x:0.22+r()*0.82,y:r(),a:(r()<0.3?-1:1)*(0.55+r()*0.85),s:0.10+r()*0.20,vx:(r()-.5)*0.035,vy:(r()-.5)*0.03,ph:r()*6.28});
+ function size(){const d=Math.min(2,(devicePixelRatio||1)*scale);c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);if(reduce)draw(0)}
+ function pos(b,T){return[(b.x+Math.sin(T*b.vx*3.4+b.ph)*0.16)*w,(b.y+Math.cos(T*b.vy*3.4+b.ph)*0.14)*h]}
+ function field(T){const P=B.map(b=>{const p=pos(b,T);return{x:p[0],y:p[1],a:b.a,s2:Math.pow(b.s*h,2)}});
+  const mx=w*(0.72+0.14*Math.cos(T*0.11)),my=h*(0.5+0.24*Math.sin(T*0.13)),ms2=Math.pow(h*0.13,2);let k=0,lo=1e9,hi=-1e9;
+  for(let j=0;j<rows;j++){const y=j*cell;for(let i=0;i<cols;i++,k++){const X=i*cell;let v=0;for(const b of P){const dx=X-b.x,dy=y-b.y;v+=b.a/(1+(dx*dx+dy*dy)/b.s2)}
+   const dx=X-mx,dy=y-my;v+=0.85/(1+(dx*dx+dy*dy)/ms2);g[k]=v;if(v<lo)lo=v;if(v>hi)hi=v}}
+  const sp=Math.max(hi-lo,0.001),tl=lo+sp*0.06,th=hi-sp*0.10;if(first){lo0=tl;hi0=th;first=false}else{lo0+=(tl-lo0)*0.08;hi0+=(th-hi0)*0.08}}
+ function iso(L){for(let j=0;j<rows-1;j++){for(let i=0;i<cols-1;i++){const k=j*cols+i,a=g[k],b=g[k+1],cc=g[k+cols+1],d=g[k+cols];let id=0;if(a>L)id|=8;if(b>L)id|=4;if(cc>L)id|=2;if(d>L)id|=1;
+  if(id===0||id===15)continue;const x0=i*cell,y0=j*cell,x1=x0+cell,y1=y0+cell;
+  const T_=()=>[x0+((L-a)/(b-a))*cell,y0],Rg=()=>[x1,y0+((L-b)/(cc-b))*cell],B_=()=>[x0+((L-d)/(cc-d))*cell,y1],Lf=()=>[x0,y0+((L-a)/(d-a))*cell];let s;
+  switch(id){case 1:case 14:s=[Lf(),B_()];break;case 2:case 13:s=[B_(),Rg()];break;case 3:case 12:s=[Lf(),Rg()];break;case 4:case 11:s=[T_(),Rg()];break;case 6:case 9:s=[T_(),B_()];break;case 7:case 8:s=[Lf(),T_()];break;
+   case 5:{const p=Lf(),q=T_(),u=B_(),v=Rg();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.moveTo(u[0],u[1]);x.lineTo(v[0],v[1]);continue}
+   case 10:{const p=Lf(),q=B_(),u=T_(),v=Rg();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.moveTo(u[0],u[1]);x.lineTo(v[0],v[1]);continue}}
+  x.moveTo(s[0][0],s[0][1]);x.lineTo(s[1][0],s[1][1])}}}
+ function draw(now){const T=now/1000+t0;x.clearRect(0,0,w,h);field(T);const hot=(T*0.34)%11,lw=1.4;x.lineCap='round';x.lineJoin='round';
+  for(let n=0;n<11;n++){const L=lo0+(n/10)*(hi0-lo0),dd=Math.abs(n-hot),near=Math.max(0,1-dd/1.35),on=near>0.35;
+   x.beginPath();iso(L);x.strokeStyle=on?'#592A2E':'#8F898A';x.lineWidth=on?(1.2+near*0.9)*lw:lw;x.globalAlpha=on?0.45+near*0.5:0.32;x.stroke()}
+  x.strokeStyle='#8F898A';x.lineWidth=lw;B.slice(0,3).forEach(b=>{const p=pos(b,T);x.globalAlpha=0.5;x.beginPath();x.moveTo(p[0]-6*lw,p[1]);x.lineTo(p[0]+6*lw,p[1]);x.moveTo(p[0],p[1]-6*lw);x.lineTo(p[0],p[1]+6*lw);x.stroke();
+   x.globalAlpha=0.28;x.beginPath();x.arc(p[0],p[1],10*lw,0,7);x.stroke()});
+  x.globalAlpha=1;const gr=x.createRadialGradient(w*0.3,h*0.5,0,w*0.3,h*0.5,w*0.62);gr.addColorStop(0,'rgba(243,242,241,0.94)');gr.addColorStop(0.45,'rgba(243,242,241,0.66)');gr.addColorStop(0.82,'rgba(243,242,241,0)');
+  x.fillStyle=gr;x.fillRect(0,0,w,h)}
+ function loop(now){if(slide.classList.contains('active')&&!document.hidden)draw(now);requestAnimationFrame(loop)}
+ if(!reduce)requestAnimationFrame(loop);
+ return{size}}
+const contours=[...document.querySelectorAll('canvas.contour')].map(Contour);
+addEventListener('resize',fit);fit();fromHash();
+document.body.classList.add('show-ui');hideT=setTimeout(()=>document.body.classList.remove('show-ui'),2500);
+})();
+</script>
+</body>
+</html>
