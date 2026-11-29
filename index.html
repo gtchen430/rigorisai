@@ -220,6 +220,19 @@ svg.dia text{font-family:var(--sans)}
 .stk .core .b{box-shadow:0 0 0 .18cqw #fff}
 .stk .core h4{color:#fff}.stk .core p{color:#EADDDD}
 .infra{padding:1.1cqw 1.3cqw;display:flex;gap:2cqw;align-items:center;background:var(--bg2);border-left:1px solid var(--line)}
+/* product slide */
+.prow{display:grid;grid-template-columns:1.9fr 1fr;border:1px solid var(--line)}
+.pr-main{padding:1.3cqw 1.5cqw;display:flex;flex-direction:column;gap:.9cqw;border-top:3px solid var(--accent)}
+.pr-h{display:flex;flex-direction:column;gap:.3cqw}
+.pr-main h3{font-size:2.1cqw}.pr-main h3 span{font-family:var(--sans);font-weight:400;font-size:1.25cqw;color:var(--muted);margin-left:.6cqw}
+.pr-main .pipe>div{font-size:1.05cqw;padding:.6cqw .7cqw}.pr-main .pipe>span{font-size:1.05cqw}.pr-main .pipe .cn{font-size:.9cqw}
+.pr-next{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg2)}
+.pr-next>div{flex:1;padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:.35cqw;border-top:3px dashed var(--line)}
+.pr-next>div+div{border-top:1px dashed var(--line)}
+.pr-next h4{font-family:var(--serif);font-weight:600;font-size:1.65cqw;color:var(--ink)}
+.pr-next p{font-size:1.15cqw;line-height:1.4;color:var(--muted)}
+.pr-base{display:flex;gap:1.6cqw;align-items:center;padding:.9cqw 1.5cqw;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:600;font-size:1.4cqw}
+.pr-base .b{box-shadow:0 0 0 .15cqw #fff;margin-left:.2cqw;vertical-align:middle}
 /* team slide */
 .person{font-family:var(--serif);font-weight:600;font-size:2cqw;line-height:1.15;color:var(--ink)}
 .role{font-family:var(--mono);font-size:1.05cqw;color:var(--accent)}
@@ -271,6 +284,9 @@ svg.dia text{font-family:var(--sans)}
   .apps,.props{grid-template-columns:1fr}.apps>div.wide{grid-column:auto}.apps>div,.props>div{border-left:none;border-top:1px solid var(--line);padding:12px 14px}
   .stk h4{font-size:17px}.stk p{font-size:14px}.st-tag{font-size:11px}.fx .b{width:20px;height:20px;font-size:11px}
   .flow{flex-direction:column;gap:4px;padding:10px 0;font-size:12px}.infra{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px}
+  .prow{grid-template-columns:1fr}.pr-main{padding:14px}.pr-main h3{font-size:20px}.pr-main h3 span{display:block;margin:2px 0 0;font-size:13px}
+  .pr-main .pipe>div{font-size:14px;padding:8px 12px}.pr-main .pipe .cn{font-size:11px}.pr-next{border-left:none;border-top:1px solid var(--line)}.pr-next>div{padding:12px 14px}
+  .pr-next h4{font-size:17px}.pr-next p{font-size:14px}.pr-base{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;font-size:15px}
   svg.dia,svg.dia.tall{height:auto}.slide h2.long{font-size:24px}.b{width:22px;height:22px;font-size:12px}
   .strip{grid-template-columns:1fr}.strip>div,.strip>div+div{padding:10px 0;border-left:none;border-bottom:1px solid var(--line)}
   .strip h4{font-size:17px;gap:8px}.strip p{font-size:14px}
@@ -578,21 +594,29 @@ footer a:hover{color:var(--accent)}
       <!-- product -->
       <article class="slide">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Product:</span> ProReview, With Lean-Nexus Inside</h2>
-        <div class="sbody" style="gap:1.5cqw;margin-top:2cqw">
-          <div class="pipe">
-            <div><span class="cn">01</span>Paper (PDF)</div><span>→</span>
-            <div><span class="cn">02</span>Verified transcription</div><span>→</span>
-            <div><span class="cn">03</span>Dependency graph</div><span>→</span>
-            <div><span class="cn">04</span>Lean 4 formalization</div><span>→</span>
-            <div><span class="cn">05</span>Independent review</div><span>→</span>
-            <div class="end"><span class="cn">06</span>Correctness report</div>
+        <h2><span>Our Product:</span> ProReview Today, More on the Same Model</h2>
+        <p class="sub">ProReview is the first product on our research-native model. <b>Every review it runs makes the model better.</b></p>
+        <div class="sbody" style="gap:1.2cqw;margin-top:1.6cqw">
+          <div class="prow">
+            <div class="pr-main">
+              <div class="pr-h"><span class="st-tag live">Live · journal pilot · for journals, editors and referees</span><h3>ProReview <span>with Lean-Nexus inside</span></h3></div>
+              <p class="t">AI-assisted peer review inside the existing editorial workflow. <b>Lean-Nexus</b>, its formal verification engine, checks each step against a machine-checked proof, so verdicts rest on evidence, not on an AI’s own claim. <span class="fx"><span class="b">1</span>clears the backlog</span> <span class="fx"><span class="b">2</span>catches errors</span></p>
+              <div class="pipe">
+                <div><span class="cn">01</span>Paper (PDF)</div><span>→</span>
+                <div><span class="cn">02</span>Verified transcription</div><span>→</span>
+                <div><span class="cn">03</span>Dependency graph</div><span>→</span>
+                <div><span class="cn">04</span>Lean 4 formalization</div><span>→</span>
+                <div><span class="cn">05</span>Independent review</div><span>→</span>
+                <div class="end"><span class="cn">06</span>Correctness report</div>
+              </div>
+            </div>
+            <div class="pr-next">
+              <div><span class="st-tag">Next · for researchers</span><h4>Research agents</h4><p>Long-horizon search and discovery jobs that run for days. <span class="fx"><span class="b">4</span></span></p></div>
+              <div><span class="st-tag">Later · for frontier AI labs</span><h4>AI-lab data &amp; evals</h4><p>Expert-validated research data and evaluations from every review.</p></div>
+            </div>
           </div>
-          <div class="cells c2">
-            <div><div class="role">The product · for journals, editors and referees</div><h3 style="color:var(--accent)">ProReview</h3><p class="t">Brings AI-assisted review and <b>Lean-Nexus verification</b> into the <b>existing editorial workflow</b>. Editors set domain standards, reviewers see flagged steps, and the report travels with the submission.</p></div>
-            <div><div class="role">Inside ProReview · the verification engine</div><h3 style="color:var(--accent)">Lean-Nexus</h3><p class="t">Turns a paper into checked Lean 4 code and a diagnostic report. Every stage leaves evidence, and the verdict is judged against that evidence, <b>not against an AI agent’s own claim</b>. Long, multi-day runs survive failures and can be replayed.</p></div>
-          </div>
-          <div class="call dark"><p><b>ProReview</b> is the first product to partner with a leading mathematics journal on AI-assisted peer review with formal verification.</p></div>
+          <div class="pr-base"><span class="lab" style="color:#E9D9DA">All products run on</span><span>The RigorisAI research-native model <span class="b">3</span><span class="b">4</span><span class="b">2</span> · shared GPU resources <span class="b">5</span></span></div>
+          <div class="call sm"><p><b>ProReview</b> is the first product to partner with a leading mathematics journal on AI-assisted peer review with formal verification.</p></div>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
