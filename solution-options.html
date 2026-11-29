@@ -165,6 +165,46 @@ svg text{font-family:var(--sans)}
 .proof{display:flex;gap:1.6cqw;align-items:center;padding:1cqw 1.4cqw;background:var(--bg2);border:1px solid var(--line);font-size:1.3cqw;color:var(--ink)}
 .proof b{color:var(--accent)}.proof .b{vertical-align:middle;margin-left:.3cqw}
 .two .brk>div{padding:.7cqw 0}
+
+.batch{margin-top:72px;padding-top:28px;border-top:2px solid var(--ink)}
+.wh{flex:1;display:grid;grid-template-columns:1fr 1.15fr 1fr;border-top:2px solid var(--ink)}
+.wh>div{padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;gap:1cqw;border-right:1px solid var(--line)}
+.wh>div:first-child{padding-left:0}
+.wh>div.mid{background:var(--bg2)}
+.wh>div.dk{background:var(--accent);border:none}.wh>div.dk .lab{color:#E9D9DA}.wh>div.dk p{color:#EADDDD}.wh>div.dk p.big,.wh>div.dk p.big b{color:#fff}
+.wh p{font-size:1.25cqw;line-height:1.45;color:var(--muted)}
+.wh p.big{font-family:var(--serif);font-size:1.9cqw;line-height:1.3;color:var(--ink)}.wh p.big b{color:var(--accent)}
+.pl{list-style:none;display:flex;flex-direction:column;gap:.9cqw}
+.pl li{display:flex;gap:.8cqw;align-items:flex-start;font-size:1.25cqw;line-height:1.4;color:var(--muted)}.pl b{color:var(--ink)}
+.rolew{flex:1;display:flex;flex-direction:column;border:1px solid var(--line)}
+.core-h{display:flex;justify-content:space-between;align-items:center;gap:2cqw;padding:1cqw 1.6cqw;background:var(--accent);color:#EADDDD;font-size:1.2cqw}
+.r3{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
+.r3>div{padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw;border-right:1px solid var(--line)}.r3>div:last-child{border-right:none}
+.r3 .rn{font-family:var(--mono);font-size:1cqw;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.r3 h4{font-family:var(--serif);font-weight:600;font-size:1.75cqw;line-height:1.2;color:var(--ink)}
+.r3 p{font-size:1.25cqw;line-height:1.45;color:var(--muted)}
+.fx2{margin-top:auto;display:flex;gap:.5cqw;align-items:center}
+.fx2 .live{margin-left:.6cqw;font-family:var(--mono);font-size:1cqw;font-weight:600;color:var(--accent)}
+.base-r{display:flex;gap:.8cqw;align-items:center;padding:1cqw 1.6cqw;background:var(--bg2);border-top:1px solid var(--line);font-size:1.3cqw;color:var(--muted)}.base-r b{color:var(--ink)}
+.tt{flex:1;display:grid;grid-template-columns:1fr 5cqw 1fr;align-items:stretch}
+.tt>div.today,.tt>div.with{padding:1.6cqw 2cqw;display:flex;flex-direction:column;gap:.2cqw}
+.tt .today{background:var(--bg2);border:1px solid var(--line)}
+.tt .with{background:var(--accent)}
+.tt p{display:flex;gap:.9cqw;align-items:center;padding:.85cqw 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.6cqw;line-height:1.25;color:var(--ink)}
+.tt .with p{color:#fff;border-bottom-color:rgba(255,255,255,.2);padding-left:2.9cqw}
+.tt .lab{margin-bottom:.5cqw}
+.big-ar{display:grid;place-items:center;color:var(--accent);font-family:var(--mono);font-size:3.4cqw}
+.mcard{border:1px solid var(--ink);display:flex;flex-direction:column;align-self:center}
+.mcard .mh>span{background:none!important;padding:0!important}
+.tt,.rolew{margin-bottom:1.6cqw}
+.mcard>div{display:grid;grid-template-columns:11cqw 1fr;border-bottom:1px solid var(--line)}
+.mcard>div>span{padding:.85cqw 1.2cqw;font-size:1.25cqw;line-height:1.35;color:var(--ink)}
+.mcard>div>span:first-child{font-family:var(--mono);font-size:1cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--bg2)}
+.mcard>div>span:last-child{display:flex;gap:.7cqw;align-items:center}
+.mcard .mh{display:flex!important;justify-content:space-between;align-items:center;padding:1cqw 1.2cqw;background:var(--accent);border:none}
+.mcard .mh .mn{font-family:var(--serif);font-weight:600;font-size:1.6cqw;color:#fff;padding:0}
+.mcard .dep{background:var(--soft);border-bottom:none}.mcard .dep b{color:var(--accent)}
+.brk p .b{width:1.6cqw;height:1.6cqw;font-size:.85cqw;vertical-align:middle}
 @media (max-width:720px){.page{padding:28px 14px 60px}.page>h1{font-size:32px}}
 </style>
 </head>
@@ -180,7 +220,7 @@ svg text{font-family:var(--sans)}
 
 <div class="page">
   <div class="lab" style="font-size:13px">RigorisAI · Solution slide</div>
-  <h1>Seven ways to show the solution</h1>
+  <h1>Fourteen ways to show the solution</h1>
   <p class="lede">The story is the same in every option: the core is a research-native AI model. It is aligned with research taste, runs long search jobs, hallucinates far less, and comes with shared GPU resources. Verification is the first application built on it: ProReview, with Lean-Nexus formal verification inside. The red numbers are the same five breaks as on the Problem slide.</p>
 
   <!-- ======================= A ======================= -->
@@ -389,6 +429,218 @@ svg text{font-family:var(--sans)}
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
     </div></div>
   </section>
+
+  <div class="batch"><div class="lab" style="font-size:13px">Round 2</div><h1 style="font-family:var(--display);font-weight:300;font-size:36px;color:var(--ink);margin-top:6px">Seven more directions</h1></div>
+
+  <!-- ======================= H ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option H</span><h2>What · How · Proof</h2><p>Three columns that answer the three questions investors ask, in order: what are you building, why will it work, what have you shown. Text-led and very easy to present.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> A Research-Native AI Model</h3>
+      <div class="body" style="gap:1.4cqw">
+        <div class="wh">
+          <div><div class="lab">What we build</div><p class="big">An AI model made <b>for research</b>, built with the research community.</p><p>Not a general chatbot adapted to science, but a model trained on how researchers, referees and editors actually judge work.</p></div>
+          <div class="mid"><div class="lab">How it's different</div>
+            <ul class="pl">
+              <li><span class="b">3</span><span><b>Research taste:</b> aligned with current standards from editors and referees</span></li>
+              <li><span class="b">4</span><span><b>Long-horizon search:</b> research jobs that run for days</span></li>
+              <li><span class="b">2</span><span><b>Far fewer hallucinations:</b> claims checked against formal proofs</span></li>
+              <li><span class="b">5</span><span><b>Shared GPU resources</b> for the research community</span></li>
+            </ul></div>
+          <div class="dk"><div class="lab">Proof we can deliver</div><p class="big"><b>ProReview</b>, with Lean-Nexus verification inside.</p><p>Live in an AI-assisted review pilot with <i>Mathematics of Operations Research</i>. <span class="b">1</span> <span class="b">2</span></p></div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
+  <!-- ======================= I ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option I</span><h2>The iceberg</h2><p>ProReview is the visible tip; the model, the expert data and the shared compute are the bulk underneath. Makes "verification is just the first application" instantly memorable.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> ProReview Is the Tip. The Model Is the Iceberg.</h3>
+      <div class="body">
+        <svg class="dia" style="height:34cqw" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Iceberg: ProReview above the waterline; research model, expert-validated data and shared GPUs below">
+          <rect x="0" y="96" width="1000" height="304" fill="#F3F2F1"/>
+          <line x1="0" y1="96" x2="1000" y2="96" stroke="#592A2E" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="990" y="88" text-anchor="end" font-family="JetBrains Mono" font-size="12" font-weight="600" letter-spacing="2" fill="#592A2E">WHAT CUSTOMERS SEE</text>
+          <text x="990" y="118" text-anchor="end" font-family="JetBrains Mono" font-size="12" font-weight="600" letter-spacing="2" fill="#6F696A">WHAT WE'RE BUILDING</text>
+          <polygon points="420,8 560,8 600,96 380,96" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.5"/>
+          <text x="490" y="46" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="22" fill="#1C1C1D">ProReview</text>
+          <text x="490" y="70" text-anchor="middle" font-size="13" fill="#592A2E">with Lean-Nexus · live</text>
+          <polygon points="380,96 600,96 760,170 820,300 700,392 280,392 160,300 220,170" fill="#592A2E"/>
+          <text x="490" y="146" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="600" letter-spacing="2" fill="#E9D9DA">RESEARCH-NATIVE MODEL</text>
+          <text x="330" y="196" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#fff">Research taste</text>
+          <text x="490" y="196" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#fff">Long-horizon search</text>
+          <text x="655" y="196" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#fff">Fewer hallucinations</text>
+          <line x1="230" y1="238" x2="750" y2="238" stroke="rgba(255,255,255,.3)"/>
+          <text x="490" y="272" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Expert-validated research data</text>
+          <text x="490" y="292" text-anchor="middle" font-size="12.5" fill="#EADDDD">from every review, owned by no general-purpose lab</text>
+          <line x1="190" y1="316" x2="790" y2="316" stroke="rgba(255,255,255,.3)"/>
+          <text x="490" y="352" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Shared GPU resources for the research community</text>
+          <g transform="translate(570,26)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">1</text></g>
+          <g transform="translate(590,66)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">2</text></g>
+          <g transform="translate(330,218)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">3</text></g>
+          <g transform="translate(490,218)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">4</text></g>
+          <g transform="translate(655,218)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">2</text></g>
+          <g transform="translate(490,374)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">5</text></g>
+          <text x="14" y="160" font-family="Source Serif 4" font-style="italic" font-size="15" fill="#592A2E">Verification is</text>
+          <text x="14" y="180" font-family="Source Serif 4" font-style="italic" font-size="15" fill="#592A2E">the first application,</text>
+          <text x="14" y="200" font-family="Source Serif 4" font-style="italic" font-size="15" fill="#592A2E">not the whole product.</text>
+        </svg>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
+  <!-- ======================= J ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option J</span><h2>The platform pyramid</h2><p>Compute at the base, the model in the middle, applications at the top, drawn as a pyramid so it reads as a platform that supports many products. Close to A, but more visual and less text.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> One Research Model, Many Applications</h3>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.25fr 1fr;align-items:center">
+          <svg class="dia" viewBox="0 0 600 380" role="img" aria-label="Pyramid: shared GPU base, research model middle, applications top">
+            <polygon points="300,10 400,120 200,120" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.5"/>
+            <text x="300" y="90" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#1C1C1D">Applications</text>
+            <polygon points="196,128 404,128 500,250 100,250" fill="#592A2E"/>
+            <text x="300" y="186" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="21" fill="#fff">Research-native model</text>
+            <text x="300" y="212" text-anchor="middle" font-size="13" fill="#EADDDD">taste · long-horizon search · proof-checked</text>
+            <polygon points="96,258 504,258 600,370 0,370" fill="#F3F2F1" stroke="#CBC6C6"/>
+            <text x="300" y="322" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="20" fill="#1C1C1D">Shared GPU resources</text>
+            <g transform="translate(300,232)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">3</text></g>
+            <g transform="translate(330,232)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">4</text></g>
+            <g transform="translate(270,232)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">2</text></g>
+            <g transform="translate(300,350)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">5</text></g>
+          </svg>
+          <div class="brk">
+            <div><span class="b">1</span><h4>ProReview · live</h4><p>AI-assisted journal review with Lean-Nexus verification inside. Our first application.</p></div>
+            <div><span class="b" style="background:var(--faint)">+</span><h4>Research agents · next</h4><p>Long-running search and discovery jobs for researchers.</p></div>
+            <div><span class="b" style="background:var(--faint)">+</span><h4>Lab data and evaluation · later</h4><p>Expert-validated data and pipelines for AI labs.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
+  <!-- ======================= K ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option K</span><h2>What it does for each role</h2><p>Mirrors the Problem slide's roles: for the researcher, referee and editor, what changes with RigorisAI. Shared compute spans all three. Good if your Problem slide talks in roles.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> One Research Model, Working for Every Role</h3>
+      <div class="body" style="gap:1.4cqw">
+        <div class="rolew">
+          <div class="core-h"><span class="lab" style="color:#E9D9DA">RigorisAI research-native model</span><span>research taste · long-horizon search · proof-checked</span></div>
+          <div class="r3">
+            <div><div class="rn">Researcher</div><h4>Searches longer, hallucinates less</h4><p>Runs multi-day research jobs, with every claim checked against a formal proof.</p><div class="fx2"><span class="b">4</span><span class="b">2</span></div></div>
+            <div><div class="rn">Referee</div><h4>Reviews at the speed papers arrive</h4><p>ProReview, with Lean-Nexus inside, verifies the hard steps so referees focus on ideas.</p><div class="fx2"><span class="b">1</span><span class="b">2</span><span class="live">Live · journal pilot</span></div></div>
+            <div><div class="rn">Editor</div><h4>Standards that keep pace</h4><p>A model aligned with current research taste, so editors can set and apply standards at industry speed.</p><div class="fx2"><span class="b">3</span></div></div>
+          </div>
+          <div class="base-r"><span class="b">5</span><b>Shared GPU resources</b> that every role in the research community can use</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
+  <!-- ======================= L ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option L</span><h2>Today → with RigorisAI</h2><p>Two big panels: what research looks like today next to what it looks like with RigorisAI, line by line. An emotional before-and-after that echoes Problem option C without repeating the diagram.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> Restore the Cycle With a Model Built for Research</h3>
+      <div class="body">
+        <div class="tt">
+          <div class="today"><div class="lab">Today</div>
+            <p><span class="b">1</span>Papers pile up waiting for referees</p>
+            <p><span class="b">2</span>AI-assisted results hide confident errors</p>
+            <p><span class="b">3</span>Standards lag behind industry</p>
+            <p><span class="b">4</span>Researchers can't trust general models</p>
+            <p><span class="b">5</span>Compute belongs to a few giants</p>
+          </div>
+          <div class="big-ar">→</div>
+          <div class="with"><div class="lab" style="color:#E9D9DA">With RigorisAI</div>
+            <p>ProReview verifies papers as they arrive</p>
+            <p>Every claim checked by Lean-Nexus</p>
+            <p>A model that learns current research taste</p>
+            <p>Built with researchers for long research jobs</p>
+            <p>Shared GPU resources for the community</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
+  <!-- ======================= M ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option M</span><h2>The model card</h2><p>Presents the model the way AI labs publish theirs: a spec sheet with "first deployment: ProReview" as the last row. Signals that you are a model company, which matters if you're pitching AI-native investors.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> A Model Built for Research, Not Adapted to It</h3>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1fr 1.5fr;gap:3cqw">
+          <div style="display:flex;flex-direction:column;gap:1.4cqw;justify-content:center">
+            <div class="pull"><p>General models are built for everyone. <span>Ours is built for research.</span></p></div>
+            <p style="font-size:1.35cqw;color:var(--muted);line-height:1.45">Trained on expert-validated review data, and checked by formal proof, so the research community can actually trust it.</p>
+          </div>
+          <div class="mcard">
+            <div class="mh"><span class="lab" style="color:#E9D9DA">Model card</span><span class="mn">RigorisAI research model</span></div>
+            <div><span>Aligned to</span><span><span class="b">3</span>Current research taste, from editors and referees</span></div>
+            <div><span>Task length</span><span><span class="b">4</span>Long-horizon search jobs that run for days</span></div>
+            <div><span>Correctness</span><span><span class="b">2</span>Claims checked against formal proofs</span></div>
+            <div><span>Built with</span><span><span class="b">4</span>The research community, not around it</span></div>
+            <div><span>Runs on</span><span><span class="b">5</span>Shared GPU resources for researchers</span></div>
+            <div class="dep"><span>First deployment</span><span><span class="b">1</span><b>ProReview</b>, with Lean-Nexus · journal pilot</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
+  <!-- ======================= N ======================= -->
+  <section class="opt">
+    <div class="opt-head"><span class="k">Option N</span><h2>Concentric rings</h2><p>The model at the center, its capabilities around it, applications around those, and the whole research community and industry on the outside. Shows reach: everything flows from one core.</p></div>
+    <div class="stage"><div class="slide">
+      <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <h3 class="t"><span>Our Solution:</span> One Research Model at the Core</h3>
+      <div class="body">
+        <div class="two" style="grid-template-columns:1.1fr 1fr;align-items:center">
+          <svg class="dia" viewBox="0 0 520 400" role="img" aria-label="Concentric rings: model at center, capabilities, applications, community and industry">
+            <circle cx="260" cy="200" r="192" fill="#F3F2F1" stroke="#CBC6C6"/>
+            <circle cx="260" cy="200" r="142" fill="#F8F1F1" stroke="#592A2E" stroke-width="1.5"/>
+            <circle cx="260" cy="200" r="92" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.5"/>
+            <circle cx="260" cy="200" r="50" fill="#592A2E"/>
+            <text x="260" y="196" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#fff">Research</text>
+            <text x="260" y="214" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#fff">model</text>
+            <text x="260" y="138" text-anchor="middle" font-size="11.5" fill="#592A2E" font-weight="600">taste · search · proof</text>
+            <text x="260" y="76" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="14" fill="#1C1C1D">ProReview · Research agents</text>
+            <text x="260" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" letter-spacing="1.5" fill="#592A2E">RESEARCH COMMUNITY · INDUSTRY</text>
+            <text x="260" y="384" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" letter-spacing="1.5" fill="#6F696A">ON SHARED GPU RESOURCES</text>
+            <g transform="translate(330,150)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">3</text></g>
+            <g transform="translate(350,180)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">4</text></g>
+            <g transform="translate(352,212)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">2</text></g>
+            <g transform="translate(398,108)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">1</text></g>
+            <g transform="translate(260,360)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">5</text></g>
+          </svg>
+          <div class="brk">
+            <div><span class="b" style="background:var(--accent)">●</span><h4>Core: research-native model</h4><p>The thing we're building; everything else runs on it.</p></div>
+            <div><span class="b" style="background:var(--accent)">●</span><h4>Capabilities</h4><p>Research taste <span class="b">3</span>, long-horizon search <span class="b">4</span>, proof-checked output <span class="b">2</span>.</p></div>
+            <div><span class="b" style="background:var(--accent)">●</span><h4>Applications</h4><p>ProReview with Lean-Nexus is live <span class="b">1</span>; research agents come next.</p></div>
+            <div><span class="b" style="background:var(--accent)">●</span><h4>Reach</h4><p>Researchers, referees, editors and industry, on shared GPU resources <span class="b">5</span>.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+    </div></div>
+  </section>
+
 </div>
 </body>
 </html>
