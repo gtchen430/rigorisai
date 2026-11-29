@@ -119,6 +119,8 @@ svg text{font-family:var(--sans)}
 .apps,.props{display:grid;grid-template-columns:repeat(3,1fr)}
 .apps>div,.props>div{padding:1.25cqw 1.3cqw;display:flex;flex-direction:column;gap:.3cqw;border-left:1px solid var(--line)}
 .apps .next{background:var(--bg2)}
+.apps>div.wide{grid-column:span 2}
+.stk p b{color:var(--ink)}
 .st-tag{font-family:var(--mono);font-size:.95cqw;font-weight:600;color:var(--faint)}
 .st-tag.live{color:var(--accent)}
 .fx{display:inline-flex;gap:.4cqw;align-items:center;margin-left:.2cqw;font-weight:600;color:var(--ink);white-space:nowrap}
@@ -179,7 +181,7 @@ svg text{font-family:var(--sans)}
 <div class="page">
   <div class="lab" style="font-size:13px">RigorisAI · Solution slide</div>
   <h1>Seven ways to show the solution</h1>
-  <p class="lede">The story is the same in every option: the core is a research-native AI model. It is aligned with research taste, runs long search jobs, hallucinates far less, and comes with shared GPU resources. Verification (Lean-Nexus, ProReview) is the first application built on it. The red numbers are the same five breaks as on the Problem slide.</p>
+  <p class="lede">The story is the same in every option: the core is a research-native AI model. It is aligned with research taste, runs long search jobs, hallucinates far less, and comes with shared GPU resources. Verification is the first application built on it: ProReview, with Lean-Nexus formal verification inside. The red numbers are the same five breaks as on the Problem slide.</p>
 
   <!-- ======================= A ======================= -->
   <section class="opt">
@@ -192,8 +194,7 @@ svg text{font-family:var(--sans)}
         <div class="stk">
           <div class="row"><div class="rl">Applications<small>what we ship on the model</small></div>
             <div class="apps">
-              <div><div class="st-tag live">Live now · first step</div><h4>Lean-Nexus</h4><p>Machine-checked verification of research papers. <span class="fx"><span class="b">2</span>catches errors</span></p></div>
-              <div><div class="st-tag live">Journal pilot</div><h4>ProReview</h4><p>AI-assisted peer review inside journal workflows. <span class="fx"><span class="b">1</span>clears the backlog</span></p></div>
+              <div class="wide"><div class="st-tag live">Live now · journal pilot · first step</div><h4>ProReview</h4><p>AI-assisted peer review inside journal workflows, with <b>Lean-Nexus</b> formal verification built in. <span class="fx"><span class="b">1</span>clears the backlog</span> <span class="fx"><span class="b">2</span>catches errors</span></p></div>
               <div class="next"><div class="st-tag">Next</div><h4>Research agents</h4><p>Long-running search and discovery jobs for researchers.</p></div>
             </div>
           </div>
@@ -209,7 +210,7 @@ svg text{font-family:var(--sans)}
             <div class="infra"><h4><span class="b">5</span>Shared GPU resources</h4><p>Compute the research community can use together.</p></div>
           </div>
         </div>
-        <div class="call" style="margin-top:1.4cqw"><p><b>Lean-Nexus is step one:</b> it proves we can deliver verification and starts the data flywheel that trains our model.</p></div>
+        <div class="call" style="margin-top:1.4cqw"><p><b>ProReview is step one:</b> it proves we can deliver verification and starts the data flywheel that trains our model.</p></div>
       </div>
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
     </div></div>
@@ -225,12 +226,12 @@ svg text{font-family:var(--sans)}
         <div class="fix">
           <div class="hd"><div>What's broken</div><div></div><div>How we fix it</div><div>Delivered by</div></div>
           <div><div><span class="b">1</span>Review backlog</div><div class="ar">→</div><div>AI-assisted review that verifies papers at the speed they arrive</div><div class="by">ProReview</div></div>
-          <div><div><span class="b">2</span>Hallucination</div><div class="ar">→</div><div>Every claim checked against a formal proof in Lean</div><div class="by">Lean-Nexus · model</div></div>
+          <div><div><span class="b">2</span>Hallucination</div><div class="ar">→</div><div>Every claim checked against a formal proof by Lean-Nexus, inside ProReview</div><div class="by">ProReview · model</div></div>
           <div><div><span class="b">3</span>Editors outpaced</div><div class="ar">→</div><div>A model aligned with current research taste, learned from editors and referees</div><div class="by">Research model</div></div>
           <div><div><span class="b">4</span>Trust gap</div><div class="ar">→</div><div>Built with the research community and designed for long-running research jobs</div><div class="by">Research model</div></div>
           <div><div><span class="b">5</span>Compute gap</div><div class="ar">→</div><div>Shared GPU resources for the research community</div><div class="by">Infrastructure</div></div>
         </div>
-        <div class="call"><p><b>Lean-Nexus is step one:</b> verification is the first application of the model, not the whole product.</p></div>
+        <div class="call"><p><b>ProReview is step one:</b> verification is the first application of the model, not the whole product.</p></div>
       </div>
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
     </div></div>
@@ -252,7 +253,7 @@ svg text{font-family:var(--sans)}
           <rect x="740" y="20" width="220" height="92" rx="4" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.5"/>
           <text x="850" y="50" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="20" fill="#1C1C1D">Referee</text>
           <text x="850" y="74" text-anchor="middle" font-size="13" fill="#545052">verification at scale</text>
-          <text x="850" y="93" text-anchor="middle" font-size="13" fill="#592A2E" font-weight="600">ProReview · Lean-Nexus</text>
+          <text x="850" y="93" text-anchor="middle" font-size="13" fill="#592A2E" font-weight="600">ProReview (with Lean-Nexus)</text>
           <rect x="390" y="208" width="220" height="80" rx="4" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.5"/>
           <text x="500" y="238" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="20" fill="#1C1C1D">Editor</text>
           <text x="500" y="262" text-anchor="middle" font-size="13" fill="#545052">standards that keep pace</text>
@@ -285,7 +286,7 @@ svg text{font-family:var(--sans)}
           <text x="290" y="346" font-size="14" fill="#545052">Compute the whole research community can use, without a big-tech budget</text>
           <g transform="translate(40,310)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">5</text></g>
         </svg>
-        <div class="call"><p><b>Lean-Nexus is step one:</b> verification is where the model proves itself first.</p></div>
+        <div class="call"><p><b>ProReview is step one:</b> verification is where the model proves itself first.</p></div>
       </div>
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
     </div></div>
@@ -293,16 +294,15 @@ svg text{font-family:var(--sans)}
 
   <!-- ======================= D ======================= -->
   <section class="opt">
-    <div class="opt-head"><span class="k">Option D</span><h2>The staircase</h2><p>Each step builds on the last: verification today, journal review next, then the research model, then shared compute. Makes "Lean-Nexus is step one" literal and reads as a plan.</p></div>
+    <div class="opt-head"><span class="k">Option D</span><h2>The staircase</h2><p>Each step builds on the last: ProReview verification in journals today, then the research model, then shared compute. Makes "ProReview is step one" literal and reads as a plan.</p></div>
     <div class="stage"><div class="slide">
       <div class="s-bar"><div class="lg wm"><i>R</i>igoris<i>AI</i></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
       <h3 class="t"><span>Our Solution:</span> Verification First, a Research-Native Model Next</h3>
       <div class="body">
-        <div class="stairs">
-          <div style="margin-top:21cqw"><div class="st-tag live">Step 1 · Live</div><h4>Lean-Nexus</h4><p>Prove we can verify research: machine-checked papers. <span class="fx"><span class="b">2</span></span></p></div>
-          <div style="margin-top:14cqw"><div class="st-tag live">Step 2 · Pilot</div><h4>ProReview</h4><p>Bring verification into journals and clear the review backlog. <span class="fx"><span class="b">1</span></span></p></div>
-          <div style="margin-top:7cqw" class="dk"><div class="st-tag">Step 3 · Building</div><h4>Research-native model</h4><p>Trained on expert-validated data: research taste, long-horizon search, far fewer hallucinations. <span class="fx"><span class="b">3</span><span class="b">4</span><span class="b">2</span></span></p></div>
-          <div class="dk2"><div class="st-tag">Step 4</div><h4>Shared research compute</h4><p>Shared GPU resources so the whole community can run it. <span class="fx"><span class="b">5</span></span></p></div>
+        <div class="stairs" style="grid-template-columns:repeat(3,1fr)">
+          <div style="margin-top:14cqw"><div class="st-tag live">Step 1 · Live, journal pilot</div><h4>ProReview</h4><p>Prove we can verify research: AI-assisted review with Lean-Nexus formal verification, inside journals. <span class="fx"><span class="b">1</span><span class="b">2</span></span></p></div>
+          <div style="margin-top:7cqw" class="dk"><div class="st-tag">Step 2 · Building</div><h4>Research-native model</h4><p>Trained on expert-validated data: research taste, long-horizon search, far fewer hallucinations. <span class="fx"><span class="b">3</span><span class="b">4</span><span class="b">2</span></span></p></div>
+          <div class="dk2"><div class="st-tag">Step 3</div><h4>Shared research compute</h4><p>Shared GPU resources so the whole community can run it. <span class="fx"><span class="b">5</span></span></p></div>
         </div>
       </div>
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
@@ -328,7 +328,7 @@ svg text{font-family:var(--sans)}
             <g transform="translate(260,228)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">5</text></g>
             <rect x="160" y="22" width="200" height="56" rx="4" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.5"/>
             <text x="260" y="46" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#1C1C1D">Applications</text>
-            <text x="260" y="66" text-anchor="middle" font-size="12.5" fill="#592A2E">Lean-Nexus · ProReview</text>
+            <text x="260" y="66" text-anchor="middle" font-size="12.5" fill="#592A2E">ProReview, with Lean-Nexus</text>
             <rect x="330" y="250" width="180" height="56" rx="4" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.5"/>
             <text x="420" y="274" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#1C1C1D">Expert-validated</text>
             <text x="420" y="294" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#1C1C1D">research data</text>
@@ -338,7 +338,7 @@ svg text{font-family:var(--sans)}
           </svg>
           <div class="brk">
             <div><span class="b">1</span><h4>Applications clear the backlog</h4><p>ProReview brings verification into journal review.</p></div>
-            <div><span class="b">2</span><h4>Verified, not hallucinated</h4><p>Lean-Nexus checks every claim against a formal proof.</p></div>
+            <div><span class="b">2</span><h4>Verified, not hallucinated</h4><p>Lean-Nexus, inside ProReview, checks every claim against a formal proof.</p></div>
             <div><span class="b">3</span><h4>Taste from experts</h4><p>Every review teaches the model current research standards.</p></div>
             <div><span class="b">4</span><h4>Built for long research jobs</h4><p>A model trusted by researchers because it is built with them.</p></div>
             <div><span class="b">5</span><h4>Shared compute at the hub</h4><p>GPU access the whole research community can use.</p></div>
@@ -364,7 +364,7 @@ svg text{font-family:var(--sans)}
           <div><div>Trust</div><div>Closed and built outside the community</div><div><span class="b">4</span>Built and evaluated with the research community</div></div>
           <div><div>Compute</div><div>Held by a few industry giants</div><div><span class="b">5</span>Shared GPU resources for researchers</div></div>
         </div>
-        <div class="call"><p><b>First application, live today:</b> Lean-Nexus verification and ProReview journal review <span class="b" style="vertical-align:middle">1</span>.</p></div>
+        <div class="call"><p><b>First application, live today:</b> ProReview journal review with Lean-Nexus verification inside <span class="b" style="vertical-align:middle">1</span>.</p></div>
       </div>
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
     </div></div>
@@ -384,7 +384,7 @@ svg text{font-family:var(--sans)}
           <div><div class="cn"><span class="b">2</span></div><h4>Far fewer hallucinations</h4><p>Claims checked against formal proofs.</p></div>
           <div><div class="cn"><span class="b">5</span></div><h4>Shared GPU resources</h4><p>Compute the research community can share.</p></div>
         </div>
-        <div class="proof"><span class="lab">Proof point</span><span><b>Lean-Nexus</b> (live) and <b>ProReview</b> (journal pilot) are the first applications: verification at journal scale <span class="b">1</span></span></div>
+        <div class="proof"><span class="lab">Proof point</span><span><b>ProReview</b> (live, journal pilot) is the first application, with <b>Lean-Nexus</b> verification inside: verification at journal scale <span class="b">1</span></span></div>
       </div>
       <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
     </div></div>
