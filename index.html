@@ -233,6 +233,16 @@ svg.dia text{font-family:var(--sans)}
 .pr-next p{font-size:1.15cqw;line-height:1.4;color:var(--muted)}
 .pr-base{display:flex;gap:1.6cqw;align-items:center;padding:.9cqw 1.5cqw;background:var(--accent);color:#fff;font-family:var(--serif);font-weight:600;font-size:1.4cqw}
 .pr-base .b{box-shadow:0 0 0 .15cqw #fff;margin-left:.2cqw;vertical-align:middle}
+/* traction stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;border-top:2px solid var(--ink)}
+.stats>div{padding:1cqw 1.4cqw .4cqw;display:flex;flex-direction:column;gap:.3cqw;border-right:1px solid var(--line)}
+.stats>div:first-child{padding-left:0}
+.stats>div:last-child{border-right:none}
+.stats .num{font-family:var(--display);font-weight:400;font-size:3.6cqw;line-height:1;color:var(--accent)}
+.stats .num .todo{font-size:2.6cqw}
+.stats p{font-size:1.15cqw;line-height:1.35;color:var(--muted)}
+.stats .hl{background:var(--accent);padding:1cqw 1.4cqw}
+.stats .hl .num{color:#fff}.stats .hl p{color:#EADDDD}
 /* team slide */
 .person{font-family:var(--serif);font-weight:600;font-size:2cqw;line-height:1.15;color:var(--ink)}
 .role{font-family:var(--mono);font-size:1.05cqw;color:var(--accent)}
@@ -287,6 +297,7 @@ svg.dia text{font-family:var(--sans)}
   .prow{grid-template-columns:1fr}.pr-main{padding:14px}.pr-main h3{font-size:20px}.pr-main h3 span{display:block;margin:2px 0 0;font-size:13px}
   .pr-main .pipe>div{font-size:14px;padding:8px 12px}.pr-main .pipe .cn{font-size:11px}.pr-next{border-left:none;border-top:1px solid var(--line)}.pr-next>div{padding:12px 14px}
   .pr-next h4{font-size:17px}.pr-next p{font-size:14px}.pr-base{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;font-size:15px}
+  .stats{grid-template-columns:1fr 1fr}.stats>div{padding:12px 12px 10px!important;border-bottom:1px solid var(--line)}.stats .num{font-size:34px}.stats .num .todo{font-size:24px}.stats p{font-size:13.5px}.stats .hl{grid-column:span 2}
   svg.dia,svg.dia.tall{height:auto}.slide h2.long{font-size:24px}.b{width:22px;height:22px;font-size:12px}
   .strip{grid-template-columns:1fr}.strip>div,.strip>div+div{padding:10px 0;border-left:none;border-bottom:1px solid var(--line)}
   .strip h4{font-size:17px;gap:8px}.strip p{font-size:14px}
@@ -633,7 +644,12 @@ footer a:hover{color:var(--accent)}
             <div class="st"><div class="d">Oct 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><div class="ln"></div></div><img src="assets/m4-pilot.jpg" alt="Journal reviewer list showing RigorisAI, AI-Assisted Review"><h3>Journal pilot</h3><p class="t">AI-assisted editorial review pilot with <b>Mathematics of Operations Research</b>.</p></div>
             <div class="st"><div class="d">Next 12 months</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div></div><div class="ph"><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="35" r="16" fill="none" stroke="#592A2E" stroke-opacity=".35"/><circle cx="60" cy="35" r="28" fill="none" stroke="#592A2E" stroke-opacity=".25" stroke-dasharray="3 3"/><rect x="54" y="29" width="12" height="12" rx="1.5" fill="#592A2E"/><g fill="#FDFCFB" stroke="#592A2E" stroke-dasharray="2 2"><circle cx="36" cy="14" r="4"/><circle cx="90" cy="18" r="4"/><circle cx="100" cy="44" r="4"/><circle cx="24" cy="48" r="4"/><circle cx="70" cy="64" r="4"/></g><circle cx="42" cy="30" r="4" fill="#592A2E"/><circle cx="80" cy="42" r="4" fill="#592A2E"/></svg></div><h3>Scale</h3><p class="t">More journal partners, a paid license from the pilot, and a first AI-lab data pilot.</p></div>
           </div>
-          <div class="call sm"><p>The pilot with <b>INFORMS’ Mathematics of Operations Research</b> is the first to bring <b>formal mathematical verification</b> into an established journal’s editorial workflow.</p></div>
+          <div class="stats">
+            <div><div class="num"><span class="todo">[N]</span></div><p>editors onboarded<br>in the first week</p></div>
+            <div><div class="num"><span class="todo">[N]</span></div><p>manuscripts fully<br>analyzed end to end</p></div>
+            <div><div class="num"><span class="todo">[N]</span></div><p>user interactions<br>on the platform</p></div>
+            <div class="hl"><div class="num">1st</div><p>AI-assisted review pilot at a leading journal: <i>Mathematics of Operations Research</i></p></div>
+          </div>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
