@@ -244,6 +244,17 @@ svg.dia text:not([font-family]){font-family:var(--sans)}
 .stats p b{color:var(--ink);font-weight:600}
 .stats .hl{background:var(--accent);padding:1cqw 1.4cqw}
 .stats .hl .num{color:#fff}.stats .hl p{color:#EADDDD}
+/* ask slide */
+.alloc{display:flex;gap:.4cqw}
+.alloc>div{display:flex;flex-direction:column;gap:.5cqw;min-width:0}
+.alloc .seg{display:flex;justify-content:space-between;align-items:center;padding:.8cqw 1cqw;background:var(--accent);color:#fff;font-family:var(--mono);font-weight:600;font-size:1.15cqw}
+.alloc>div:nth-child(2) .seg{background:#8A5A5E}
+.alloc>div:nth-child(3) .seg{background:#B79A9C;color:#1C1C1D}
+.alloc>div:nth-child(3) .seg span+span{display:none}
+.alloc h3{margin-top:.4cqw}
+.stats.ms{grid-template-columns:1fr 1fr}
+.stats.ms .num{font-size:4.2cqw}
+.stats.ms p{font-size:1.3cqw}
 /* team slide */
 .person{font-family:var(--serif);font-weight:600;font-size:2cqw;line-height:1.15;color:var(--ink)}
 .role{font-family:var(--mono);font-size:1.05cqw;color:var(--accent)}
@@ -310,6 +321,7 @@ svg.dia text:not([font-family]){font-family:var(--sans)}
   .pr-main .pipe>div{font-size:14px;padding:8px 12px}.pr-main .pipe .cn{font-size:11px}.pr-next{border-left:none;border-top:1px solid var(--line)}.pr-next>div{padding:12px 14px}
   .pr-next h4{font-size:17px}.pr-next p{font-size:14px}.pr-base{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;font-size:15px}
   .stats{grid-template-columns:1fr 1fr}.stats>div{padding:12px 12px 10px!important;border-bottom:1px solid var(--line)}.stats .num{font-size:34px}.stats .num .todo{font-size:24px}.stats p{font-size:13.5px}.stats .hl{grid-column:span 2}
+  .alloc{flex-direction:column;gap:12px}.alloc .seg{font-size:13px;padding:8px 12px}.alloc>div:nth-child(3) .seg span+span{display:inline}.stats.ms .num{font-size:36px}.stats.ms p{font-size:14px}.stats.ms{grid-template-columns:1fr 1fr}
   svg.dia,svg.dia.tall{height:auto}.slide h2.long{font-size:24px}.b{width:22px;height:22px;font-size:12px}
   .strip{grid-template-columns:1fr}.strip>div,.strip>div+div{padding:10px 0;border-left:none;border-bottom:1px solid var(--line)}
   .strip h4{font-size:17px;gap:8px}.strip p{font-size:14px}
@@ -764,18 +776,19 @@ footer a:hover{color:var(--accent)}
       <!-- the ask (VC) -->
       <article class="slide" data-aud="vc">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building the AI Product Science Can Trust</div></div>
-        <h2><span>The Ask:</span> Raising a <span class="todo">[$X]</span> Seed Round</h2>
+        <h2><span>The Ask:</span> Raising $1M</h2>
+        <p class="sub">To build the research-native model, grow ProReview’s journal network, and prove verification at scale.</p>
         <div class="sbody" style="gap:1.6cqw;margin-top:2cqw">
-          <div class="cells c3">
-            <div><div class="cn">Use of funds · <span class="todo">[x%]</span></div><h3>Verification engine</h3><p class="t">Engineering hires and compute to cut the time and cost of each formalization.</p></div>
-            <div><div class="cn">Use of funds · <span class="todo">[x%]</span></div><h3>Journal partnerships</h3><p class="t">Protocol development and integrations with editorial platforms.</p></div>
-            <div><div class="cn">Use of funds · <span class="todo">[x%]</span></div><h3>Data and lab pilots</h3><p class="t">Packaging expert-validated data and pipelines for frontier AI labs.</p></div>
+          <div class="lab">Use of funds</div>
+          <div class="alloc">
+            <div style="flex:60"><div class="seg"><span>60%</span><span>$600K</span></div><h3>Development</h3><p class="t">The research-native model, ProReview with Lean-Nexus, and the next products: engineering and compute.</p></div>
+            <div style="flex:25"><div class="seg"><span>25%</span><span>$250K</span></div><h3>Partnerships</h3><p class="t">Journal partnerships and editorial integrations.</p></div>
+            <div style="flex:15"><div class="seg"><span>15%</span><span>$150K</span></div><h3>Operations</h3><p class="t">Day-to-day management.</p></div>
           </div>
-          <div class="lab">18-month milestones</div>
-          <div class="gtm">
-            <div><span class="cn">01</span><span><span class="todo">[N]</span> paying journal partners</span></div><span>→</span>
-            <div><span class="cn">02</span><span><span class="todo">[N]</span> papers verified end to end</span></div><span>→</span>
-            <div><span class="cn">03</span>First paid AI-lab partnership</div>
+          <div class="lab" style="margin-top:.6cqw">18-month milestones</div>
+          <div class="stats ms">
+            <div><div class="num">15+</div><p>journal partners using ProReview</p></div>
+            <div><div class="num">1,000+</div><p>papers verified end to end</p></div>
           </div>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
