@@ -144,6 +144,48 @@ main{flex:1}
 .gtm>div:nth-of-type(3){background:var(--accent);border-color:var(--accent);color:#FBF7F6}
 .gtm>div:nth-of-type(3) .cn{color:#E9D9DA}
 .gtm>span{align-self:center;color:var(--accent);font-family:var(--mono);font-size:1.6cqw}
+/* why-now split + rounds table */
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4cqw;align-items:start}
+.cells.c1{grid-template-columns:1fr}
+.cells.c1>div{padding:1.15cqw 1.8cqw;gap:.35cqw}
+.split .cells h3{font-size:1.7cqw}
+.rounds{display:flex;flex-direction:column;gap:.8cqw}
+.rounds table{border-collapse:collapse;border-top:2px solid var(--ink);width:100%}
+.rounds td{padding:.75cqw .6cqw .75cqw 0;border-bottom:1px solid var(--line);font-size:1.3cqw;color:var(--muted)}
+.rounds td:first-child{font-family:var(--serif);font-weight:600;color:var(--ink)}
+.rounds td:last-child{text-align:right;font-family:var(--mono);font-size:1.15cqw;color:var(--accent)}
+.rounds .src{font-size:1cqw;color:var(--faint);font-style:italic}
+/* product pipeline */
+.pipe{display:flex;gap:.6cqw;align-items:stretch}
+.pipe>div{flex:1;padding:.9cqw 1cqw;border:1px solid var(--line);background:var(--bg2);font-family:var(--serif);font-weight:600;font-size:1.3cqw;line-height:1.2;color:var(--ink);display:flex;flex-direction:column;gap:.25cqw}
+.pipe>div.end{background:var(--accent);border-color:var(--accent);color:#FBF7F6}
+.pipe>div.end .cn{color:#E9D9DA}
+.pipe>span{align-self:center;color:var(--accent);font-family:var(--mono);font-size:1.3cqw}
+/* 3-column revenue table */
+.rev.r4>div{grid-template-columns:24cqw 1fr 17cqw}
+.rev.r4>div>div:last-child{background:var(--soft)}
+.rev.r4 .hd>div{padding:.6cqw 1.4cqw .6cqw 0;background:none!important;font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.rev.r4 .hd>div+div{padding-left:1.6cqw}
+.rev .num{font-family:var(--serif);font-weight:700;font-size:1.75cqw;line-height:1.15;color:var(--accent)}
+/* phases + flywheel */
+.phase .unl{margin-top:auto;padding-top:.6cqw;font-family:var(--mono);font-size:1cqw;font-weight:600;color:var(--accent)}
+.loop{display:flex;gap:1cqw;align-items:stretch}
+.loop>div{flex:1;padding:1.1cqw 1.4cqw;border:1px solid var(--accent);background:var(--soft);font-family:var(--serif);font-weight:600;font-size:1.5cqw;line-height:1.2;color:var(--ink);display:flex;align-items:center}
+.loop>span{align-self:center;color:var(--accent);font-family:var(--mono);font-size:1.6cqw}
+.loop>span.back{font-size:2.4cqw}
+/* competition table */
+.cmp{border-collapse:collapse;width:100%;border-top:2px solid var(--ink)}
+.cmp th{padding:.8cqw 1cqw;text-align:left;font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid var(--line)}
+.cmp td{padding:.95cqw 1cqw;border-bottom:1px solid var(--line);font-size:1.3cqw;line-height:1.3;color:var(--muted)}
+.cmp td:first-child{font-family:var(--serif);font-size:1.45cqw;color:var(--ink)}
+.cmp td:first-child span{font-family:var(--sans);font-size:1.1cqw;color:var(--faint)}
+.cmp td:nth-child(n+3),.cmp th:nth-child(n+3){text-align:center;color:var(--accent);font-size:1.4cqw}
+.cmp th:nth-child(n+3){font-size:1cqw}
+.cmp tr.us td{background:var(--soft);color:var(--ink);font-weight:600}
+.cmp tr.us td:nth-child(n+3){color:var(--accent)}
+.cmp tr.us td:first-child{border-left:.42cqw solid var(--accent)}
+/* placeholders still to fill in */
+.todo{color:#9A5B00!important;background:#FFF3D6;border:1px dashed #C98A1B;padding:0 .3em;font-style:normal}
 /* team slide */
 .person{font-family:var(--serif);font-weight:600;font-size:2cqw;line-height:1.15;color:var(--ink)}
 .role{font-family:var(--mono);font-size:1.05cqw;color:var(--accent)}
@@ -191,6 +233,16 @@ main{flex:1}
   .rev .who{font-size:18px}.rev .buys{font-size:14px}
   .gtm{flex-direction:column}.gtm>div{font-size:17px;padding:14px 16px}.gtm>span{transform:rotate(90deg);font-size:18px}
   .adv>div:last-child p{font-size:16px}
+  .split{grid-template-columns:1fr;gap:18px}.split .cells h3{font-size:19px}.cells.c1>div{padding:14px 16px}
+  .rounds td{font-size:14px}.rounds td:last-child{font-size:12px}.rounds .src{font-size:12px}
+  .pipe,.loop{flex-direction:column;gap:6px}.pipe>div,.loop>div{font-size:15px;padding:10px 14px}
+  .pipe>span,.loop>span{transform:rotate(90deg);font-size:16px}.loop>span.back{transform:none;font-size:24px}
+  .rev.r4>div{grid-template-columns:1fr}.rev.r4 .hd{display:none!important}.rev .num{font-size:20px}
+  .phase .unl{font-size:12px}
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block}.cmp th{display:none}
+  .cmp tr{padding:10px 0;border-bottom:1px solid var(--line)}.cmp td{border:none;padding:2px 0;font-size:14px;text-align:left!important}
+  .cmp td:first-child{font-size:17px}.cmp td:first-child span{font-size:13px}
+  .cmp td:nth-child(n+3){display:none}.cmp tr.us td:first-child{border-left:none}.cmp tr.us{background:var(--soft);padding:10px 12px}
 }
 
 /* ---------- tab 2: products ---------- */
@@ -290,7 +342,7 @@ footer a:hover{color:var(--accent)}
   .deck-wrap{padding-top:20px;padding-bottom:40px}
   .stage{aspect-ratio:auto}
   .ctrl button span.l{display:none}
-  .dots{gap:5px;flex-wrap:nowrap}.dots button{width:11px}
+  .ctrl{gap:10px}.dots{gap:4px;flex-wrap:nowrap}.dots button{width:7px}
   .connect{padding:28px 22px}
 }
 @media (prefers-reduced-motion:reduce){.stage.start .arrow.right{animation:none}.panel{animation:none}.slide,.slide.on{transition:none}}
@@ -324,99 +376,203 @@ footer a:hover{color:var(--accent)}
 
     <div class="stage" id="stage" tabindex="0" aria-roledescription="slideshow" aria-label="RigorisAI introduction">
 
-      <!-- 1 cover -->
-      <article class="slide hero tone" aria-label="Slide 1 of 8">
+      <!-- cover -->
+      <article class="slide hero tone">
         <canvas class="contour" data-seed="23" aria-hidden="true"></canvas>
         <div class="hero-top"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div></div>
         <h1>Building <i>AI-for-Science Tools, Protocols,</i> and <i>Expert-Validated Data Flywheels</i></h1>
         <div class="hero-bot"><div class="who">Guanting Chen</div><div class="hrole">Founder and Chief Scientist</div></div>
       </article>
 
-      <!-- 2 problem -->
-      <article class="slide" aria-label="Slide 2 of 8">
+      <!-- problem -->
+      <article class="slide">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>The Problem:</span> AI-for-Science is Still Underdeveloped</h2>
+        <h2><span>The Problem:</span> AI Can Produce Science Faster Than Anyone Can Check It</h2>
         <div class="sbody" style="justify-content:center">
-          <div class="cells c2">
-            <div><div class="cn">01</div><h3>For the research community</h3><p class="t">AI-generated research is <b>overwhelming</b> the research community, especially the <b>peer-review system</b></p></div>
-            <div><div class="cn">02</div><h3>For AI labs</h3><p class="t">Their approaches to scientific discovery <b>remain flawed and face opposition</b> from the research community</p></div>
+          <div class="cells c3">
+            <div><div class="cn">01</div><h3>Peer review is overloaded</h3><p class="t">AI-assisted manuscripts are flooding journals. Volunteer reviewers cannot check long technical proofs line by line, so <b>errors reach the scientific record</b>.</p></div>
+            <div><div class="cn">02</div><h3>AI labs lack credibility</h3><p class="t">AI-for-Science claims meet skepticism because there is <b>no community-accepted standard</b> for what “verified” means.</p></div>
+            <div><div class="cn">03</div><h3>Verification does not scale</h3><p class="t">Formal verification (Lean) gives certainty, but formalizing a single paper by hand takes <b>experts weeks to months</b>.</p></div>
           </div>
-          <div class="call"><p>We need better <b>tools and more importantly, protocols,</b> in the area of AI-for-Science.</p></div>
+          <div class="call"><p>The bottleneck in AI-for-Science has moved from <b>generating results</b> to <b>trusting them</b>.</p></div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>02</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
 
-      <!-- 3 solution -->
-      <article class="slide" aria-label="Slide 3 of 8">
+      <!-- why now (VC) -->
+      <article class="slide" data-aud="vc">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Solution:</span> We Provide the Tools and Protocols</h2>
-        <p class="sub">Our familiarity with the research and academic community enables us to build the right tools and protocols.</p>
-        <div class="sbody">
-          <div class="cells c2">
-            <div><div class="cn">01</div><p class="big">We build AI-for-Science tools that <b>researchers actually need</b>.</p></div>
-            <div><div class="cn">02</div><p class="big">We collaborate with <b>academic journals</b> to establish rigorous AI-for-science research <b>protocols</b>.</p></div>
+        <h2><span>Why Now:</span> The Category Is Funded, the Standards Are Not</h2>
+        <div class="sbody" style="gap:1.6cqw;margin-top:2cqw">
+          <div class="split">
+            <div class="cells c1">
+              <div><div class="cn">01</div><h3>AI can now formalize</h3><p class="t">Frontier models plus Lean 4 and Mathlib make machine-checked verification of real papers practical for the first time.</p></div>
+              <div><div class="cn">02</div><h3>Capital is moving in</h3><p class="t">Investors have put <b>$430M+</b> into AI-for-math and verification startups since late 2025.</p></div>
+              <div><div class="cn">03</div><h3>No one owns the standard</h3><p class="t">Prover labs build models. Nobody yet sets the protocols journals use. <b>Whoever writes them with the community becomes the default.</b></p></div>
+            </div>
+            <div class="rounds">
+              <div class="lab">Recent rounds in the category</div>
+              <table>
+                <tr><td>Axiom Math</td><td>$200M Series A</td><td>$1.6B</td></tr>
+                <tr><td>Harmonic</td><td>$120M Series C</td><td>$1.45B</td></tr>
+                <tr><td>Axiom Math</td><td>$64M Seed</td><td>~$300M</td></tr>
+                <tr><td>Pramaana Labs</td><td>$27M Seed</td><td>—</td></tr>
+                <tr><td>Math Inc</td><td>$15M Seed</td><td>—</td></tr>
+                <tr><td>Theorem</td><td>$6M Seed</td><td>—</td></tr>
+              </table>
+              <p class="src">Rounds Sep 2025 to Jun 2026, from public announcements.</p>
+            </div>
           </div>
-          <p class="strong">Establishing rigorous scientific protocols is the hard part, and it is what makes us different.</p>
-          <div class="pull"><p>Scientific standards must be established with the <span>research community</span>, and the protocols cannot be developed by AI labs alone.</p></div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>03</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
 
-      <!-- 4 product -->
-      <article class="slide" aria-label="Slide 4 of 8">
+      <!-- why now (funders) -->
+      <article class="slide" data-aud="funder">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Product:</span> Lean-Nexus and ProReview</h2>
-        <p class="sub"><b style="color:var(--accent)">Lean-Nexus</b> and <b style="color:var(--accent)">ProReview</b> form an AI-for-Science platform that benefits both the <b>research community</b> and <b>AI labs</b></p>
+        <h2><span>Why Now:</span> Standards Get Set in the Next Few Years</h2>
+        <div class="sbody" style="justify-content:center">
+          <div class="cells c3">
+            <div><div class="cn">01</div><h3>The flood has started</h3><p class="t">AI-generated and AI-assisted submissions are rising <b>before</b> journals have any shared way to check them.</p></div>
+            <div><div class="cn">02</div><h3>The tools are ready</h3><p class="t">Lean 4, Mathlib, and the Lean FRO (backed by Simons, Sloan, and AWS) make formal verification usable at scale.</p></div>
+            <div><div class="cn">03</div><h3>Public priority is clear</h3><p class="t">DARPA expMath and NSF’s AI and Formal Methods topic signal that trustworthy AI-for-math is a national research priority.</p></div>
+          </div>
+          <div class="call"><p>If the research community does not set the standard for AI-assisted science, <b>it will be set without them</b>.</p></div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- solution -->
+      <article class="slide">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>Our Solution:</span> A Verification Layer for AI-for-Science</h2>
+        <p class="sub">RigorisAI sits between AI-generated research and the scientific record, pairing <b>machine-checked verification</b> with <b>standards set by the research community</b>.</p>
         <div class="sbody">
           <div class="cells c3">
-            <div><div class="cn">01</div><h3>Tools built for AI-for-Science</h3><p class="t"><b style="color:var(--accent)">Lean-Nexus</b>: AI-based research verification tools that researchers and AI labs want to use.</p></div>
-            <div><div class="cn">02</div><h3>Protocols built for AI-for-Science</h3><p class="t"><b style="color:var(--accent)">ProReview</b>: A platform for domain-specific editors and reviewers to establish peer-review standards and AI-based research protocols.</p></div>
-            <div><div class="cn">03</div><h3>Domain-Specific Data and Workflows</h3><p class="t">Together, these tools can provide data and workflows for AI labs to train their next-generation AI models.</p></div>
+            <div><div class="cn">01 · Verify</div><h3>Machine-checked correctness</h3><p class="t">Papers become Lean 4 formalizations plus a human-readable correctness report, with evidence behind every verdict.</p></div>
+            <div><div class="cn">02 · Standardize</div><h3>Protocols with journals</h3><p class="t">We co-develop AI-assisted review protocols with editors, so “verified” means something <b>the community accepts</b>.</p></div>
+            <div><div class="cn">03 · Compound</div><h3>Expert-validated data</h3><p class="t">Every review produces expert-checked formal data that <b>trains better models</b> and lowers the cost of the next review.</p></div>
           </div>
-          <div class="call dark"><p><b>ProReview</b> is the <b>first product in the world</b> to collaborate with leading mathematical journals on AI-assisted peer-review and research verification.</p></div>
+          <div class="pull"><p>Scientific standards must be built <span>with the research community</span>. AI labs cannot set them alone, and that is our edge.</p></div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
 
-      <!-- 5 progress -->
-      <article class="slide" aria-label="Slide 5 of 8">
+      <!-- product -->
+      <article class="slide">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2>Progress and Next Milestones</h2>
+        <h2><span>Our Product:</span> Lean-Nexus and ProReview</h2>
+        <div class="sbody" style="gap:1.5cqw;margin-top:2cqw">
+          <div class="pipe">
+            <div><span class="cn">01</span>Paper (PDF)</div><span>→</span>
+            <div><span class="cn">02</span>Verified transcription</div><span>→</span>
+            <div><span class="cn">03</span>Dependency graph</div><span>→</span>
+            <div><span class="cn">04</span>Lean 4 formalization</div><span>→</span>
+            <div><span class="cn">05</span>Independent review</div><span>→</span>
+            <div class="end"><span class="cn">06</span>Correctness report</div>
+          </div>
+          <div class="cells c2">
+            <div><div class="role">Verification engine · for researchers and AI labs</div><h3 style="color:var(--accent)">Lean-Nexus</h3><p class="t">Turns a paper into checked Lean 4 code and a diagnostic report. Every stage leaves evidence, and the verdict is judged against that evidence, <b>not against an AI agent’s own claim</b>. Long, multi-day runs survive failures and can be replayed.</p></div>
+            <div><div class="role">Editorial workflow · for journals and reviewers</div><h3 style="color:var(--accent)">ProReview</h3><p class="t">Brings AI-assisted verification into the <b>existing editorial workflow</b>. Editors set domain standards, reviewers see flagged steps, and the report travels with the submission.</p></div>
+          </div>
+          <div class="call dark"><p><b>ProReview</b> is the first product to partner with a leading mathematics journal on AI-assisted peer review with formal verification.</p></div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- progress -->
+      <article class="slide">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>Traction:</span> From Prototype to Journal Pilot in Five Months</h2>
         <div class="sbody" style="gap:1.6cqw;margin-top:1.8cqw">
           <div class="tl">
-            <div class="st"><div class="d">May 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div class="ln"></div></div><img src="assets/m1-workshop.jpg" alt="GenAI for Operational Decision-making workshop, May 2026"><h3>Prototype Model</h3><p class="t">Presented at the “GenAI for Operational Decision-making” workshop at Columbia University</p></div>
-            <div class="st"><div class="d">July 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div><div class="ln"></div></div><img src="assets/m2-leannexus.jpg" alt="Lean-Nexus website: Research papers, rebuilt as verifiable mathematics using AI"><h3>Live platform</h3><p class="t">Lean-Nexus became operational.</p></div>
-            <div class="st"><div class="d">Aug 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .6 3 2.5 3 5"/></svg></div><div class="ln"></div></div><img src="assets/m3-engagement.jpg" alt="INFORMS Annual Meeting: Lean Formalization Agents for Mathematics in Operations Research workshop"><h3>Engagement</h3><p class="t">ProReview became operational. Initiated discussions with journal editors and researchers.</p></div>
-            <div class="st"><div class="d">Oct 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><div class="ln"></div></div><img src="assets/m4-pilot.jpg" alt="Journal reviewer list showing RigorisAI, AI-Assisted Review"><h3>Academic pilot</h3><p class="t">AI-assisted editorial review pilot with Mathematics of Operations Research.</p></div>
-            <div class="st"><div class="d">NEXT</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div></div><div class="ph"><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="35" r="16" fill="none" stroke="#592A2E" stroke-opacity=".35"/><circle cx="60" cy="35" r="28" fill="none" stroke="#592A2E" stroke-opacity=".25" stroke-dasharray="3 3"/><rect x="54" y="29" width="12" height="12" rx="1.5" fill="#592A2E"/><g fill="#FDFCFB" stroke="#592A2E" stroke-dasharray="2 2"><circle cx="36" cy="14" r="4"/><circle cx="90" cy="18" r="4"/><circle cx="100" cy="44" r="4"/><circle cx="24" cy="48" r="4"/><circle cx="70" cy="64" r="4"/></g><circle cx="42" cy="30" r="4" fill="#592A2E"/><circle cx="80" cy="42" r="4" fill="#592A2E"/></svg></div><h3>Next milestones</h3><p class="t">Expand journal partnerships and establish repeatable verification workflows.</p></div>
+            <div class="st"><div class="d">May 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div class="ln"></div></div><img src="assets/m1-workshop.jpg" alt="GenAI for Operational Decision-making workshop, May 2026"><h3>Prototype</h3><p class="t">Presented at Columbia’s “GenAI for Operational Decision-making” workshop.</p></div>
+            <div class="st"><div class="d">Jul 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div><div class="ln"></div></div><img src="assets/m2-leannexus.jpg" alt="Lean-Nexus website: Research papers, rebuilt as verifiable mathematics using AI"><h3>Lean-Nexus live</h3><p class="t">Verification platform launched publicly.</p></div>
+            <div class="st"><div class="d">Aug 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 5.5a3 3 0 0 1 0 5.5M18 14c2 .6 3 2.5 3 5"/></svg></div><div class="ln"></div></div><img src="assets/m3-engagement.jpg" alt="INFORMS Annual Meeting: Lean Formalization Agents for Mathematics in Operations Research workshop"><h3>ProReview live</h3><p class="t">Launched and began working with journal editors and researchers.</p></div>
+            <div class="st"><div class="d">Oct 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><div class="ln"></div></div><img src="assets/m4-pilot.jpg" alt="Journal reviewer list showing RigorisAI, AI-Assisted Review"><h3>Journal pilot</h3><p class="t">AI-assisted editorial review pilot with <b>Mathematics of Operations Research</b>.</p></div>
+            <div class="st"><div class="d">Next 12 months</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div></div><div class="ph"><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="35" r="16" fill="none" stroke="#592A2E" stroke-opacity=".35"/><circle cx="60" cy="35" r="28" fill="none" stroke="#592A2E" stroke-opacity=".25" stroke-dasharray="3 3"/><rect x="54" y="29" width="12" height="12" rx="1.5" fill="#592A2E"/><g fill="#FDFCFB" stroke="#592A2E" stroke-dasharray="2 2"><circle cx="36" cy="14" r="4"/><circle cx="90" cy="18" r="4"/><circle cx="100" cy="44" r="4"/><circle cx="24" cy="48" r="4"/><circle cx="70" cy="64" r="4"/></g><circle cx="42" cy="30" r="4" fill="#592A2E"/><circle cx="80" cy="42" r="4" fill="#592A2E"/></svg></div><h3>Scale</h3><p class="t">More journal partners, a paid license from the pilot, and a first AI-lab data pilot.</p></div>
           </div>
-          <div class="call sm"><p>Piloting AI-assisted peer review in collaboration with <b>INFORMS’ Mathematics of Operations Research</b>.<br>First AI-assisted peer-review pilot in the world, integrating <b>formal mathematical verification</b> with <b>established journal editorial workflows</b>.</p></div>
+          <div class="call sm"><p>The pilot with <b>INFORMS’ Mathematics of Operations Research</b> is the first to bring <b>formal mathematical verification</b> into an established journal’s editorial workflow.</p></div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>05</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
 
-      <!-- 6 business -->
-      <article class="slide" aria-label="Slide 6 of 8">
+      <!-- business model -->
+      <article class="slide" data-aud="vc">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2>Business Model</h2>
-        <div class="sbody" style="gap:1.5cqw;margin-top:1.8cqw">
-          <div class="rev">
-            <div><div><div class="who">Publishers &amp; Editorial Platforms:</div><div class="buys">They buy quality assurance</div></div><div><p><b>$50K–$250K+</b> annual licenses, based on submission volume and integrations.</p><p class="m"><b>Market:</b> 1,000+ target journals.</p></div></div>
-            <div><div><div class="who">Individual Researchers:</div><div class="buys">They buy productivity and verification</div></div><div><p><b>$30–$50</b> per manuscript, with subscription options.</p><p class="m"><b>Market:</b> 10M targeted researchers, averaging 5+ research outputs per year.</p></div></div>
-            <div><div><div class="who">Frontier AI Labs:</div><div class="buys">Expert-validated data, pipelines, and infrastructure</div></div><div><p><b>$100K+</b> pilot contracts, scaling to multimillion-dollar partnerships.</p><p class="m"><b>Market:</b> 30+ potential enterprise customers.</p></div></div>
+        <h2><span>Business Model:</span> Three Customers, One Engine</h2>
+        <div class="sbody" style="gap:1.2cqw;margin-top:1.8cqw">
+          <div class="rev r4">
+            <div class="hd"><div>Customer</div><div>Pricing</div><div>Bottom-up market</div></div>
+            <div><div><div class="who">Publishers &amp; editorial platforms</div><div class="buys">Buy quality assurance at scale</div></div><div><p><b>$50K–$250K+</b> annual license, priced on submission volume and integrations.</p></div><div><p class="num">$50M–$250M</p><p class="m">1,000+ target journals</p></div></div>
+            <div><div><div class="who">Individual researchers</div><div class="buys">Buy productivity and pre-submission verification</div></div><div><p><b>$30–$50</b> per manuscript, with subscription plans.</p></div><div><p class="num">$1.5B–$2.5B</p><p class="m">10M researchers × 5+ outputs a year</p></div></div>
+            <div><div><div class="who">Frontier AI labs</div><div class="buys">Buy expert-validated data, pipelines, and evaluation</div></div><div><p><b>$100K+</b> pilots, scaling to multimillion-dollar partnerships.</p></div><div><p class="num">$30M+</p><p class="m">30+ labs at $1M+ each</p></div></div>
           </div>
-          <div class="lab">Go-to-market strategy</div>
-          <div class="gtm">
-            <div><span class="cn">01</span>Build verification protocols</div><span>→</span>
-            <div><span class="cn">02</span>Drive scientific adoption</div><span>→</span>
-            <div><span class="cn">03</span>Collaborate with frontier AI labs</div>
-          </div>
+          <div class="call sm"><p>Journals are the <b>wedge</b>: they give us legitimacy and a steady supply of hard verification work. Researchers are the <b>volume</b>. AI labs are the <b>margin</b>.</p></div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>06</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
 
-      <!-- 7 team -->
-      <article class="slide" aria-label="Slide 7 of 8">
+      <!-- go-to-market (VC) -->
+      <article class="slide" data-aud="vc">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>Go-to-Market:</span> Journals, Then Researchers, Then Labs</h2>
+        <div class="sbody" style="gap:1.6cqw;margin-top:2cqw">
+          <div class="cells c3 phase">
+            <div><div class="cn">Phase 1 · Now</div><h3>Win the standard</h3><p class="t">Turn journal pilots into paid licenses. Co-author the AI-assisted review protocol with editors.</p><p class="unl">Unlocks: credibility and distribution</p></div>
+            <div><div class="cn">Phase 2</div><h3>Drive adoption</h3><p class="t">Researchers self-verify before they submit to partner journals. A verified report becomes part of a strong submission.</p><p class="unl">Unlocks: volume and recurring revenue</p></div>
+            <div><div class="cn">Phase 3</div><h3>Monetize the data</h3><p class="t">License the growing corpus of expert-validated formal data and pipelines to frontier AI labs.</p><p class="unl">Unlocks: high-margin partnerships</p></div>
+          </div>
+          <div class="lab">The flywheel</div>
+          <div class="loop">
+            <div>More journal partners</div><span>→</span>
+            <div>More papers verified</div><span>→</span>
+            <div>More expert-validated data</div><span>→</span>
+            <div>Better, cheaper verification</div><span class="back">↺</span>
+          </div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- competition (VC) -->
+      <article class="slide" data-aud="vc">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>Positioning:</span> The Trust Layer, Not Another Prover</h2>
+        <div class="sbody" style="gap:1.4cqw;margin-top:1.8cqw">
+          <table class="cmp">
+            <tr><th></th><th>Focus</th><th>Verifies existing literature</th><th>Inside journal workflows</th><th>Standards set with community</th></tr>
+            <tr><td><b>Prover labs</b><br><span>Harmonic, Axiom</span></td><td>Models that solve new problems</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td><b>Autoformalization agents</b><br><span>Math Inc (Gauss)</span></td><td>Turning math into Lean</td><td>●</td><td>—</td><td>—</td></tr>
+            <tr><td><b>Code and enterprise verification</b><br><span>Theorem, Pramaana</span></td><td>Checking software and AI answers</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr class="us"><td><b>RigorisAI</b><br><span>Lean-Nexus + ProReview</span></td><td>Verifying research for the scientific record</td><td>●</td><td>●</td><td>●</td></tr>
+          </table>
+          <div class="call sm"><p>Prover labs are potential <b>partners</b>: our protocols and expert-validated data make their results credible to the research community.</p></div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- impact & sustainability (funders) -->
+      <article class="slide" data-aud="funder">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>Impact:</span> A Public Good With a Sustainable Engine</h2>
+        <div class="sbody" style="gap:1.6cqw;margin-top:2cqw">
+          <div class="cells c3">
+            <div><div class="cn">For researchers</div><h3>Faster, fairer review</h3><p class="t">Machine-checked reports catch errors early and let reviewers focus on ideas, not line-by-line checking.</p></div>
+            <div><div class="cn">For journals</div><h3>Quality at scale</h3><p class="t">Editors can handle rising AI-assisted submissions without lowering the bar.</p></div>
+            <div><div class="cn">For the field</div><h3>Open standards</h3><p class="t">Review protocols co-written with journals, and verified formalizations that strengthen the shared scientific record.</p></div>
+          </div>
+          <div class="lab">How the work sustains itself</div>
+          <div class="gtm">
+            <div><span class="cn">01</span>Grant funding builds protocols and open tooling</div><span>→</span>
+            <div><span class="cn">02</span>Publisher licenses fund operations</div><span>→</span>
+            <div><span class="cn">03</span>AI-lab partnerships fund growth</div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- team -->
+      <article class="slide">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
         <h2><span>Our Team:</span> Built by the Right Team for the Right Market</h2>
         <div class="sbody" style="gap:1.1cqw;margin-top:1.8cqw">
@@ -433,11 +589,46 @@ footer a:hover{color:var(--accent)}
             <div><p>Also advised by other leading researchers from <b>Stanford, Caltech, NYU,</b> and other top institutions</p></div>
           </div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>07</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
 
-      <!-- 8 thanks -->
-      <article class="slide hero thanks tone" aria-label="Slide 8 of 8">
+      <!-- the ask (VC) -->
+      <article class="slide" data-aud="vc">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>The Ask:</span> Raising a <span class="todo">[$X]</span> Seed Round</h2>
+        <div class="sbody" style="gap:1.6cqw;margin-top:2cqw">
+          <div class="cells c3">
+            <div><div class="cn">Use of funds · <span class="todo">[x%]</span></div><h3>Verification engine</h3><p class="t">Engineering hires and compute to cut the time and cost of each formalization.</p></div>
+            <div><div class="cn">Use of funds · <span class="todo">[x%]</span></div><h3>Journal partnerships</h3><p class="t">Protocol development and integrations with editorial platforms.</p></div>
+            <div><div class="cn">Use of funds · <span class="todo">[x%]</span></div><h3>Data and lab pilots</h3><p class="t">Packaging expert-validated data and pipelines for frontier AI labs.</p></div>
+          </div>
+          <div class="lab">18-month milestones</div>
+          <div class="gtm">
+            <div><span class="cn">01</span><span><span class="todo">[N]</span> paying journal partners</span></div><span>→</span>
+            <div><span class="cn">02</span><span><span class="todo">[N]</span> papers verified end to end</span></div><span>→</span>
+            <div><span class="cn">03</span>First paid AI-lab partnership</div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- the proposal (funders) -->
+      <article class="slide" data-aud="funder">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+        <h2><span>The Proposal:</span> <span class="todo">[$X]</span> Over <span class="todo">[N]</span> Months</h2>
+        <div class="sbody" style="gap:1.6cqw;margin-top:2cqw">
+          <div class="cells c3">
+            <div><div class="cn">Deliverable 01</div><h3>Open review protocol</h3><p class="t">Version 1 of an AI-assisted peer-review protocol, published with partner journals.</p></div>
+            <div><div class="cn">Deliverable 02</div><h3>Verified literature</h3><p class="t"><span class="todo">[N]</span> published papers formalized in Lean, with public correctness reports.</p></div>
+            <div><div class="cn">Deliverable 03</div><h3>Journal adoption</h3><p class="t">The protocol in use at <span class="todo">[N]</span> journals across mathematics and operations research.</p></div>
+          </div>
+          <div class="call"><p>Funding lets us build the <b>standard</b> in the open, together with the research community.</p></div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
+      </article>
+
+      <!-- thanks -->
+      <article class="slide hero thanks tone">
         <canvas class="contour" data-seed="41" aria-hidden="true"></canvas>
         <div class="hero-top"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div></div>
         <h1>Thank you for your <i>time!</i></h1>
@@ -619,7 +810,16 @@ document.querySelectorAll('[data-video]').forEach(box=>{
 });
 
 /* ---------- deck ---------- */
-const stage=document.getElementById('stage'),slides=[...stage.querySelectorAll('.slide')];
+const stage=document.getElementById('stage');
+/* audience variant: default is investors; ?for=funders shows the grant-funder version */
+const AUD=new URLSearchParams(location.search).get('for')==='funders'?'funder':'vc';
+stage.querySelectorAll('.slide[data-aud]').forEach(s=>{if(s.dataset.aud!==AUD)s.remove()});
+const slides=[...stage.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{
+  s.setAttribute('aria-label','Slide '+(i+1)+' of '+slides.length);
+  const pg=s.querySelector('.s-foot span:last-child');if(pg)pg.textContent=String(i+1).padStart(2,'0');
+});
+document.querySelector('.deck-head .kicker').textContent='Overview · '+slides.length+' slides';
 const dots=document.getElementById('dots'),count=document.getElementById('count');
 const prev=document.getElementById('prev'),next=document.getElementById('next');
 let cur=0;
