@@ -196,6 +196,27 @@ svg.dia text{font-family:var(--sans)}
 .strip>div+div{padding-left:1cqw;border-left:1px solid var(--line)}
 .strip h4{display:flex;gap:.6cqw;align-items:center;font-family:var(--serif);font-weight:600;font-size:1.4cqw;line-height:1.15;color:var(--ink)}
 .strip p{font-size:1.1cqw;line-height:1.35;color:var(--muted)}
+/* solution stack */
+.stk{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.stk .row{display:grid;grid-template-columns:12.5cqw 1fr;border-bottom:1px solid var(--line)}
+.stk .rl{padding:1cqw 1.2cqw 1cqw 0;font-family:var(--mono);font-weight:600;font-size:1.05cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;flex-direction:column;gap:.3cqw}
+.stk .rl small{font-family:var(--sans);font-weight:400;font-size:1.05cqw;letter-spacing:0;text-transform:none;color:var(--muted)}
+.stk h4{display:flex;gap:.6cqw;align-items:center;font-family:var(--serif);font-weight:600;font-size:1.55cqw;line-height:1.15;color:var(--ink)}
+.stk p{font-size:1.15cqw;line-height:1.35;color:var(--muted)}
+.apps,.props{display:grid;grid-template-columns:repeat(3,1fr)}
+.apps>div,.props>div{padding:1.25cqw 1.3cqw;display:flex;flex-direction:column;gap:.3cqw;border-left:1px solid var(--line)}
+.apps .next{background:var(--bg2)}
+.st-tag{font-family:var(--mono);font-size:.95cqw;font-weight:600;color:var(--faint)}
+.st-tag.live{color:var(--accent)}
+.fx{display:inline-flex;gap:.4cqw;align-items:center;margin-left:.2cqw;font-weight:600;color:var(--ink);white-space:nowrap}
+.fx .b{width:1.6cqw;height:1.6cqw;font-size:.9cqw}
+.flow{display:flex;justify-content:space-between;gap:2cqw;padding:.55cqw 0 .55cqw 12.5cqw;font-family:var(--mono);font-size:1cqw;color:var(--accent);border-bottom:1px solid var(--line)}
+.stk .core{background:var(--accent);border-bottom:none}
+.stk .core .rl{color:#E9D9DA;padding-left:1.2cqw}.stk .core .rl small{color:#E9D9DA}
+.stk .core .props>div{border-left-color:rgba(255,255,255,.25)}
+.stk .core .b{box-shadow:0 0 0 .18cqw #fff}
+.stk .core h4{color:#fff}.stk .core p{color:#EADDDD}
+.infra{padding:1.1cqw 1.3cqw;display:flex;gap:2cqw;align-items:center;background:var(--bg2);border-left:1px solid var(--line)}
 /* team slide */
 .person{font-family:var(--serif);font-weight:600;font-size:2cqw;line-height:1.15;color:var(--ink)}
 .role{font-family:var(--mono);font-size:1.05cqw;color:var(--accent)}
@@ -243,6 +264,10 @@ svg.dia text{font-family:var(--sans)}
   .rev .who{font-size:18px}.rev .buys{font-size:14px}
   .gtm{flex-direction:column}.gtm>div{font-size:17px;padding:14px 16px}.gtm>span{transform:rotate(90deg);font-size:18px}
   .adv>div:last-child p{font-size:16px}
+  .stk .row{grid-template-columns:1fr}.stk .rl{padding:12px 0 6px;font-size:11px}.stk .core .rl{padding:12px 14px 6px}.stk .rl small{font-size:13px}
+  .apps,.props{grid-template-columns:1fr}.apps>div,.props>div{border-left:none;border-top:1px solid var(--line);padding:12px 14px}
+  .stk h4{font-size:17px}.stk p{font-size:14px}.st-tag{font-size:11px}.fx .b{width:20px;height:20px;font-size:11px}
+  .flow{flex-direction:column;gap:4px;padding:10px 0;font-size:12px}.infra{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px}
   svg.dia{height:auto}.slide h2.long{font-size:24px}.b{width:22px;height:22px;font-size:12px}
   .strip{grid-template-columns:1fr}.strip>div,.strip>div+div{padding:10px 0;border-left:none;border-bottom:1px solid var(--line)}
   .strip h4{font-size:17px;gap:8px}.strip p{font-size:14px}
@@ -502,15 +527,30 @@ footer a:hover{color:var(--accent)}
       <!-- solution -->
       <article class="slide">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Solution:</span> A Verification Layer for AI-for-Science</h2>
-        <p class="sub">RigorisAI sits between AI-generated research and the scientific record, pairing <b>machine-checked verification</b> with <b>standards set by the research community</b>.</p>
-        <div class="sbody">
-          <div class="cells c3">
-            <div><div class="cn">01 · Verify</div><h3>Machine-checked correctness</h3><p class="t">Papers become Lean 4 formalizations plus a human-readable correctness report, with evidence behind every verdict.</p></div>
-            <div><div class="cn">02 · Standardize</div><h3>Protocols with journals</h3><p class="t">We co-develop AI-assisted review protocols with editors, so “verified” means something <b>the community accepts</b>.</p></div>
-            <div><div class="cn">03 · Compound</div><h3>Expert-validated data</h3><p class="t">Every review produces expert-checked formal data that <b>trains better models</b> and lowers the cost of the next review.</p></div>
+        <h2><span>Our Solution:</span> A Research-Native AI Model</h2>
+        <p class="sub">Built with the research community, for long research work. <b>Verification is our first application, not the whole product.</b></p>
+        <div class="sbody" style="gap:0;margin-top:1.6cqw">
+          <div class="stk">
+            <div class="row"><div class="rl">Applications<small>what we ship on the model</small></div>
+              <div class="apps">
+                <div><div class="st-tag live">Live now · first step</div><h4>Lean-Nexus</h4><p>Machine-checked verification of research papers. <span class="fx"><span class="b">2</span>catches errors</span></p></div>
+                <div><div class="st-tag live">Journal pilot</div><h4>ProReview</h4><p>AI-assisted peer review inside journal workflows. <span class="fx"><span class="b">1</span>clears the backlog</span></p></div>
+                <div class="next"><div class="st-tag">Next</div><h4>Research agents</h4><p>Long-running search and discovery jobs for researchers.</p></div>
+              </div>
+            </div>
+            <div class="flow"><span>↓ expert-validated data from every review trains the model</span><span>↑ a better model powers better applications</span></div>
+            <div class="row core"><div class="rl">Core<small>the RigorisAI research model</small></div>
+              <div class="props">
+                <div><h4><span class="b">3</span>Research taste</h4><p>Aligned with current standards, learned from editors and referees.</p></div>
+                <div><h4><span class="b">4</span>Long-horizon search</h4><p>Built and tuned for research jobs that run for days, not chat turns.</p></div>
+                <div><h4><span class="b">2</span>Far fewer hallucinations</h4><p>Claims are checked against formal proofs, not taken on faith.</p></div>
+              </div>
+            </div>
+            <div class="row"><div class="rl">Infrastructure</div>
+              <div class="infra"><h4><span class="b">5</span>Shared GPU resources</h4><p>Compute the research community can use together, without a big-tech budget.</p></div>
+            </div>
           </div>
-          <div class="pull"><p>Scientific standards must be built <span>with the research community</span>. AI labs cannot set them alone, and that is our edge.</p></div>
+          <div class="call" style="margin-top:1.6cqw"><p><b>Lean-Nexus is step one:</b> it proves we can deliver verification, the hardest part of research AI, and starts the data flywheel that trains our model.</p></div>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
