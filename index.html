@@ -189,6 +189,7 @@ main{flex:1}
 /* problem slide: cycle diagram + break strip */
 svg.dia{width:100%;height:26cqw;display:block}
 .slide h2.long{font-size:2.55cqw}
+svg.dia.tall{height:34cqw}
 svg.dia text{font-family:var(--sans)}
 .b{display:inline-grid;place-items:center;flex:none;width:2cqw;height:2cqw;border-radius:50%;background:#B4232B;color:#fff;font-family:var(--mono);font-weight:600;font-size:1.05cqw;line-height:1}
 .strip{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink)}
@@ -270,7 +271,7 @@ svg.dia text{font-family:var(--sans)}
   .apps,.props{grid-template-columns:1fr}.apps>div.wide{grid-column:auto}.apps>div,.props>div{border-left:none;border-top:1px solid var(--line);padding:12px 14px}
   .stk h4{font-size:17px}.stk p{font-size:14px}.st-tag{font-size:11px}.fx .b{width:20px;height:20px;font-size:11px}
   .flow{flex-direction:column;gap:4px;padding:10px 0;font-size:12px}.infra{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px}
-  svg.dia{height:auto}.slide h2.long{font-size:24px}.b{width:22px;height:22px;font-size:12px}
+  svg.dia,svg.dia.tall{height:auto}.slide h2.long{font-size:24px}.b{width:22px;height:22px;font-size:12px}
   .strip{grid-template-columns:1fr}.strip>div,.strip>div+div{padding:10px 0;border-left:none;border-bottom:1px solid var(--line)}
   .strip h4{font-size:17px;gap:8px}.strip p{font-size:14px}
   .split{grid-template-columns:1fr;gap:18px}.split .cells h3{font-size:19px}.cells.c1>div{padding:14px 16px}
@@ -529,29 +530,47 @@ footer a:hover{color:var(--accent)}
       <!-- solution -->
       <article class="slide">
         <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Solution:</span> A Research-Native AI Model</h2>
-        <p class="sub">Built with the research community, for long research work. <b>Verification is our first application, not the whole product.</b></p>
-        <div class="sbody" style="gap:0;margin-top:1.6cqw">
-          <div class="stk">
-            <div class="row"><div class="rl">Applications<small>what we ship on the model</small></div>
-              <div class="apps">
-                <div class="wide"><div class="st-tag live">Live now · journal pilot · first step</div><h4>ProReview</h4><p>AI-assisted peer review inside journal workflows, with <b>Lean-Nexus</b> formal verification built in. <span class="fx"><span class="b">1</span>clears the backlog</span> <span class="fx"><span class="b">2</span>catches errors</span></p></div>
-                <div class="next"><div class="st-tag">Next</div><h4>Research agents</h4><p>Long-running search and discovery jobs for researchers.</p></div>
-              </div>
-            </div>
-            <div class="flow"><span>↓ expert-validated data from every review trains the model</span><span>↑ a better model powers better applications</span></div>
-            <div class="row core"><div class="rl">Core<small>the RigorisAI research model</small></div>
-              <div class="props">
-                <div><h4><span class="b">3</span>Research taste</h4><p>Aligned with current standards, learned from editors and referees.</p></div>
-                <div><h4><span class="b">4</span>Long-horizon search</h4><p>Built and tuned for research jobs that run for days, not chat turns.</p></div>
-                <div><h4><span class="b">2</span>Far fewer hallucinations</h4><p>Claims are checked against formal proofs, not taken on faith.</p></div>
-              </div>
-            </div>
-            <div class="row"><div class="rl">Infrastructure</div>
-              <div class="infra"><h4><span class="b">5</span>Shared GPU resources</h4><p>Compute the research community can use together, without a big-tech budget.</p></div>
-            </div>
-          </div>
-          <div class="call" style="margin-top:1.6cqw"><p><b>ProReview is step one:</b> it proves we can deliver verification, the hardest part of research AI, and starts the data flywheel that trains our model.</p></div>
+        <h2 class="long"><span>Our Solution:</span> Products Are the Tip. The Model Is the Iceberg.</h2>
+        <p class="sub">Built with the research community. <b>ProReview is our first product, not our only one.</b></p>
+        <div class="sbody" style="gap:0;margin-top:1.4cqw">
+          <svg class="dia tall" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Iceberg: several products above the waterline (ProReview live, research agents next, AI-lab data and evaluation later); below it the research-native model, expert-validated data and shared GPU resources">
+          <rect x="0" y="96" width="1000" height="304" fill="#F3F2F1"/>
+          <line x1="0" y1="96" x2="1000" y2="96" stroke="#592A2E" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="990" y="88" text-anchor="end" font-family="JetBrains Mono" font-size="12" font-weight="600" letter-spacing="2" fill="#592A2E">PRODUCTS</text>
+          <text x="990" y="118" text-anchor="end" font-family="JetBrains Mono" font-size="12" font-weight="600" letter-spacing="2" fill="#6F696A">POWERED BY</text>
+          <text x="14" y="34" font-family="Source Serif 4" font-style="italic" font-size="15" fill="#592A2E">ProReview is live today.</text>
+          <text x="14" y="54" font-family="Source Serif 4" font-style="italic" font-size="15" fill="#592A2E">More products follow,</text>
+          <text x="14" y="74" font-family="Source Serif 4" font-style="italic" font-size="15" fill="#592A2E">all on the same model.</text>
+          <!-- peaks -->
+          <polygon points="230,96 262,40 392,40 424,96" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="327" y="64" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#1C1C1D">Research agents</text>
+          <text x="327" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#6F696A">NEXT</text>
+          <polygon points="420,96 452,6 582,6 614,96" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.8"/>
+          <text x="517" y="38" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="21" fill="#1C1C1D">ProReview</text>
+          <text x="517" y="60" text-anchor="middle" font-size="12.5" fill="#545052">with Lean-Nexus inside</text>
+          <text x="517" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#592A2E">LIVE · JOURNAL PILOT</text>
+          <polygon points="628,96 660,40 790,40 822,96" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="725" y="64" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="15" fill="#1C1C1D">AI-lab data &amp; evals</text>
+          <text x="725" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#6F696A">LATER</text>
+          <!-- body -->
+          <polygon points="200,96 850,96 900,170 920,300 770,392 280,392 120,300 150,170" fill="#592A2E"/>
+          <text x="525" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="600" letter-spacing="2" fill="#E9D9DA">RESEARCH-NATIVE MODEL</text>
+          <text x="325" y="192" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Research taste</text>
+          <text x="525" y="192" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Long-horizon search</text>
+          <text x="725" y="192" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Far fewer hallucinations</text>
+          <line x1="170" y1="238" x2="890" y2="238" stroke="rgba(255,255,255,.3)"/>
+          <text x="525" y="270" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Expert-validated research data</text>
+          <text x="525" y="291" text-anchor="middle" font-size="12.5" fill="#EADDDD">from every review, the data general-purpose labs don't have</text>
+          <line x1="150" y1="316" x2="890" y2="316" stroke="rgba(255,255,255,.3)"/>
+          <text x="525" y="352" text-anchor="middle" font-family="Source Serif 4" font-weight="600" font-size="17" fill="#fff">Shared GPU resources for the research community</text>
+          <!-- break badges -->
+          <g transform="translate(590,24)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">1</text></g>
+          <g transform="translate(604,60)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">2</text></g>
+          <g transform="translate(325,214)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">3</text></g>
+          <g transform="translate(525,214)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">4</text></g>
+          <g transform="translate(725,214)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">2</text></g>
+          <g transform="translate(525,374)"><use href="#bd"/><text y="4.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="600" font-size="13" fill="#fff">5</text></g>
+        </svg>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span></span></div>
       </article>
