@@ -87,6 +87,104 @@ main{flex:1}
 .slide p.t{font-size:1.38cqw;line-height:1.45;color:var(--muted)}
 .slide p.t b{color:var(--ink)}
 .slide p.big{font-family:var(--serif);font-size:1.75cqw;line-height:1.35;color:var(--ink)}
+.nw{white-space:nowrap}
+.eqbody{justify-content:center;gap:4.6cqw;margin-top:0;padding-bottom:1.6cqw}
+.eqx{display:grid;grid-template-columns:auto auto auto auto auto auto auto;justify-content:start;align-items:center;column-gap:1.5cqw;row-gap:1.4cqw}
+.x-lhs{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.12;color:var(--ink);padding-right:.4cqw}
+.x-op{font-family:var(--display);font-weight:400;font-size:4.2cqw;line-height:1;color:var(--accent)}
+.x-t{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.1;color:var(--ink);white-space:nowrap;padding:1.1cqw 1.4cqw;border-bottom:3px solid var(--ink)}
+.x-ok,.x-miss{grid-row:2;font-family:var(--mono);font-weight:600;font-size:1.05cqw;letter-spacing:.14em;text-transform:uppercase;padding-top:1cqw;border-top:2px solid;position:relative;text-align:center}
+.slide.on .x-ok,.slide.on .x-miss{animation:xin .3s ease both}
+.x-ok{grid-column:3;color:var(--muted);border-color:var(--muted)}
+.slide.on .x-ok{animation-delay:.1s}
+.x-miss{grid-column:5 / span 3;color:var(--accent);border-top:2px dashed var(--accent)}
+.slide.on .x-miss{animation-delay:.25s}
+.x-t:nth-of-type(5),.x-t:nth-of-type(7){color:var(--accent);border-bottom:3px dashed var(--accent)}
+.x-ok::before,.x-ok::after,.x-miss::before,.x-miss::after{content:"";position:absolute;top:-.9cqw;width:2px;height:.9cqw;background:currentColor}
+.x-ok::before,.x-miss::before{left:-1px}.x-ok::after,.x-miss::after{right:-1px}
+.slide.on .x-t:nth-of-type(5),.slide.on .x-t:nth-of-type(7){animation:xmiss .3s ease .25s backwards}
+@keyframes xin{from{opacity:0;transform:translateY(-6px)}}
+@keyframes xmiss{from{color:var(--ink);border-bottom-color:var(--ink);border-bottom-style:solid}}
+.eq-note{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.25;color:var(--ink);padding-top:2.2cqw;border-top:1px solid var(--line)}
+.eq-note span{display:block;color:var(--accent)}
+.slide.on .eq-note{animation:xin .3s ease .4s both}
+.ph{justify-content:center;gap:0;margin-top:2.2cqw}
+.ph-row{display:grid;grid-template-columns:24cqw 1fr;align-items:baseline;padding:1.4cqw 0;border-top:1px solid var(--line)}
+.ph-who{font-family:var(--display);font-style:italic;font-weight:400;font-size:2.5cqw;line-height:1.05;color:var(--accent);padding-right:1.6cqw}
+.ph-bl{list-style:none;display:flex;flex-direction:column;gap:.55cqw}
+.ph-bl li{position:relative;padding-left:1.4cqw;font-size:1.45cqw;line-height:1.4;color:var(--text)}
+.ph-bl li::before{content:"";position:absolute;left:0;top:.62em;width:.5cqw;height:.5cqw;background:var(--accent);transform:rotate(45deg)}
+.ph-row.c{margin-top:1cqw;background:var(--soft);border-top:2px solid var(--accent);padding:1.4cqw 1.8cqw;grid-template-columns:calc(24cqw - 1.8cqw) 1fr}
+.ph-row.c .ph-bl li{color:var(--accent);font-weight:600}
+.ecob{align-items:center;justify-content:center;margin-top:1.6cqw}
+.eco{width:100%;height:auto;max-height:100%;overflow:visible}
+.eco-m{display:none}
+.strain{display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:2.6cqw;margin-top:.6cqw}
+.st-g{min-width:0}.fx2{width:100%;height:auto;display:block}
+.casc{display:flex;flex-direction:column;align-items:stretch}
+.casc .c{display:flex;gap:1.1cqw;align-items:center;padding:1.05cqw 1.3cqw;border:1px solid var(--line);background:var(--bg);font-family:var(--serif);font-weight:600;font-size:1.6cqw;line-height:1.25;color:var(--ink)}
+.casc .c .n{flex:none;width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--accent);color:#FBF7F6;font-family:var(--mono);font-size:1.05cqw;display:grid;place-items:center}
+.casc .dn{align-self:center;color:var(--accent);font-size:1.3cqw;line-height:1;margin:.3cqw 0}
+.casc .c.last{background:var(--accent);border-color:var(--accent);color:#FBF7F6}.casc .c.last .n{background:#FBF7F6;color:var(--accent)}
+.solb{justify-content:center;gap:3.4cqw}
+.sol-st{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.25;color:var(--ink);max-width:62cqw}
+.sol-st span{color:var(--accent)}.sol-st span.nw{color:inherit}
+.sol3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:2cqw}
+.sol3>div{padding:0 2.2cqw;display:flex;flex-direction:column;gap:.8cqw}
+.sol3>div:first-child{padding-left:0}.sol3>div+div{border-left:1px solid var(--line)}
+.sol-n{font-family:var(--mono);font-weight:600;font-size:1.1cqw;color:var(--accent)}
+.sol3 h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:2.3cqw;line-height:1.1;color:var(--accent)}
+.sol3 p{font-size:1.4cqw;line-height:1.45;color:var(--muted)}
+.prodb{justify-content:center}
+.pr2{display:grid;grid-template-columns:1fr 1fr}
+.pr2>div{display:flex;flex-direction:column;gap:1.1cqw;padding:0 3cqw}
+.pr2>div:first-child{padding-left:0}.pr2>div+div{border-left:1px solid var(--line)}
+.pr-h{display:flex;align-items:center;gap:1.2cqw}.pr-h svg{width:3.4cqw;height:3.4cqw;flex:none}
+.pr2 h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:4.2cqw;line-height:1;color:var(--accent)}
+.pr-r{font-family:var(--serif);font-weight:600;font-size:1.9cqw;color:var(--ink)}
+.pr2 p{font-size:1.5cqw;line-height:1.5;color:var(--muted);max-width:36cqw}
+.pr-u{margin-top:1cqw;font-family:var(--mono);font-size:1.1cqw;letter-spacing:.06em;color:var(--faint)}
+.pc{justify-content:center;gap:1.2cqw;margin-top:.4cqw}
+.pc-now{display:grid;grid-template-columns:1fr 1fr}
+.pc-now>div{display:flex;flex-direction:column;gap:.45cqw;padding:0 2.6cqw}
+.pc-now>div:first-child{padding-left:0}.pc-now>div+div{border-left:1px solid var(--line)}
+.pc-tg{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.pc-nm{display:flex;align-items:center;gap:1cqw}.pc-nm svg{width:2.6cqw;height:2.6cqw;flex:none}
+.pc-nm h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:3.1cqw;line-height:1;color:var(--accent)}
+.pc-rl{font-family:var(--serif);font-weight:600;font-size:1.55cqw;color:var(--ink)}
+.pc-now p{font-size:1.2cqw;line-height:1.45;color:var(--muted)}
+.pc-url{margin-top:.2cqw;font-family:var(--mono);font-size:1.05cqw;letter-spacing:.05em;color:var(--accent);text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
+.pc-url:hover{border-color:var(--accent)}
+.pc-flow{display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr;align-items:stretch}
+.pc-flow>.pc-st{padding:0 1.6cqw}.pc-flow>.pc-st:first-child{padding-left:0}.pc-flow>.pc-st+.pc-st{border-left:1px solid rgba(243,242,241,.28)}
+.pc-st{display:flex;flex-direction:column;gap:.45cqw}
+.pc-sn{font-family:var(--mono);font-weight:600;font-size:.95cqw;letter-spacing:.16em;text-transform:uppercase;color:#E9D9DA}
+.pc-st h4{font-family:var(--display);font-style:italic;font-weight:400;font-size:1.75cqw;line-height:1.05;color:#fff}
+.pc-st h4.pc-h2{margin-top:.5cqw}
+.pc-st p{font-size:1.08cqw;line-height:1.4;color:#EADCDD}
+.pc-st ul{list-style:none;display:flex;flex-direction:column;gap:.05cqw;margin-top:.1cqw}
+.pc-st li{font-family:var(--serif);font-weight:600;font-size:1.12cqw;color:#fff;padding-left:1.1cqw;position:relative}
+.pc-st li::before{content:"";position:absolute;left:0;top:.5em;width:.42cqw;height:.42cqw;background:#E9D9DA;transform:rotate(45deg)}
+.pc-ar{align-self:center;font-family:var(--display);font-size:2.4cqw;color:#E9D9DA}
+.pc-next{background:var(--accent);color:#F3F2F1;padding:1.1cqw 2.2cqw 1.2cqw;display:flex;flex-direction:column;gap:.7cqw}
+.pc-bt{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.2em;text-transform:uppercase;color:#E9D9DA}
+.pc-2{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.pc-2 h4{font-family:var(--display);font-style:italic;font-weight:400;font-size:2.2cqw;line-height:1.05;color:#fff;margin-bottom:.35cqw}
+.pc-2 p{font-size:1.2cqw;line-height:1.45;color:#EADCDD}
+.pc-model{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6cqw 2cqw;border-top:1px solid rgba(243,242,241,.3);padding-top:1cqw}
+.pc-model span{font-family:var(--serif);font-weight:600;font-size:1.45cqw;color:#fff}
+.pc-model .pc-ml{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.16em;text-transform:uppercase;color:#E9D9DA}
+.pc-model span+span:not(.pc-ml)::before{content:"";display:inline-block;width:.45cqw;height:.45cqw;background:#E9D9DA;transform:rotate(45deg);margin-right:.9cqw;vertical-align:middle}
+.pc-sm{font-size:1.2cqw;line-height:1.4;color:#EADCDD}.pc-sm b{color:#fff}
+.stats{display:grid;grid-template-columns:1.5fr repeat(3,1fr);border-top:2px solid var(--ink)}
+.stats>div{padding:1cqw 1.4cqw .4cqw;display:flex;flex-direction:column;gap:.3cqw;border-right:1px solid var(--line)}
+.stats>div:last-child{border-right:none}
+.stats .num{font-family:var(--display);font-weight:400;font-size:3.6cqw;line-height:1;color:var(--accent)}
+.stats p{font-size:1.15cqw;line-height:1.35;color:var(--muted)}
+.stats p b{color:var(--ink);font-weight:600}
+.stats .hl{background:var(--accent);padding:1cqw 1.4cqw}
+.stats .hl .num{color:#fff}
+.stats .hl p{color:#EADDDD}
 .call{display:flex;background:var(--bg2);border:1px solid var(--line)}
 .call::before{content:"";width:.42cqw;background:var(--accent);flex:none}
 .call p{padding:1.4cqw 2.2cqw;font-family:var(--serif);font-size:1.7cqw;line-height:1.35;color:var(--ink)}
@@ -123,8 +221,8 @@ main{flex:1}
 .tl .st:nth-child(4) .ln{background:none;border-top:2px dashed var(--accent)}
 .tl .st:last-child .dot{background:var(--bg);border:2px dashed var(--accent)}
 .tl .st:last-child .dot svg{stroke:var(--accent)}
-.tl img,.tl .ph{width:100%;aspect-ratio:1.85;object-fit:cover;border:1px solid var(--line);background:var(--bg2)}
-.tl .ph{border:1px dashed var(--accent);background:var(--soft);display:grid;place-items:center}
+.tl img,.tl .ph{width:100%;aspect-ratio:1.85;object-fit:cover;border:1px solid var(--line);background:var(--bg2)}.tl img{object-fit:contain;background:#fff}
+.tl .ph{border:1px dashed var(--accent);background:var(--soft);display:grid;place-items:center;margin-top:0}
 .tl .ph svg{width:55%;height:auto}
 .tl h3{font-size:1.6cqw}
 .tl p.t{font-size:1.15cqw}
@@ -177,7 +275,7 @@ main{flex:1}
   .slide h3,.tl h3,.person{font-size:19px}
   .slide p.t,.tl p.t,.rev p{font-size:14.5px}
   .slide p.big,.call p{font-size:17px}.call p{padding:14px 18px}.call::before{width:4px}
-  .call.sm p{font-size:15px}.pull p{font-size:21px}.pull{gap:14px}.pull::before{width:3px}
+  .call.sm p{font-size:15px}.stats{grid-template-columns:1fr 1fr}.stats>div{padding:12px 12px 10px!important;border-bottom:1px solid var(--line)}.stats .num{font-size:34px}.stats p{font-size:13.5px}.stats .hl{grid-column:span 2}.pc{gap:16px;margin-top:12px}.pc-now{grid-template-columns:1fr}.pc-now>div{padding:12px 0!important;border-left:none!important;gap:6px}.pc-now>div+div{border-top:1px solid var(--line)}.pc-tg,.pc-bt,.pc-model .pc-ml{font-size:10.5px}.pc-nm svg{width:26px;height:26px}.pc-nm h3{font-size:28px}.pc-rl{font-size:16px}.pc-now p,.pc-2 p,.pc-sm{font-size:14px}.pc-next{padding:16px;gap:12px}.pc-2{grid-template-columns:1fr;gap:12px}.pc-2 h4{font-size:21px}.pc-flow{grid-template-columns:1fr;gap:0}.pc-flow>.pc-st{padding:10px 0!important;border-left:none!important}.pc-flow>.pc-st+.pc-st{border-top:1px solid rgba(243,242,241,.28)}.pc-ar{transform:rotate(90deg);justify-self:center;font-size:20px}.pc-sn{font-size:10.5px}.pc-st h4{font-size:20px}.pc-st p{font-size:14px}.pc-st li{font-size:14.5px;padding-left:12px}.pc-st li::before{width:5px;height:5px}.pc-url{font-size:12px}.pc-model{gap:6px 14px}.pc-model span{font-size:15px}.pc-model .pc-ml{width:100%}.pc-model span+span:not(.pc-ml)::before{width:5px;height:5px;margin-right:8px}.solb{gap:22px}.sol-st{font-size:21px;max-width:none}.sol3{grid-template-columns:1fr;padding-top:6px}.sol3>div{padding:14px 0!important;border-left:none!important;border-bottom:1px solid var(--line);gap:6px}.sol-n{font-size:11px}.sol3 h3{font-size:22px}.sol3 p{font-size:14.5px}.pr2{grid-template-columns:1fr}.pr2>div{padding:16px 0!important;border-left:none!important;gap:8px}.pr2>div+div{border-top:1px solid var(--line)!important}.pr-h svg{width:30px;height:30px}.pr2 h3{font-size:32px}.pr-r{font-size:17px}.pr2 p{font-size:14.5px;max-width:none}.pr-u{font-size:11px}.ecob{margin-top:12px}.eco{display:none}.eco.eco-m{display:block;max-width:360px;margin:0 auto}.strain{grid-template-columns:1fr;gap:16px}.fx2{max-height:none}.casc .c{font-size:15px;padding:10px 12px;gap:10px}.casc .c .n{width:22px;height:22px;font-size:12px}.casc .dn{font-size:14px;margin:3px 0}.ph{margin-top:16px}.ph-row{grid-template-columns:1fr;padding:14px 0;gap:8px}.ph-row.c{padding:14px}.ph-who{font-size:22px}.ph-bl{flex-direction:column;gap:6px}.ph-bl li{font-size:14.5px;padding-left:14px}.ph-bl li::before{width:5px;height:5px}.eqbody{gap:22px}.eqx{grid-template-columns:1fr;row-gap:6px}.x-lhs{font-size:24px}.x-op{font-size:28px}.x-t{font-size:20px;padding:6px 0;justify-self:start}.x-ok,.x-miss{display:none}.x-lhs br{display:none}.eq-note{font-size:20px;padding-top:16px}.s-foot .sf{font-size:13px}.pull p{font-size:21px}.pull{gap:14px}.pull::before{width:3px}
   .strong{font-size:16px}
   .slide.hero{min-height:520px}
   .hero-top{top:22px;left:22px;right:22px}.hero-top .lg{font-size:19px;gap:8px}.hero-top .lg svg{width:22px;height:22px}.hero-top .url{display:none}
@@ -293,7 +391,7 @@ footer a:hover{color:var(--accent)}
   .dots{gap:5px;flex-wrap:nowrap}.dots button{width:11px}
   .connect{padding:28px 22px}
 }
-@media (prefers-reduced-motion:reduce){.stage.start .arrow.right{animation:none}.panel{animation:none}.slide,.slide.on{transition:none}}
+@media (prefers-reduced-motion:reduce){.slide.on .x-ok,.slide.on .x-miss,.slide.on .eq-note,.slide.on .x-t{animation:none}.stage.start .arrow.right{animation:none}.panel{animation:none}.slide,.slide.on{transition:none}}
 </style>
 </head>
 <body>
@@ -318,71 +416,107 @@ footer a:hover{color:var(--accent)}
 <section class="panel" id="p-about" role="tabpanel">
   <div class="wrap deck-wrap">
     <div class="deck-head">
-      <div class="kicker">Overview · 8 slides</div>
+      <div class="kicker">Overview · 10 slides</div>
       <div class="hint"><span class="hint-desk">Click the arrows or use the ← → keys to turn pages</span><span class="hint-mob">Swipe or tap → to turn pages</span></div>
     </div>
 
     <div class="stage" id="stage" tabindex="0" aria-roledescription="slideshow" aria-label="RigorisAI introduction">
 
       <!-- 1 cover -->
-      <article class="slide hero tone" aria-label="Slide 1 of 8">
+      <article class="slide hero tone" aria-label="Slide 1 of 10">
         <canvas class="contour" data-seed="23" aria-hidden="true"></canvas>
         <div class="hero-top"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div></div>
-        <h1>Building <i>AI-for-Science Tools, Protocols,</i> and <i>Expert-Validated Data Flywheels</i></h1>
+        <h1>Guiding <span class="nw">AI-assisted</span> scientific discovery <i>toward what matters.</i></h1>
         <div class="hero-bot"><div class="who">Guanting Chen</div><div class="hrole">Founder and Chief Scientist</div></div>
       </article>
 
       <!-- 2 problem -->
-      <article class="slide" aria-label="Slide 2 of 8">
-        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>The Problem:</span> AI-for-Science is Still Underdeveloped</h2>
-        <div class="sbody" style="justify-content:center">
-          <div class="cells c2">
-            <div><div class="cn">01</div><h3>For the research community</h3><p class="t">AI-generated research is <b>overwhelming</b> the research community, especially the <b>peer-review system</b></p></div>
-            <div><div class="cn">02</div><h3>For AI labs</h3><p class="t">Their approaches to scientific discovery <b>remain flawed and face opposition</b> from the research community</p></div>
+      <article class="slide" aria-label="Slide 2 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>The Problem</span></h2>
+        <div class="sbody eqbody">
+          <div class="eqx" role="img" aria-label="Scaling Scientific Discovery equals Research Output plus Judgment plus Direction. AI is scaling Research Output; scalable Judgment and Direction are missing.">
+            <div class="x-lhs">Scaling Scientific <br>Discovery</div>
+            <div class="x-op">=</div>
+            <div class="x-t">Research Output</div>
+            <div class="x-op">+</div>
+            <div class="x-t">Judgment</div>
+            <div class="x-op">+</div>
+            <div class="x-t">Direction</div>
+            <div class="x-ok"><span>AI is scaling this</span></div>
+            <div class="x-miss"><span>Missing at scale</span></div>
           </div>
-          <div class="call"><p>We need better <b>tools and more importantly, protocols,</b> in the area of AI-for-Science.</p></div>
+          <p class="eq-note">AI is scaling research output.<span>But scalable judgment and direction are missing.</span></p>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>02</span></div>
       </article>
 
-      <!-- 3 solution -->
-      <article class="slide" aria-label="Slide 3 of 8">
-        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Solution:</span> We Provide the Tools and Protocols</h2>
-        <p class="sub">Our familiarity with the research and academic community enables us to build the right tools and protocols.</p>
-        <div class="sbody">
-          <div class="cells c2">
-            <div><div class="cn">01</div><p class="big">We build AI-for-Science tools that <b>researchers actually need</b>.</p></div>
-            <div><div class="cn">02</div><p class="big">We collaborate with <b>academic journals</b> to establish rigorous AI-for-science research <b>protocols</b>.</p></div>
-          </div>
-          <p class="strong">Establishing rigorous scientific protocols is the hard part, and it is what makes us different.</p>
-          <div class="pull"><p>Scientific standards must be established with the <span>research community</span>, and the protocols cannot be developed by AI labs alone.</p></div>
+      <!-- 3 phenomenon & consequences -->
+      <article class="slide" aria-label="Slide 3 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>The Problem:</span> What We See Today</h2>
+        <div class="sbody ph">
+          <div class="ph-row"><div class="ph-who">Researchers</div><ul class="ph-bl"><li>Unclear priorities and directions</li><li>Difficulty evaluating correctness and significance</li><li>Uncertain roles in human–AI collaboration</li></ul></div>
+          <div class="ph-row"><div class="ph-who">AI labs</div><ul class="ph-bl"><li>Unclear contribution to shared scientific understanding</li><li>Skepticism and resistance from academia</li></ul></div>
+          <div class="ph-row c"><div class="ph-who">Consequences for scientific discovery</div><ul class="ph-bl"><li>Overloaded peer review</li><li>Valuable discoveries buried in noise</li><li>Misaligned incentives</li></ul></div>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>03</span></div>
       </article>
 
-      <!-- 4 product -->
-      <article class="slide" aria-label="Slide 4 of 8">
-        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
-        <h2><span>Our Product:</span> Lean-Nexus and ProReview</h2>
-        <p class="sub"><b style="color:var(--accent)">Lean-Nexus</b> and <b style="color:var(--accent)">ProReview</b> form an AI-for-Science platform that benefits both the <b>research community</b> and <b>AI labs</b></p>
-        <div class="sbody">
-          <div class="cells c3">
-            <div><div class="cn">01</div><h3>Tools built for AI-for-Science</h3><p class="t"><b style="color:var(--accent)">Lean-Nexus</b>: AI-based research verification tools that researchers and AI labs want to use.</p></div>
-            <div><div class="cn">02</div><h3>Protocols built for AI-for-Science</h3><p class="t"><b style="color:var(--accent)">ProReview</b>: A platform for domain-specific editors and reviewers to establish peer-review standards and AI-based research protocols.</p></div>
-            <div><div class="cn">03</div><h3>Domain-Specific Data and Workflows</h3><p class="t">Together, these tools can provide data and workflows for AI labs to train their next-generation AI models.</p></div>
-          </div>
-          <div class="call dark"><p><b>ProReview</b> is the <b>first product in the world</b> to collaborate with leading mathematical journals on AI-assisted peer-review and research verification.</p></div>
+      <!-- 5 the ecosystem under strain -->
+      <article class="slide" aria-label="Slide 4 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>The Problem:</span> The Ecosystem Under Strain</h2>
+        <div class="sbody strain"><div class="st-g"><svg class="fx2" viewBox="0 0 784 460" role="img" aria-label="The research ecosystem under strain: AI floods editors and referees with manuscripts; they cannot evaluate and certify correctly; published research output becomes unreliable; real scientific discovery suffers; the trust gap between the scientific community and industry widens." xmlns="http://www.w3.org/2000/svg"><defs><marker id="my" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#592A2E"/></marker>
+<pattern id="hy" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#592A2E" fill-opacity=".14"/><line x1="0" y1="0" x2="0" y2="10" stroke="#592A2E" stroke-width="2.2" stroke-opacity=".3"/></pattern>
+<radialGradient id="gy"><stop offset="0" stop-color="#592A2E" stop-opacity=".15"/><stop offset="1" stop-color="#592A2E" stop-opacity="0"/></radialGradient>
+<symbol id="dy" viewBox="0 0 12 15"><path d="M1,1 H8 L11,4 V14 H1 Z" fill="#FDFCFB" stroke="#592A2E" stroke-width=".9"/><path d="M8,1 V4 H11" fill="none" stroke="#592A2E" stroke-width=".9"/><path d="M3,7 H9 M3,9.5 H9 M3,12 H7" stroke="#592A2E" stroke-width=".7" opacity=".6"/></symbol></defs><rect x="6" y="6" width="548" height="448" rx="64" fill="#F8F1F1" stroke="#592A2E" stroke-width="1.8"/><text x="44" y="62" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="30" fill="#592A2E">Scientific Community</text><circle cx="690" cy="300" r="88" fill="#F3F2F1" stroke="#1C1C1D" stroke-width="1.5"/><text x="690" y="274" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#1C1C1D">Science &amp;</text><text x="690" y="302" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#1C1C1D">Technology</text><text x="690" y="330" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#1C1C1D">Industry</text><rect x="44" y="118" width="176" height="64" rx="8" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.7"/><text x="132.0" y="157.92" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#1C1C1D">Researchers</text><rect x="168" y="102" width="52" height="26" rx="13" fill="#592A2E"/><text x="194" y="120" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="13.5" fill="#FBF7F6">+ AI</text><use href="#dy" x="232" y="147" width="19" height="24" transform="rotate(8 241 159)" opacity="0.45"/><use href="#dy" x="248" y="125" width="19" height="24" transform="rotate(-8 257 137)" opacity="0.56"/><use href="#dy" x="265" y="147" width="19" height="24" transform="rotate(8 274 159)" opacity="0.67"/><use href="#dy" x="281" y="125" width="19" height="24" transform="rotate(-8 290 137)" opacity="0.78"/><use href="#dy" x="298" y="147" width="19" height="24" transform="rotate(8 307 159)" opacity="0.89"/><use href="#dy" x="314" y="125" width="19" height="24" transform="rotate(-8 323 137)" opacity="1.00"/><use href="#dy" x="352" y="86" width="20" height="25" transform="rotate(-7 362 98)"/><use href="#dy" x="378" y="81" width="20" height="25" transform="rotate(5 388 93)"/><use href="#dy" x="404" y="87" width="20" height="25" transform="rotate(-4 414 99)"/><use href="#dy" x="430" y="81" width="20" height="25" transform="rotate(8 440 93)"/><use href="#dy" x="456" y="86" width="20" height="25" transform="rotate(-6 466 98)"/><circle cx="430" cy="150" r="90" fill="url(#gy)"/><rect x="332" y="110" width="196" height="80" rx="8" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.7" stroke-dasharray="7 5"/><text x="430.0" y="145.26999999999998" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#1C1C1D">Editors &amp;</text><text x="430.0" y="170.57" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#1C1C1D">Referees</text><path d="M430,194 L430,232" stroke="#592A2E" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><path d="M430,268 L430,302" stroke="#592A2E" stroke-width="2.2" stroke-dasharray="6 6" fill="none" marker-end="url(#my)"/><circle cx="430" cy="250" r="16" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.8"/><text x="430" y="257" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="20" fill="#592A2E">?</text><text x="404" y="246" text-anchor="end" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="14" letter-spacing="1.4" fill="#592A2E">EVALUATE &amp;</text><text x="404" y="265" text-anchor="end" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="14" letter-spacing="1.4" fill="#592A2E">CERTIFY</text><circle cx="274" cy="350" r="92" fill="#FFFFFF" fill-opacity=".55" stroke="#592A2E" stroke-width="1.8"/><text x="226" y="344" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="22" fill="#592A2E">Scientific</text><text x="226" y="370" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="22" fill="#592A2E">Discovery</text><rect x="282" y="306" width="246" height="88" rx="8" fill="url(#hy)" stroke="#592A2E" stroke-width="1.7" stroke-dasharray="7 5"/><text x="405.0" y="345.27000000000004" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#592A2E">Published</text><text x="405.0" y="370.57" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#592A2E">Research Output</text><path d="M530,350 L560,346" stroke="#592A2E" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><path d="M600,343 L590,344" stroke="#592A2E" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".4"/><path d="M576,150 L564,190 L583,230 L563,270 L582,310 L564,350 L578,388" fill="none" stroke="#592A2E" stroke-width="2.8" stroke-linejoin="round"/><path d="M562,418 L536,418" stroke="#592A2E" stroke-width="2.2" marker-end="url(#my)"/><path d="M592,418 L618,418" stroke="#592A2E" stroke-width="2.2" marker-end="url(#my)"/><text x="577" y="452" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="15" letter-spacing="2" fill="#592A2E">TRUST GAP</text><circle cx="276" cy="98" r="16" fill="#592A2E"/><text x="276" y="103.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">1</text><circle cx="528" cy="110" r="16" fill="#592A2E"/><text x="528" y="115.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">2</text><circle cx="528" cy="306" r="16" fill="#592A2E"/><text x="528" y="311.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">3</text><circle cx="206" cy="280" r="16" fill="#592A2E"/><text x="206" y="285.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">4</text><circle cx="577" cy="120" r="16" fill="#592A2E"/><text x="577" y="125.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">5</text></svg></div><div class="casc" role="list"><div class="c"><span class="n">1</span>AI floods the system with manuscripts.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">2</span>Editors and referees can’t keep up.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">3</span>Quality and reputation become unreliable.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">4</span>Real scientific discovery is at risk as research loses direction and taste.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">5</span>The trust gap widens.</div></div>
         </div>
         <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>04</span></div>
       </article>
 
+      <!-- 5 solution -->
+      <article class="slide" aria-label="Slide 5 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>Our Solution</span></h2>
+        <div class="sbody solb">
+          <p class="sol-st">We build the tools and the standards for how <span class="nw">AI-assisted</span> science is <span>evaluated and certified at scale.</span></p>
+          <div class="sol3">
+            <div><h3>A clear human–AI boundary</h3><p>Editors decide what matters; AI does the verification.</p></div>
+            <div><h3>Scientific evaluation that scales</h3><p>The AI verification engine saves editors’ time so they can focus on the direction and significance of the science.</p></div>
+            <div><h3>Backed by the scientific community</h3><p>We are running the first pilots of AI-assisted review with academic journals.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>05</span></div>
+      </article>
+
+      <!-- 6 products -->
+      <article class="slide" aria-label="Slide 6 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>Our Products</span></h2>
+        <div class="sbody pc">
+          <div class="pc-now">
+            <div><div class="pc-tg">Live · Journal pilot</div><div class="pc-nm"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="13.5" fill="none" stroke="#1C1C1D" stroke-width="3"/><line x1="12.5" y1="16" x2="25.5" y2="16" stroke="#1C1C1D" stroke-width="3" stroke-linecap="round"/><line x1="12.5" y1="22.5" x2="21" y2="22.5" stroke="#1C1C1D" stroke-width="3" stroke-linecap="round"/><line x1="29" y1="29" x2="39" y2="39" stroke="#1C1C1D" stroke-width="3.4" stroke-linecap="round"/></svg><h3>ProReview</h3></div><div class="pc-rl">The editorial workflow platform</div><p>Helps editors and referees screen manuscripts, discuss them, and make better decisions faster.</p><a class="pc-url" href="https://proreview.leannexus.ai" target="_blank" rel="noopener">proreview.leannexus.ai ↗</a></div>
+            <div><div class="pc-tg">Live · Inside ProReview</div><div class="pc-nm"><svg viewBox="-4 -4 108 108" aria-hidden="true"><use href="#lnmark"/></svg><h3>LeanNexus</h3></div><div class="pc-rl">The verification engine</div><p>Formalizes research mathematics into machine-checked, Lean-based proofs and pinpoints where an argument breaks.</p><a class="pc-url" href="https://atlas.leannexus.ai" target="_blank" rel="noopener">atlas.leannexus.ai ↗</a></div>
+          </div>
+          <div class="pc-next">
+            <div class="pc-bt">Next</div>
+            <div class="pc-flow">
+              <div class="pc-st"><h4>Expert-validated research data</h4><p>As editors and referees adopt ProReview, we build up expert judgment on how research should be evaluated, while manuscripts stay private.</p></div>
+              <div class="pc-st"><h4>A research-native model</h4><p>Learns from these expert judgments, with shared GPU resources for the research community.</p><ul><li>Research taste</li><li>Long-horizon search</li><li>Far fewer hallucinations</li></ul></div>
+              <div class="pc-st"><h4>Research agents</h4><p>Help researchers choose directions and carry out long-horizon research.</p></div>
+              <div class="pc-st"><h4>AI-lab data &amp; evaluations</h4><p>Expert-validated data and evaluations for AI labs.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>06</span></div>
+      </article>
+
       <!-- 5 progress -->
-      <article class="slide" aria-label="Slide 5 of 8">
-        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <article class="slide" aria-label="Slide 7 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
         <h2>Progress and Next Milestones</h2>
-        <div class="sbody" style="gap:1.6cqw;margin-top:1.8cqw">
+        <div class="sbody" style="gap:1.4cqw;margin-top:1.2cqw">
           <div class="tl">
             <div class="st"><div class="d">May 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div class="ln"></div></div><img src="../assets/m1-workshop.jpg" alt="GenAI for Operational Decision-making workshop, May 2026"><h3>Prototype Model</h3><p class="t">Presented at the “GenAI for Operational Decision-making” workshop at Columbia University</p></div>
             <div class="st"><div class="d">July 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div><div class="ln"></div></div><img src="../assets/m2-leannexus.jpg" alt="Lean-Nexus website: Research papers, rebuilt as verifiable mathematics using AI"><h3>Live platform</h3><p class="t">Lean-Nexus became operational.</p></div>
@@ -390,14 +524,19 @@ footer a:hover{color:var(--accent)}
             <div class="st"><div class="d">Oct 2026</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></div><div class="ln"></div></div><img src="../assets/m4-pilot.jpg" alt="Journal reviewer list showing RigorisAI, AI-Assisted Review"><h3>Academic pilot</h3><p class="t">AI-assisted editorial review pilot with Mathematics of Operations Research.</p></div>
             <div class="st"><div class="d">NEXT</div><div class="rail"><div class="dot"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div></div><div class="ph"><svg viewBox="0 0 120 70" aria-hidden="true"><circle cx="60" cy="35" r="16" fill="none" stroke="#592A2E" stroke-opacity=".35"/><circle cx="60" cy="35" r="28" fill="none" stroke="#592A2E" stroke-opacity=".25" stroke-dasharray="3 3"/><rect x="54" y="29" width="12" height="12" rx="1.5" fill="#592A2E"/><g fill="#FDFCFB" stroke="#592A2E" stroke-dasharray="2 2"><circle cx="36" cy="14" r="4"/><circle cx="90" cy="18" r="4"/><circle cx="100" cy="44" r="4"/><circle cx="24" cy="48" r="4"/><circle cx="70" cy="64" r="4"/></g><circle cx="42" cy="30" r="4" fill="#592A2E"/><circle cx="80" cy="42" r="4" fill="#592A2E"/></svg></div><h3>Next milestones</h3><p class="t">Expand journal partnerships and establish repeatable verification workflows.</p></div>
           </div>
-          <div class="call sm"><p>Piloting AI-assisted peer review in collaboration with <b>INFORMS’ Mathematics of Operations Research</b>.<br>First AI-assisted peer-review pilot in the world, integrating <b>formal mathematical verification</b> with <b>established journal editorial workflows</b>.</p></div>
+          <div class="stats">
+            <div class="hl"><div class="num">1st</div><p>AI-assisted review pilot at a leading journal: <i>Mathematics of Operations Research</i></p></div>
+            <div><div class="num">14</div><p>editors onboarded</p></div>
+            <div><div class="num">23</div><p>manuscripts fully analyzed, with <b>both editor screenings complete</b></p></div>
+            <div><div class="num">1,553</div><p>user interactions (views and clicks) through Nov 28, 2026</p></div>
+          </div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>05</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>07</span></div>
       </article>
 
       <!-- 6 business -->
-      <article class="slide" aria-label="Slide 6 of 8">
-        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <article class="slide" aria-label="Slide 8 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
         <h2>Business Model</h2>
         <div class="sbody" style="gap:1.5cqw;margin-top:1.8cqw">
           <div class="rev">
@@ -412,12 +551,12 @@ footer a:hover{color:var(--accent)}
             <div><span class="cn">03</span>Collaborate with frontier AI labs</div>
           </div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>06</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>08</span></div>
       </article>
 
       <!-- 7 team -->
-      <article class="slide" aria-label="Slide 7 of 8">
-        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Building AI-for-Science Tools, Protocols, and Expert-Validated Data Flywheels</div></div>
+      <article class="slide" aria-label="Slide 9 of 10">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
         <h2><span>Our Team:</span> Built by the Right Team for the Right Market</h2>
         <div class="sbody" style="gap:1.1cqw;margin-top:1.8cqw">
           <div style="display:flex;gap:1.6cqw;align-items:baseline;flex-wrap:wrap"><span class="lab">Team built for AI-for-Science</span><p class="t">We combine <b>scientific expertise</b>, <b>AI technology</b>, and <b>engineering experience</b></p></div>
@@ -433,11 +572,11 @@ footer a:hover{color:var(--accent)}
             <div><p>Also advised by other leading researchers from <b>Stanford, Caltech, NYU,</b> and other top institutions</p></div>
           </div>
         </div>
-        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>07</span></div>
+        <div class="s-foot"><span class="wm sf"><i>R</i>igoris<i>AI</i></span><span>09</span></div>
       </article>
 
       <!-- 8 thanks -->
-      <article class="slide hero thanks tone" aria-label="Slide 8 of 8">
+      <article class="slide hero thanks tone" aria-label="Slide 10 of 10">
         <canvas class="contour" data-seed="41" aria-hidden="true"></canvas>
         <div class="hero-top"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div></div>
         <h1>Thank you for your <i>time!</i></h1>
@@ -451,7 +590,7 @@ footer a:hover{color:var(--accent)}
     <div class="ctrl">
       <button id="prev" aria-label="Previous slide">← <span class="l">Prev</span></button>
       <div class="dots" id="dots"></div>
-      <span class="count" id="count">1 / 8</span>
+      <span class="count" id="count">1 / 10</span>
       <button id="next" class="go" aria-label="Next slide"><span class="l">Next slide</span> →</button>
     </div>
   </div>
