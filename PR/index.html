@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ctext x=%2216%22 y=%2225%22 text-anchor=%22middle%22 font-family=%22Georgia,serif%22 font-size=%2226%22 fill=%22%23592A2E%22%3ER%3C/text%3E%3C/svg%3E">
+<title>Guiding AI-assisted scientific discovery toward what matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200..800;1,200..800&family=Source+Serif+4:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1c1d;overflow:hidden;font-family:'IBM Plex Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;font-weight:inherit}
+h1,h2,h3{font-weight:600}
+hr{margin:0;border:0}
+a{color:inherit}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.contour{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide.active .rise{animation:rise .6s ease-out both}
+.d1{animation-delay:.1s!important}.d2{animation-delay:.25s!important}.d3{animation-delay:.4s!important}.d4{animation-delay:.55s!important}.d5{animation-delay:.7s!important}
+@media (prefers-reduced-motion:reduce){.slide.active .rise{animation:none}.slide{transition:none}}
+/* controls */
+#ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;background:rgba(28,28,29,.82);border:1px solid rgba(255,255,255,.12);border-radius:999px;backdrop-filter:blur(8px);opacity:0;transition:opacity .3s;z-index:10}
+body.show-ui #ui,#ui:focus-within{opacity:1}
+#ui button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:999px;display:grid;place-items:center;color:#f3f2f1}
+#ui button:hover{background:rgba(255,255,255,.12)}
+#ui button:focus-visible{outline:2px solid #c9a0a4}
+#ui svg{width:18px;height:18px}
+#count{font-family:'JetBrains Mono',monospace;font-size:13px;color:#cbc6c6;min-width:54px;text-align:center}
+#progress{position:fixed;left:0;top:0;height:3px;background:#592A2E;transition:width .4s ease;z-index:10}
+#notes{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);width:min(900px,92vw);max-height:40vh;overflow:auto;padding:18px 22px;background:rgba(28,28,29,.92);color:#f3f2f1;border:1px solid rgba(255,255,255,.14);border-radius:12px;font:15px/1.55 'IBM Plex Sans',sans-serif;white-space:pre-line;display:none;z-index:10}
+#notes.on{display:block}
+#notes b{display:block;font:500 11px 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#c9a0a4;margin-bottom:8px}
+/* deck slides 02-04, ported from /deck/ (scoped under .dk) */
+.dk{
+  --accent:#592A2E; --ink:#1C1C1D; --text:#333234; --muted:#545052; --faint:#6F696A;
+  --bg:#FDFCFB; --bg2:#F3F2F1; --line:#CBC6C6; --soft:#F8F1F1;
+  --display:'Newsreader',Georgia,serif; --serif:'Source Serif 4',Georgia,serif;
+  --sans:'IBM Plex Sans',Arial,sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+}
+.dk,.dk *{box-sizing:border-box;margin:0;padding:0}
+.dk a{color:var(--accent)}
+.dk b,.dk strong{font-weight:600}
+.dk .wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 32px}
+.dk .mark{flex:none}
+.dk .wm i{font-style:normal;color:var(--accent)}
+.dk .s-foot .sf{font-family:var(--display);letter-spacing:0;font-size:1.35cqw;color:var(--ink)}
+.dk header.top{position:sticky;top:0;z-index:20;background:rgba(253,252,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.dk header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.dk .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:var(--display);font-size:25px;line-height:1}
+.dk .tabs{display:flex;gap:4px;height:100%}
+.dk .tabs a{display:flex;align-items:center;gap:10px;padding:0 20px;height:100%;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.dk .tabs a .n{color:var(--line);font-weight:500}
+.dk .tabs a:hover{color:var(--ink)}
+.dk .tabs a[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.dk .tabs a[aria-selected="true"] .n{color:var(--accent)}
+.dk main{flex:1}
+.dk .panel{display:none;animation:in .35s ease both}
+.dk .panel.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.dk .deck-wrap{padding-top:36px;padding-bottom:56px}
+.dk .deck-head{max-width:calc((100vh - 230px) * 16 / 9);min-width:min(100%,760px);margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.dk .kicker{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.dk .deck-head .hint{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.dk .hint-mob{display:none}
+.dk .progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(203,198,198,.45);z-index:6}
+.dk .progress span{display:block;height:100%;width:12.5%;background:var(--accent);transition:width .35s ease}
+.dk .arrow{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);z-index:6;height:48px;min-width:48px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;cursor:pointer;background:rgba(253,252,251,.94);border:1px solid var(--line);box-shadow:0 8px 24px -10px rgba(28,28,29,.35);color:var(--accent);transition:background .2s,color .2s,opacity .2s}
+.dk .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dk .arrow.left{left:12px;padding:0}
+.dk .arrow.right{right:12px}
+.dk .arrow .al{display:none;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.dk .arrow:hover{background:var(--accent);color:#FBF7F6;border-color:var(--accent)}
+.dk .arrow:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dk .arrow[disabled]{opacity:0;pointer-events:none}
+.dk .stage.start .arrow.right{background:var(--accent);color:#FBF7F6;border-color:var(--accent);padding:0 20px 0 24px;animation:nudge 1.6s ease-in-out infinite}
+.dk .stage.start .arrow.right .al{display:inline}
+@keyframes nudge{0%,100%{transform:translateY(-50%) translateX(0)}50%{transform:translateY(-50%) translateX(6px)}}
+.dk .ctrl button.go{background:var(--accent);border-color:var(--accent);color:#FBF7F6}
+.dk .ctrl button.go:hover{color:#fff;filter:brightness(1.15)}
+.dk .stage{position:relative;max-width:calc((100vh - 230px) * 16 / 9);min-width:min(100%,760px);margin:0 auto;container-type:inline-size;aspect-ratio:16/9;background:var(--bg);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(28,28,29,.35);overflow:hidden;touch-action:pan-y}
+.dk .dslide{position:absolute;inset:0;display:flex;flex-direction:column;padding:8.4cqw 6.6cqw 5.6cqw;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.dk .dslide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.dk .dslide.tone{background:var(--bg2)}
+.dk .s-bar{position:absolute;top:2.7cqw;left:6.6cqw;right:6.6cqw;display:flex;justify-content:space-between;align-items:center;padding-bottom:.95cqw;border-bottom:1px solid var(--line)}
+.dk .s-bar .lg{display:flex;align-items:center;gap:.7cqw;font-family:var(--display);font-size:1.55cqw;color:var(--ink)}
+.dk .s-bar .lg svg{width:1.8cqw;height:1.8cqw}
+.dk .s-bar .tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.3cqw;color:var(--accent)}
+.dk .s-foot{position:absolute;bottom:2.5cqw;left:6.6cqw;right:6.6cqw;display:flex;justify-content:space-between;font-family:var(--mono);font-size:1.05cqw;letter-spacing:.2em;color:var(--faint)}
+.dk .dslide h2{font-family:var(--serif);font-weight:600;font-size:3.15cqw;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.dk .dslide h2 span{color:var(--accent)}
+.dk .dslide .sub{font-size:1.45cqw;color:var(--muted);margin-top:.8cqw}
+.dk .dslide .sub b{color:var(--ink)}
+.dk .sbody{display:flex;flex-direction:column;gap:2cqw;margin-top:2.4cqw;flex:1}
+.dk .cells{display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.dk .cells.c2{grid-template-columns:1fr 1fr}
+.dk .cells.c3{grid-template-columns:repeat(3,1fr)}
+.dk .cells>div{padding:1.9cqw 2.1cqw;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.6cqw}
+.dk .cn{font-family:var(--mono);font-weight:600;font-size:1.1cqw;color:var(--accent)}
+.dk .dslide h3{font-family:var(--serif);font-weight:600;font-size:1.95cqw;line-height:1.2;color:var(--ink)}
+.dk .dslide p.t{font-size:1.38cqw;line-height:1.45;color:var(--muted)}
+.dk .dslide p.t b{color:var(--ink)}
+.dk .dslide p.big{font-family:var(--serif);font-size:1.75cqw;line-height:1.35;color:var(--ink)}
+.dk .nw{white-space:nowrap}
+.dk .eqbody{justify-content:center;gap:4.6cqw;margin-top:0;padding-bottom:1.6cqw}
+.dk .eqx{display:grid;grid-template-columns:auto auto auto auto auto auto auto;justify-content:start;align-items:center;column-gap:1.5cqw;row-gap:1.4cqw}
+.dk .x-lhs{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.12;color:var(--ink);padding-right:.4cqw}
+.dk .x-op{font-family:var(--display);font-weight:400;font-size:4.2cqw;line-height:1;color:var(--accent)}
+.dk .x-t{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.1;color:var(--ink);white-space:nowrap;padding:1.1cqw 1.4cqw;border-bottom:3px solid var(--ink)}
+.dk .x-ok,.dk .x-miss{grid-row:2;font-family:var(--mono);font-weight:600;font-size:1.05cqw;letter-spacing:.14em;text-transform:uppercase;padding-top:1cqw;border-top:2px solid;position:relative;text-align:center}
+.dk .dslide.on .x-ok,.dk .dslide.on .x-miss{animation:xin .3s ease both}
+.dk .x-ok{grid-column:3;color:var(--muted);border-color:var(--muted)}
+.dk .dslide.on .x-ok{animation-delay:.1s}
+.dk .x-miss{grid-column:5 / span 3;color:var(--accent);border-top:2px dashed var(--accent)}
+.dk .dslide.on .x-miss{animation-delay:.25s}
+.dk .x-t:nth-of-type(5),.dk .x-t:nth-of-type(7){color:var(--accent);border-bottom:3px dashed var(--accent)}
+.dk .x-ok::before,.dk .x-ok::after,.dk .x-miss::before,.dk .x-miss::after{content:"";position:absolute;top:-.9cqw;width:2px;height:.9cqw;background:currentColor}
+.dk .x-ok::before,.dk .x-miss::before{left:-1px}
+.dk .x-ok::after,.dk .x-miss::after{right:-1px}
+.dk .dslide.on .x-t:nth-of-type(5),.dk .dslide.on .x-t:nth-of-type(7){animation:xmiss .3s ease .25s backwards}
+@keyframes xin{from{opacity:0;transform:translateY(-6px)}}
+@keyframes xmiss{from{color:var(--ink);border-bottom-color:var(--ink);border-bottom-style:solid}}
+.dk .eq-note{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.25;color:var(--ink);padding-top:2.2cqw;border-top:1px solid var(--line)}
+.dk .eq-note span{display:block;color:var(--accent)}
+.dk .dslide.on .eq-note{animation:xin .3s ease .4s both}
+.dk .ph{justify-content:center;gap:0;margin-top:2.2cqw}
+.dk .ph-row{display:grid;grid-template-columns:24cqw 1fr;align-items:baseline;padding:1.4cqw 0;border-top:1px solid var(--line)}
+.dk .ph-who{font-family:var(--display);font-style:italic;font-weight:400;font-size:2.5cqw;line-height:1.05;color:var(--accent);padding-right:1.6cqw}
+.dk .ph-bl{list-style:none;display:flex;flex-direction:column;gap:.55cqw}
+.dk .ph-bl li{position:relative;padding-left:1.4cqw;font-size:1.45cqw;line-height:1.4;color:var(--text)}
+.dk .ph-bl li::before{content:"";position:absolute;left:0;top:.62em;width:.5cqw;height:.5cqw;background:var(--accent);transform:rotate(45deg)}
+.dk .ph-row.c{margin-top:1cqw;background:var(--soft);border-top:2px solid var(--accent);padding:1.4cqw 1.8cqw;grid-template-columns:calc(24cqw - 1.8cqw) 1fr}
+.dk .ph-row.c .ph-bl li{color:var(--accent);font-weight:600}
+.dk .ecob{align-items:center;justify-content:center;margin-top:1.6cqw}
+.dk .eco{width:100%;height:auto;max-height:100%;overflow:visible}
+.dk .eco-m{display:none}
+.dk .strain{display:grid;grid-template-columns:1.85fr 1fr;align-items:center;gap:2.2cqw;margin-top:.4cqw}
+.dk .st-g{min-width:0}
+.dk .fx2{width:100%;height:auto;display:block}
+.dk .casc{display:flex;flex-direction:column;align-items:stretch}
+.dk .casc .c{display:flex;gap:1.1cqw;align-items:center;padding:.85cqw 1.1cqw;border:1px solid var(--line);background:var(--bg);font-family:var(--serif);font-weight:600;font-size:1.32cqw;line-height:1.25;color:var(--ink)}
+.dk .casc .c .n{flex:none;width:1.9cqw;height:1.9cqw;border-radius:50%;background:var(--accent);color:#FBF7F6;font-family:var(--mono);font-size:1.05cqw;display:grid;place-items:center}
+.dk .casc .dn{align-self:center;color:var(--accent);font-size:1.3cqw;line-height:1;margin:.3cqw 0}
+.dk .casc .c.last{background:var(--accent);border-color:var(--accent);color:#FBF7F6}
+.dk .casc .c.last .n{background:#FBF7F6;color:var(--accent)}
+.dk .solb{justify-content:center;gap:3.4cqw}
+.dk .sol-st{font-family:var(--serif);font-weight:600;font-size:2.7cqw;line-height:1.25;color:var(--ink);max-width:62cqw}
+.dk .sol-st span{color:var(--accent)}
+.dk .sol-st span.nw{color:inherit}
+.dk .sol3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:2cqw}
+.dk .sol3>div{padding:0 2.2cqw;display:flex;flex-direction:column;gap:.8cqw}
+.dk .sol3>div:first-child{padding-left:0}
+.dk .sol3>div+div{border-left:1px solid var(--line)}
+.dk .sol-n{font-family:var(--mono);font-weight:600;font-size:1.1cqw;color:var(--accent)}
+.dk .sol3 h3{font-family:var(--serif);font-weight:600;font-size:1.85cqw;line-height:1.2;color:var(--ink)}
+.dk .sol3 p{font-size:1.4cqw;line-height:1.45;color:var(--muted)}
+.dk .prodb{justify-content:center}
+.dk .pr2{display:grid;grid-template-columns:1fr 1fr}
+.dk .pr2>div{display:flex;flex-direction:column;gap:1.1cqw;padding:0 3cqw}
+.dk .pr2>div:first-child{padding-left:0}
+.dk .pr2>div+div{border-left:1px solid var(--line)}
+.dk .pr-h{display:flex;align-items:center;gap:1.2cqw}
+.dk .pr-h svg{width:3.4cqw;height:3.4cqw;flex:none}
+.dk .pr2 h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:4.2cqw;line-height:1;color:var(--accent)}
+.dk .pr-r{font-family:var(--serif);font-weight:600;font-size:1.9cqw;color:var(--ink)}
+.dk .pr2 p{font-size:1.5cqw;line-height:1.5;color:var(--muted);max-width:36cqw}
+.dk .pr-u{margin-top:1cqw;font-family:var(--mono);font-size:1.1cqw;letter-spacing:.06em;color:var(--faint)}
+.dk .pc{justify-content:center;gap:4.6cqw;margin-top:0}
+.dk .pc-now{display:grid;grid-template-columns:1fr 1fr}
+.dk .pc-now>div{display:flex;flex-direction:column;gap:.45cqw;padding:0 2.6cqw}
+.dk .pc-now>div:first-child{padding-left:0}
+.dk .pc-now>div+div{border-left:1px solid var(--line)}
+.dk .pc-tg{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.dk .pc-nm{display:flex;align-items:center;gap:1cqw}
+.dk .pc-nm svg{width:2.6cqw;height:2.6cqw;flex:none}
+.dk .pc-nm h3{font-family:var(--display);font-style:italic;font-weight:400;font-size:3.1cqw;line-height:1;color:var(--accent)}
+.dk .pc-rl{font-family:var(--serif);font-weight:600;font-size:1.55cqw;color:var(--ink)}
+.dk .pc-now p{font-size:1.35cqw;line-height:1.45;color:var(--muted)}
+.dk .pc-url{margin-top:.2cqw;font-family:var(--mono);font-size:1.05cqw;letter-spacing:.05em;color:var(--accent);text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--line)}
+.dk .pc-url:hover{border-color:var(--accent)}
+.dk .pc-flow{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.dk .pc-flow>.pc-st{padding:0 1.6cqw}
+.dk .pc-flow>.pc-st:first-child{padding-left:0}
+.dk .pc-flow>.pc-st+.pc-st{border-left:1px solid rgba(243,242,241,.28)}
+.dk .pc-st{display:flex;flex-direction:column;gap:.45cqw}
+.dk .pc-sn{font-family:var(--mono);font-weight:600;font-size:.95cqw;letter-spacing:.16em;text-transform:uppercase;color:#E9D9DA}
+.dk .pc-st h4{font-family:var(--serif);font-weight:600;font-size:1.55cqw;line-height:1.2;color:#fff}
+.dk .pc-st h4.pc-h2{margin-top:.5cqw}
+.dk .pc-st p{font-size:1.28cqw;line-height:1.4;color:#EADCDD}
+.dk .pc-st ul{list-style:none;display:flex;flex-direction:column;gap:.05cqw;margin-top:.1cqw}
+.dk .pc-st li{font-family:var(--serif);font-weight:600;font-size:1.12cqw;color:#fff;padding-left:1.1cqw;position:relative}
+.dk .pc-st li::before{content:"";position:absolute;left:0;top:.5em;width:.42cqw;height:.42cqw;background:#E9D9DA;transform:rotate(45deg)}
+.dk .pc-ar{align-self:center;font-family:var(--display);font-size:2.4cqw;color:#E9D9DA}
+.dk .pc-next{background:var(--accent);color:#F3F2F1;padding:1.1cqw 2.2cqw 1.2cqw;display:flex;flex-direction:column;gap:.7cqw}
+.dk .pc-bt{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.2em;text-transform:uppercase;color:#E9D9DA}
+.dk .pc-2{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.dk .pc-2 h4{font-family:var(--display);font-style:italic;font-weight:400;font-size:2.2cqw;line-height:1.05;color:#fff;margin-bottom:.35cqw}
+.dk .pc-2 p{font-size:1.2cqw;line-height:1.45;color:#EADCDD}
+.dk .pc-model{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6cqw 2cqw;border-top:1px solid rgba(243,242,241,.3);padding-top:1cqw}
+.dk .pc-model span{font-family:var(--serif);font-weight:600;font-size:1.45cqw;color:#fff}
+.dk .pc-model .pc-ml{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.16em;text-transform:uppercase;color:#E9D9DA}
+.dk .pc-model span+span:not(.pc-ml)::before{content:"";display:inline-block;width:.45cqw;height:.45cqw;background:#E9D9DA;transform:rotate(45deg);margin-right:.9cqw;vertical-align:middle}
+.dk .pc-sm{font-size:1.2cqw;line-height:1.4;color:#EADCDD}
+.dk .pc-sm b{color:#fff}
+.dk .stats{display:grid;grid-template-columns:1.5fr repeat(3,1fr);border-top:2px solid var(--ink)}
+.dk .stats>div{padding:1cqw 1.4cqw .4cqw;display:flex;flex-direction:column;gap:.3cqw;border-right:1px solid var(--line)}
+.dk .stats>div:last-child{border-right:none}
+.dk .stats .num{font-family:var(--display);font-weight:400;font-size:3.6cqw;line-height:1;color:var(--accent)}
+.dk .stats p{font-size:1.15cqw;line-height:1.35;color:var(--muted)}
+.dk .stats p b{color:var(--ink);font-weight:600}
+.dk .stats .hl{background:var(--accent);padding:1cqw 1.4cqw}
+.dk .stats .hl .num{color:#fff}
+.dk .stats .hl p{color:#EADDDD}
+.dk .w3 em{font-style:italic;color:var(--accent)}
+.dk .w3 .eb{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.dk .w3 .who{font-family:var(--serif);font-weight:600;font-size:1.85cqw;line-height:1.2;color:var(--ink)}
+.dk .w3 .who span{color:var(--accent)}
+.dk .w3 ul{list-style:none;display:flex;flex-direction:column;gap:.5cqw;margin:0;padding:0}
+.dk .w3 li{position:relative;padding-left:1.4cqw;font-family:var(--serif);font-size:1.5cqw;line-height:1.45;color:var(--text)}
+.dk .w3 li::before{content:"";position:absolute;left:0;top:.6em;width:.5cqw;height:.5cqw;background:var(--accent);transform:rotate(45deg)}
+.dk .w3 .cq{background:var(--accent);color:#FBF7F6}
+.dk .w3 .cq .who,.dk .w3 .cq .who span{color:#FBF7F6}
+.dk .w3 .cq li{color:#FBF7F6;font-weight:400}
+.dk .w3 .cq li::before{background:#E9D9DA}
+.dk .wc{display:flex;flex-direction:column;align-items:center;margin-top:2.4cqw}
+.dk .wc .root{background:var(--soft);border:2px dashed var(--accent);border-radius:99px;padding:1cqw 2.6cqw;font-family:var(--serif);font-weight:400;font-size:1.75cqw;color:var(--ink);text-align:center}
+.dk .wc svg{width:100%;height:3.8cqw;display:block}
+.dk .wc .pair{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:100%}
+.dk .wc .card{border:1px solid var(--line);background:var(--bg);padding:1.8cqw 2.2cqw;display:flex;flex-direction:column;gap:1cqw}
+.dk .wc .cq{width:100%;display:grid;grid-template-columns:19cqw 1fr;align-items:center;padding:1.7cqw 2.2cqw}
+.dk .wc .cq ul{flex-direction:row;gap:2.4cqw}
+.dk .wn{display:grid;grid-template-columns:1.15fr 1fr;gap:3.4cqw;margin-top:2.2cqw;align-items:start}
+.dk .wn-l{display:flex;flex-direction:column}
+.dk .wn-l>div{padding:1.4cqw 0;display:flex;flex-direction:column;gap:.6cqw;border-top:1px solid var(--line)}
+.dk .wn-l>div:last-child{border-bottom:1px solid var(--line)}
+.dk .wn-l h3{font-family:var(--serif);font-weight:600;font-size:1.7cqw;line-height:1.2;color:var(--ink)}
+.dk .wn-l p{font-size:1.38cqw;line-height:1.45;color:var(--muted)}
+.dk .wn-l p b{color:var(--ink);font-weight:600}
+.dk .wn-r .lab{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);padding:1.4cqw 0 .7cqw;border-bottom:2px solid var(--accent)}
+.dk .wn-r table{width:100%;border-collapse:collapse}
+.dk .wn-r td{padding:.62cqw 0;border-bottom:1px solid var(--line);font-size:1.38cqw;color:var(--text)}
+.dk .wn-r td:first-child{font-weight:600;color:var(--ink)}
+.dk .wn-r td:last-child{text-align:right;color:var(--accent);font-weight:600}
+.dk .wn-r th{font-family:var(--sans);font-weight:500;font-size:1.15cqw;color:var(--faint);text-align:left;padding:.6cqw 0 .4cqw;border-bottom:1px solid var(--line)}
+.dk .wn-r th:last-child{text-align:right}
+.dk .wn-r .src{margin-top:.8cqw;font-size:1.1cqw;color:var(--faint);font-style:italic}
+.dk .ps{margin-top:.6cqw;display:flex;flex-direction:column;gap:1.3cqw}
+.dk .ps table{width:100%;border-collapse:collapse}
+.dk .ps th{font-family:var(--mono);font-weight:600;font-size:.95cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-align:center;padding:0 .6cqw .9cqw;border-bottom:2px solid var(--accent);line-height:1.5;vertical-align:bottom}
+.dk .ps th:nth-child(-n+2){text-align:left}
+.dk .ps td{padding:.8cqw .6cqw;border-bottom:1px solid var(--line);vertical-align:middle;font-size:1.3cqw;color:var(--text)}
+.dk .ps td:first-child{padding-left:1.2cqw;width:28%}
+.dk .ps td:nth-child(2){width:32%}
+.dk .ps td:nth-child(n+3){text-align:center;width:20%}
+.dk .ps .nm{font-family:var(--serif);font-weight:600;font-size:1.7cqw;color:var(--ink);line-height:1.2}
+.dk .ps .ex{font-size:1.05cqw;color:var(--faint);margin-top:.2cqw}
+.dk .ps .no{color:var(--line);font-size:1.4cqw}
+.dk .ps .yes{display:inline-block;width:.9cqw;height:.9cqw;border-radius:50%;background:var(--accent)}
+.dk .ps tr.us td{background:var(--soft)}
+.dk .ps tr.us td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.dk .ps tr.us .nm{color:var(--accent)}
+.dk .ps tr.us td:nth-child(2){color:var(--ink);font-weight:600}
+.dk .ps .edge{font-family:var(--serif);font-size:1.75cqw;line-height:1.35;color:var(--ink);border-top:1px solid var(--line);padding-top:1.2cqw}
+.dk .ps .edge em{font-style:italic;color:var(--accent)}
+.dk .ask{margin-top:.8cqw;display:flex;flex-direction:column;gap:2.4cqw}
+.dk .ask .lede{font-size:1.45cqw;line-height:1.45;color:var(--muted)}
+.dk .ask .eb{font-family:var(--mono);font-weight:600;font-size:1cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.dk .uf{display:grid;grid-template-columns:60fr 25fr 15fr;gap:.5cqw;margin-top:.7cqw}
+.dk .uf>div{display:flex;flex-direction:column;gap:.5cqw}
+.dk .uf .bar{display:flex;justify-content:space-between;align-items:center;padding:.75cqw 1cqw;font-family:var(--mono);font-size:1.05cqw;color:#FBF7F6}
+.dk .uf>div:nth-child(1) .bar{background:var(--accent)}
+.dk .uf>div:nth-child(2) .bar{background:#8A5257}
+.dk .uf>div:nth-child(3) .bar{background:#B89195}
+.dk .uf h4{margin:.4cqw 0 0;font-family:var(--serif);font-weight:600;font-size:1.7cqw;color:var(--ink)}
+.dk .uf p{font-size:1.35cqw;line-height:1.4;color:var(--muted)}
+.dk .weblink{font-family:var(--mono);font-size:max(12px,1.15cqw);letter-spacing:.04em;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.dk .hero-bot .weblink{margin-left:auto}
+.dk .hlinks{margin-left:auto;display:flex;align-items:center;gap:1.6cqw}
+.dk .hero-bot .hlinks .weblink{margin-left:0}
+.dk .mail{display:inline-flex;align-items:center;gap:.6cqw;font-family:var(--mono);font-size:max(12px,1.1cqw);letter-spacing:.03em;color:var(--accent);text-decoration:none;padding:.5cqw 1.1cqw;border:1px solid var(--accent);border-radius:99px;background:rgba(253,252,251,.75);transition:background .2s,color .2s}
+.dk .mail:hover{background:var(--accent);color:#FBF7F6}
+.dk .mail svg,.dk .ct-m svg{width:1.3cqw;height:1.3cqw;min-width:14px;min-height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dk .contact{display:flex;flex-direction:column;gap:.5cqw}
+.dk .ct-l{font-family:var(--mono);font-weight:600;font-size:max(10px,.95cqw);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.dk .ct-m{display:inline-flex;align-items:center;gap:.8cqw;font-family:var(--serif);font-weight:500;font-size:2cqw;line-height:1;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:.3cqw}
+.dk .ct-m svg{width:2cqw;height:2cqw;color:var(--accent)}
+.dk .ct-m:hover{color:var(--accent)}
+.dk .call{display:flex;background:var(--bg2);border:1px solid var(--line)}
+.dk .call::before{content:"";width:.42cqw;background:var(--accent);flex:none}
+.dk .call p{padding:1.4cqw 2.2cqw;font-family:var(--serif);font-size:1.7cqw;line-height:1.35;color:var(--ink)}
+.dk .call p b{color:var(--accent)}
+.dk .call.sm p{font-style:italic;font-size:1.45cqw}
+.dk .call.dark{background:var(--accent);border-color:var(--accent)}
+.dk .call.dark::before{display:none}
+.dk .call.dark p{color:#F3F2F1}
+.dk .call.dark p b{color:#fff}
+.dk .pull{display:flex;gap:1.8cqw}
+.dk .pull::before{content:"";width:.32cqw;background:var(--accent);flex:none}
+.dk .pull p{font-family:var(--display);font-style:italic;font-weight:300;font-size:2.35cqw;line-height:1.22;color:var(--ink)}
+.dk .pull p span{color:var(--accent)}
+.dk .strong{font-family:var(--serif);font-weight:700;font-size:1.65cqw;color:var(--accent)}
+.dk .dslide.hero{padding:0}
+.dk .dslide.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.dk .hero-top{position:absolute;top:3.6cqw;left:6.6cqw;right:6.6cqw;display:flex;justify-content:space-between;align-items:center}
+.dk .hero-top .lg{display:flex;gap:.85cqw;align-items:center;font-family:var(--display);font-size:2.1cqw;color:var(--ink)}
+.dk .hero-top .lg svg{width:2.3cqw;height:2.3cqw}
+.dk .hero-top .url{font-family:var(--mono);font-size:1.15cqw;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.dk .hero h1{position:absolute;left:6.6cqw;top:49%;transform:translateY(-50%);width:78cqw;font-family:var(--display);font-weight:300;font-size:6.35cqw;line-height:1.03;letter-spacing:-.025em;color:var(--ink)}
+.dk .hero h1 i{color:var(--accent)}
+.dk .hero-bot{position:absolute;left:6.6cqw;right:6.6cqw;bottom:4cqw;padding-top:1.5cqw;border-top:1px solid var(--line);display:flex;align-items:end;gap:3.6cqw}
+.dk .hero-bot .who{font-family:var(--display);font-size:2.5cqw;line-height:1;color:var(--ink)}
+.dk .hero-bot .hrole{font-size:1.45cqw;color:var(--muted)}
+.dk .hero.thanks h1{top:47.6%;font-size:8.2cqw}
+.dk .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.dk .tl .st{display:flex;flex-direction:column;gap:.8cqw;padding-right:1.4cqw}
+.dk .tl .d{font-family:var(--mono);font-weight:600;font-size:1.1cqw;color:var(--accent);letter-spacing:.05em}
+.dk .tl .rail{display:flex;align-items:center;margin-right:-1.4cqw}
+.dk .tl .dot{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--accent);flex:none;display:grid;place-items:center}
+.dk .tl .dot svg{width:1.3cqw;height:1.3cqw;stroke:#F3F2F1;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dk .tl .ln{flex:1;height:2px;background:var(--accent)}
+.dk .tl .st:nth-child(4) .ln{background:none;border-top:2px dashed var(--accent)}
+.dk .tl .st:last-child .dot{background:var(--bg);border:2px dashed var(--accent)}
+.dk .tl .st:last-child .dot svg{stroke:var(--accent)}
+.dk .tl img,.dk .tl .ph{width:100%;aspect-ratio:1.85;object-fit:cover;border:1px solid var(--line);background:var(--bg2)}
+.dk .tl img{object-fit:contain;background:#fff}
+.dk .tl .ph{border:1px dashed var(--accent);background:var(--soft);display:grid;place-items:center;margin-top:0}
+.dk .tl .ph svg{width:55%;height:auto}
+.dk .tl h3{font-size:1.6cqw}
+.dk .tl p.t{font-size:1.25cqw}
+.dk .rev{border-top:2px solid var(--ink)}
+.dk .rev>div{display:grid;grid-template-columns:28cqw 1fr;border-bottom:1px solid var(--line)}
+.dk .rev>div>div{padding:1.05cqw 1.4cqw 1.05cqw 0}
+.dk .rev>div>div+div{background:var(--bg2);padding-left:1.6cqw}
+.dk .rev .who{font-family:var(--serif);font-weight:600;font-size:1.6cqw;line-height:1.2;color:var(--ink)}
+.dk .rev .buys{font-style:italic;font-size:1.2cqw;color:var(--accent)}
+.dk .rev p{font-size:1.25cqw;line-height:1.45;color:var(--text)}
+.dk .rev p.m{color:var(--muted)}
+.dk .lab{font-family:var(--mono);font-weight:600;font-size:1.05cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.dk .gtm{display:flex;gap:1.2cqw;align-items:stretch}
+.dk .gtm>div{flex:1;padding:1.2cqw 1.5cqw;border:1px solid var(--line);font-family:var(--serif);font-weight:600;font-size:1.55cqw;line-height:1.2;color:var(--ink);display:flex;flex-direction:column;gap:.3cqw}
+.dk .gtm>div:nth-of-type(2){background:var(--soft);border-color:var(--accent)}
+.dk .gtm>div:nth-of-type(3){background:var(--accent);border-color:var(--accent);color:#FBF7F6}
+.dk .gtm>div:nth-of-type(3) .cn{color:#E9D9DA}
+.dk .gtm>span{align-self:center;color:var(--accent);font-family:var(--mono);font-size:1.6cqw}
+.dk .person{font-family:var(--serif);font-weight:600;font-size:2cqw;line-height:1.15;color:var(--ink)}
+.dk .role{font-family:var(--mono);font-size:1.05cqw;color:var(--accent)}
+.dk .adv>div{background:var(--bg2)}
+.dk .adv>div:last-child{background:var(--bg);justify-content:center}
+.dk .adv>div:last-child p{font-family:var(--serif);font-style:italic;font-size:1.45cqw;color:var(--text)}
+.dk .ctrl{max-width:calc((100vh - 230px) * 16 / 9);min-width:min(100%,760px);margin-left:auto;margin-right:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.dk .ctrl button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);background:var(--bg);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.dk .ctrl button:hover{border-color:var(--accent);color:var(--accent)}
+.dk .ctrl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dk .ctrl button[disabled]{opacity:.35;pointer-events:none}
+.dk .dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dk .dots button{width:30px;height:4px;padding:0;border:none;background:var(--line)}
+.dk .dots button.on{background:var(--accent)}
+.dk .count{font-family:var(--mono);font-size:12px;color:var(--faint);min-width:58px;text-align:center}
+.dk .p-intro{padding-top:64px;padding-bottom:36px}
+.dk .p-intro h1,.dk .t-intro h1{font-family:var(--display);font-weight:300;font-size:clamp(38px,5vw,64px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:14px 0 18px;max-width:900px}
+.dk .p-intro h1 i,.dk .t-intro h1 i{color:var(--accent)}
+.dk .p-intro p.lede,.dk .t-intro p.lede{font-size:19px;color:var(--muted);max-width:760px}
+.dk .p-intro p.lede b,.dk .t-intro p.lede b{color:var(--ink)}
+.dk .jump{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.dk .prods{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;padding-bottom:72px}
+.dk .prod{display:flex;flex-direction:column;padding:32px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--accent)}
+.dk .prod-head{display:flex;flex-direction:column;gap:18px;margin-bottom:24px}
+.dk .prod-name{display:flex;align-items:center;gap:16px}
+.dk .prod-name svg{width:46px;height:46px}
+.dk .prod-name h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--ink)}
+.dk .prod-tag{font-family:var(--serif);font-style:italic;font-weight:600;font-size:20px;color:var(--accent);margin-top:8px}
+.dk .btns{display:flex;gap:10px;flex-wrap:wrap}
+.dk .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--accent);transition:filter .15s}
+.dk .btn.primary{background:var(--accent);color:#FBF7F6}
+.dk .btn.ghost{background:transparent;color:var(--accent)}
+.dk .btn:hover{filter:brightness(1.15)}
+.dk .prod-grid{display:flex;flex-direction:column;gap:26px;flex:1}
+.dk .video{position:relative;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--line);overflow:hidden}
+.dk .video video{width:100%;height:100%;display:block;background:#111}
+.dk .video .soon{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg2);text-align:center;padding:24px}
+.dk .video.missing .soon{display:flex}
+.dk .video.missing video{display:none}
+.dk .video .soon .play{width:64px;height:64px;border-radius:50%;border:1.5px dashed var(--accent);display:grid;place-items:center}
+.dk .video .soon .play svg{width:22px;height:22px;fill:var(--accent);margin-left:4px}
+.dk .video .soon p{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.dk .video .soon span{font-size:15px;color:var(--muted)}
+.dk .vcap{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+.dk .feat{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.dk .feat>div{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dk .feat .n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);padding-top:5px}
+.dk .feat h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.25;color:var(--ink)}
+.dk .feat p{font-size:15.5px;color:var(--muted);margin-top:4px}
+.dk .prod-desc{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--ink);margin-bottom:22px}
+.dk .prod-desc b{color:var(--accent)}
+.dk .note{display:flex;margin-top:28px;border:1px solid var(--line);background:var(--bg2)}
+.dk .note::before{content:"";width:5px;background:var(--accent);flex:none}
+.dk .note p{padding:18px 24px;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.dk .note p b{color:var(--accent)}
+.dk .first{margin-top:28px;max-width:900px;background:var(--accent);padding:22px 28px}
+.dk .first p{font-family:var(--sans);font-size:19px;line-height:1.6;color:#F3F2F1}
+.dk .first b{color:#fff}
+.dk .together{padding:56px 0 80px;border-top:1px solid var(--line)}
+.dk .together .call-l{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:24px}
+.dk .together .call-l>div{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.dk .together h3{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin:8px 0 6px}
+.dk .together p{font-size:15.5px;color:var(--muted)}
+.dk .together .n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent)}
+.dk .sec-t{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,36px);color:var(--ink)}
+.dk .t-intro{padding-top:64px;padding-bottom:40px}
+.dk .team-sec{padding:0 0 56px}
+.dk .team-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.dk .team-grid>div{padding:32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.dk .team-grid .mono{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--accent)}
+.dk .team-grid .nm{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.2;color:var(--ink)}
+.dk .team-grid .a{color:var(--ink);font-weight:600}
+.dk .team-grid .b{color:var(--muted)}
+.dk .team-grid.adv2>div{background:var(--bg2)}
+.dk .team-grid.adv2>div.more{background:var(--bg);justify-content:center;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--text)}
+.dk .team-grid.adv2 .nm{font-size:24px}
+.dk .sec-l{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.dk .sec-l .lab2{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.dk .sec-l p{color:var(--muted)}
+.dk .sec-l p b{color:var(--ink)}
+.dk .connect{margin:16px 0 80px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding:36px 40px;background:var(--accent);color:#F3F2F1}
+.dk .connect h3{font-family:var(--display);font-weight:300;font-size:clamp(26px,3vw,38px);line-height:1.15;color:#fff}
+.dk .connect h3 i{color:#E9D9DA}
+.dk .connect .btn{border-color:#F3F2F1}
+.dk .connect .c-lab{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#E9D9DA;margin-bottom:6px}
+.dk .connect .c-mail{display:inline-block;margin-top:8px;font-family:var(--sans);font-size:20px;color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.dk .connect .btn.primary{background:#F3F2F1;color:var(--accent)}
+.dk .connect .btn.ghost{color:#F3F2F1}
+.dk footer{border-top:1px solid var(--line);background:var(--bg)}
+.dk footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:28px;padding-bottom:28px}
+.dk footer .links{display:flex;gap:22px;flex-wrap:wrap}
+.dk footer a,.dk footer small{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+.dk footer a:hover{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.dk .dslide.on .x-ok,.dk .dslide.on .x-miss,.dk .dslide.on .eq-note,.dk .dslide.on .x-t{animation:none}.dk .stage.start .arrow.right{animation:none}.dk .panel{animation:none}.dk .dslide,.dk .dslide.on{transition:none}}
+.dk{position:absolute;inset:0;width:1920px;height:1080px;container-type:inline-size;font-family:var(--sans);color:var(--text);line-height:1.6;font-size:17px}
+.dk .dslide{opacity:1;visibility:visible}
+#solution .dk p,#tools .dk p,#screening .dk p,#review .dk p,#leannexus .dk p,#workflows .dk p{font-family:var(--serif)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<main id="viewport"><div id="stage">
+<section class="slide" id="cover" aria-label="Slide 1 of 11" data-notes="Hello and welcome. In this video, we introduce a new approach to reviewing and verifying theoretical research." style="background:#f3f2f1">
+  <canvas class="contour" data-seed="23" data-t="8"></canvas>
+  <div style="position:absolute; top:72px; left:128px; width:1664px; display:flex; flex-direction:row; align-items:center; justify-content:space-between">
+    <p style="font-family:Newsreader, Georgia, serif; font-size:44px; font-weight:400; line-height:1; color:#1c1c1d"><span style="color:#592a2e">R</span>igoris<span style="color:#592a2e">AI</span></p><a href="https://rigorisai.io" target="_blank" rel="noopener" style="font-family:Newsreader, Georgia, serif; font-size:32px; font-weight:400; letter-spacing:.3px; color:#545052; text-decoration:none; border-bottom:1px solid #cbc6c6; padding-bottom:4px">rigorisai.io</a>
+  </div>
+  <div style="position:absolute; top:360px; left:128px; width:1500px; display:flex; flex-direction:column; gap:72px">
+    <div style="display:flex; flex-direction:row; align-items:center; gap:18px">
+<hr style="width:44px; border-top:2px solid #592A2E">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:4px; text-transform:uppercase; color:#545052">Facilitating scientific review for better discovery</p>
+</div>
+    <h1 class="rise d1" style="font-family:Newsreader, Georgia, serif; font-size:116px; font-weight:300; line-height:1.04; letter-spacing:-3.2px; color:#1c1c1d">Guiding <span style="color:#592a2e"><i>AI-assisted scientific discovery</i></span> toward <span style="color:#592a2e"><i>what matters</i></span>.</h1>
+  </div>
+</section>
+<section class="slide" id="problem" aria-label="Slide 2 of 11" data-notes="Scaling scientific discovery takes three things: research output, evaluation, and direction. AI is scaling research output. But scalable evaluation and direction are missing." style="background:#fdfcfb"><div class="dk"><div class="dslide">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>The Problem</span></h2>
+        <div class="sbody eqbody">
+          <div class="eqx" role="img" aria-label="Scaling Scientific Discovery equals Research Output plus Evaluation plus Direction. AI is scaling Research Output; scalable Evaluation and Direction are missing.">
+            <div class="x-lhs">Scaling Scientific <br>Discovery</div>
+            <div class="x-op">=</div>
+            <div class="x-t">Research Output</div>
+            <div class="x-op">+</div>
+            <div class="x-t">Evaluation</div>
+            <div class="x-op">+</div>
+            <div class="x-t">Direction</div>
+            <div class="x-ok"><span>AI is scaling this</span></div>
+            <div class="x-miss"><span>Missing at scale</span></div>
+          </div>
+          <p class="eq-note">AI is scaling research output.<span>But scalable evaluation and direction are missing.</span></p>
+        </div>
+        <div class="s-foot"><span></span><span>02</span></div>
+      </div></div></section>
+<section class="slide" id="today" aria-label="Slide 3 of 11" data-notes="What we see today: there is no scalable way to evaluate significance, taste, and correctness. For researchers in academia, this means unclear priorities and directions, and no established norms for using AI in research. For researchers in frontier AI labs, it means an unclear contribution to shared scientific understanding, and skepticism and resistance from academia. The consequences for scientific discovery are overloaded peer review, valuable discoveries buried in noise, and misaligned incentives." style="background:#fdfcfb"><div class="dk"><div class="dslide">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>The Problem:</span> What We See Today</h2>
+        <div class="w3 wc"><div class="root">No scalable way to <em>evaluate significance, taste, and correctness</em></div><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M500,0 V20 M250,20 H750 M250,20 V40 M750,20 V40" stroke="#592A2E" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+          <div class="pair"><div class="card"><div class="who">Researchers <span>in academia</span></div><ul><li>Unclear priorities and directions</li><li>No established norms for using AI in research</li></ul></div><div class="card"><div class="who">Researchers <span>in frontier AI labs</span></div><ul><li>Unclear contribution to shared scientific understanding</li><li>Skepticism and resistance from academia</li></ul></div></div><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M250,0 V20 M750,0 V20 M250,20 H750 M500,20 V40" stroke="#592A2E" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/></svg>
+          <div class="cq"><div class="who">Consequences for scientific discovery</div><ul><li>Overloaded peer review</li><li>Valuable discoveries buried in noise</li><li>Misaligned incentives</li></ul></div></div>
+        <div class="s-foot"><span></span><span>03</span></div>
+      </div></div></section>
+<section class="slide" id="strain" aria-label="Slide 4 of 11" data-notes="The result is an ecosystem under strain. AI floods the system with manuscripts. Editors and referees can’t keep up. Quality and reputation become unreliable. Valuable scientific discovery is at risk as research loses direction and taste. And the trust gap widens." style="background:#fdfcfb"><div class="dk"><div class="dslide">
+        <div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div>
+        <h2><span>The Problem:</span> The Ecosystem Under Strain</h2>
+        <div class="sbody strain"><div class="st-g"><svg class="fx2" viewBox="0 0 784 512" role="img" aria-label="The research ecosystem under strain: AI floods editors and referees with manuscripts; they cannot evaluate and certify correctly; research output becomes unreliable; valuable scientific discovery is at risk; the trust gap between the scientific community and industry widens." xmlns="http://www.w3.org/2000/svg"><defs><marker id="my" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#592A2E"/></marker>
+<pattern id="hy" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#592A2E" fill-opacity=".14"/><line x1="0" y1="0" x2="0" y2="10" stroke="#592A2E" stroke-width="2.2" stroke-opacity=".3"/></pattern>
+<radialGradient id="gy"><stop offset="0" stop-color="#592A2E" stop-opacity=".15"/><stop offset="1" stop-color="#592A2E" stop-opacity="0"/></radialGradient>
+<symbol id="dy" viewBox="0 0 12 15"><path d="M1,1 H8 L11,4 V14 H1 Z" fill="#FDFCFB" stroke="#592A2E" stroke-width=".9"/><path d="M8,1 V4 H11" fill="none" stroke="#592A2E" stroke-width=".9"/><path d="M3,7 H9 M3,9.5 H9 M3,12 H7" stroke="#592A2E" stroke-width=".7" opacity=".6"/></symbol></defs><rect x="6" y="6" width="548" height="448" rx="64" fill="#F8F1F1" stroke="#592A2E" stroke-width="1.8"/><text x="44" y="62" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="30" fill="#592A2E">Scientific Community</text><circle cx="690" cy="300" r="88" fill="#F3F2F1" stroke="#1C1C1D" stroke-width="1.5"/><text x="690" y="274" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#1C1C1D">Science &amp;</text><text x="690" y="302" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#1C1C1D">Technology</text><text x="690" y="330" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#1C1C1D">Industry</text><rect x="44" y="118" width="176" height="64" rx="8" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.7"/><text x="132.0" y="157.92" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#1C1C1D">Researchers</text><rect x="146" y="102" width="80" height="26" rx="13" fill="#592A2E"/><text x="186" y="120" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="13.5" fill="#FBF7F6">with AI</text><use href="#dy" x="232" y="147" width="19" height="24" transform="rotate(8 241 159)" opacity="0.45"/><use href="#dy" x="248" y="125" width="19" height="24" transform="rotate(-8 257 137)" opacity="0.56"/><use href="#dy" x="265" y="147" width="19" height="24" transform="rotate(8 274 159)" opacity="0.67"/><use href="#dy" x="281" y="125" width="19" height="24" transform="rotate(-8 290 137)" opacity="0.78"/><use href="#dy" x="298" y="147" width="19" height="24" transform="rotate(8 307 159)" opacity="0.89"/><use href="#dy" x="314" y="125" width="19" height="24" transform="rotate(-8 323 137)" opacity="1.00"/><use href="#dy" x="352" y="86" width="20" height="25" transform="rotate(-7 362 98)"/><use href="#dy" x="378" y="81" width="20" height="25" transform="rotate(5 388 93)"/><use href="#dy" x="404" y="87" width="20" height="25" transform="rotate(-4 414 99)"/><use href="#dy" x="430" y="81" width="20" height="25" transform="rotate(8 440 93)"/><use href="#dy" x="456" y="86" width="20" height="25" transform="rotate(-6 466 98)"/><circle cx="430" cy="150" r="90" fill="url(#gy)"/><rect x="332" y="110" width="196" height="80" rx="8" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.7" stroke-dasharray="7 5"/><text x="430.0" y="145.26999999999998" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#1C1C1D">Editors &amp;</text><text x="430.0" y="170.57" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#1C1C1D">Referees</text><path d="M430,194 L430,232" stroke="#592A2E" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><path d="M430,268 L430,302" stroke="#592A2E" stroke-width="2.2" stroke-dasharray="6 6" fill="none" marker-end="url(#my)"/><circle cx="430" cy="250" r="16" fill="#FDFCFB" stroke="#592A2E" stroke-width="1.8"/><text x="430" y="257" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="700" font-size="20" fill="#592A2E">?</text><text x="404" y="246" text-anchor="end" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="14" letter-spacing="1.4" fill="#592A2E">EVALUATE &amp;</text><text x="404" y="265" text-anchor="end" font-family="'JetBrains Mono',monospace" font-weight="600" font-size="14" letter-spacing="1.4" fill="#592A2E">CERTIFY</text><circle cx="262" cy="346" r="100" fill="#FFFFFF" fill-opacity=".55" stroke="#592A2E" stroke-width="1.8"/><text x="222" y="338" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="20" fill="#592A2E">Scientific</text><text x="222" y="362" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="20" fill="#592A2E">Discovery</text><rect x="282" y="306" width="246" height="88" rx="8" fill="url(#hy)" stroke="#592A2E" stroke-width="1.7" stroke-dasharray="7 5"/><text x="445" y="345.27000000000004" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#592A2E">Research</text><text x="445" y="370.57" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="22" fill="#592A2E">Output</text><path d="M530,350 L560,346" stroke="#592A2E" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/><path d="M600,343 L590,344" stroke="#592A2E" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" fill="none" opacity=".4"/><path d="M576,150 L564,190 L583,230 L563,270 L582,310 L564,350 L578,390 L566,425 L577,455" fill="none" stroke="#592A2E" stroke-width="2.8" stroke-linejoin="round"/><path d="M562,474 L536,474" stroke="#592A2E" stroke-width="2.2" marker-end="url(#my)"/><path d="M592,474 L618,474" stroke="#592A2E" stroke-width="2.2" marker-end="url(#my)"/><text x="577" y="502" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="15" letter-spacing="2" fill="#592A2E">TRUST GAP</text><circle cx="276" cy="98" r="16" fill="#592A2E"/><text x="276" y="103.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">1</text><circle cx="528" cy="110" r="16" fill="#592A2E"/><text x="528" y="115.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">2</text><circle cx="528" cy="306" r="16" fill="#592A2E"/><text x="528" y="311.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">3</text><circle cx="190" cy="274" r="16" fill="#592A2E"/><text x="190" y="279.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">4</text><circle cx="577" cy="120" r="16" fill="#592A2E"/><text x="577" y="125.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="700" font-size="16" fill="#FBF7F6">5</text></svg></div><div class="casc" role="list"><div class="c"><span class="n">1</span>AI floods the system with manuscripts.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">2</span>Editors and referees can’t keep up.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">3</span>Quality and reputation become unreliable.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">4</span>Valuable scientific discovery is at risk as research loses direction and taste.</div><div class="dn" aria-hidden="true">↓</div><div class="c"><span class="n">5</span>The trust gap widens.</div></div>
+        </div>
+        <div class="s-foot"><span></span><span>04</span></div>
+      </div></div></section>
+<section class="slide" id="solution" aria-label="Slide 5 of 11" data-notes="Our solution addresses all three questions behind meaningful scientific discovery: Why, What, and How. &quot;Why&quot; is the significance of the research problem. &quot;What&quot; is the problem and its scientific contributions. &quot;How&quot; is the methodology and the correctness of the arguments.
+Our products follow this split: ProReview, the AI-assisted review platform, supports the &quot;Why&quot; and &quot;What&quot;; LeanNexus, the verification engine, handles the &quot;How.&quot; AI addresses the &quot;How.&quot; Human researchers decide the &quot;Why&quot; and &quot;What.&quot;" style="background:#fdfcfb"><div class="dk"><div class="dslide"><div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div><h2><span>Our Solution:</span> Addressing the Why, What, and How</h2><div class="sbody eqbody"><div class="sol3"><div><h3 style="font-size:2.7cqw;color:var(--accent)">Why</h3><p>The significance of the research problem.</p></div><div><h3 style="font-size:2.7cqw;color:var(--accent)">What</h3><p>The problem and its scientific contributions.</p></div><div><h3 style="font-size:2.7cqw;color:var(--ink)">How</h3><p>The methodology and the correctness of the arguments.</p></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);column-gap:2.2cqw;margin-top:-1.4cqw"><div class="x-miss" style="grid-row:1;grid-column:1 / span 2;padding-top:0"><div style="display:flex;flex-direction:column;align-items:center;gap:.3cqw;margin-top:1.1cqw;text-transform:none;letter-spacing:0;font-weight:400"><span style="font-family:var(--display);font-style:italic;font-size:2.4cqw;line-height:1;color:var(--accent)">ProReview</span><span style="font-family:var(--serif);font-size:1.4cqw;color:var(--muted)">The AI-assisted review platform</span></div></div><div class="x-ok" style="grid-row:1;grid-column:3;padding-top:0;border-color:var(--ink)"><div style="display:flex;flex-direction:column;align-items:center;gap:.3cqw;margin-top:1.1cqw;text-transform:none;letter-spacing:0;font-weight:400"><span style="font-family:var(--display);font-style:italic;font-size:2.4cqw;line-height:1;color:var(--ink)">LeanNexus</span><span style="font-family:var(--serif);font-size:1.4cqw;color:var(--muted)">The verification engine</span></div></div></div><p class="eq-note">AI addresses the How.<span>Human researchers decide the Why and What.</span></p></div><div class="s-foot"><span></span><span>05</span></div></div></div></section>
+<section class="slide" id="tools" aria-label="Slide 6 of 11" data-notes="With this in mind, we introduce two complementary tools. ProReview focuses on the Why and the What: an AI-assisted platform that makes scientific peer review faster, more efficient and focused on what matters most, with human researchers making the decisions. LeanNexus focuses on the How: an interactive formalization and verification platform that helps researchers understand and verify mathematical arguments." style="background:#fdfcfb"><div class="dk"><div class="dslide"><div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div><h2><span>Our Products:</span> Two Complementary Tools</h2><div class="sbody eqbody"><div class="pr2"><div><div class="pc-tg" style="font-size:1.25cqw">For the Why and What</div><h3>ProReview</h3><p>An AI-assisted platform that makes scientific peer review faster, more efficient and focused on what matters most.</p><a class="pc-url" style="font-size:1.25cqw" href="https://proreview.leannexus.ai" target="_blank" rel="noopener">proreview.leannexus.ai ↗</a></div><div><div class="pc-tg" style="font-size:1.25cqw">For the How</div><h3>LeanNexus</h3><p>An interactive formalization and verification platform that helps researchers understand and verify mathematical arguments.</p><a class="pc-url" style="font-size:1.25cqw" href="https://atlas.leannexus.ai" target="_blank" rel="noopener">atlas.leannexus.ai ↗</a></div></div><p class="eq-note">Together, they bridge scientific understanding<span>and technical verification.</span></p></div><div class="s-foot"><span></span><span>06</span></div></div></div></section>
+<section class="slide" id="screening" aria-label="Slide 7 of 11" data-notes="For ProReview. It support a few features that are needed for editors in the screening page. That is, they need to make fair and efficient editorial decision due to the gradually increasing volume of manuscripts.
+For instance, for understanding the manuscript quickly it supports different layouts for screening questions, such that you can understand the manuscript without looking at the paper that much. Also it supports AI-assisted interactive reading so you can ask questions regarding to a specific part inside the pdf.
+It also have other handy features such as suggesting referees and AI-assisted drafting for decision letters." style="background:#fdfcfb"><div class="dk"><div class="dslide"><div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div><h2><span>ProReview:</span> Evaluating the Why and What</h2><div class="sbody eqbody" style="gap:3cqw;margin-top:2.4cqw"><div style="width:72cqw"><div style="display:grid;grid-template-columns:17cqw 1fr;align-items:baseline;gap:2cqw;padding:.8cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.6cqw;color:var(--accent)">Screening layouts</h3><p class="t" style="font-size:1.4cqw">Different layouts suited to how each user reads and understands a manuscript.</p></div><div style="display:grid;grid-template-columns:17cqw 1fr;align-items:baseline;gap:2cqw;padding:.8cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.6cqw;color:var(--accent)">Interactive reading</h3><p class="t" style="font-size:1.4cqw">AI-assisted reading: ask questions about a specific part of the PDF.</p></div><div style="display:grid;grid-template-columns:17cqw 1fr;align-items:baseline;gap:2cqw;padding:.8cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.6cqw;color:var(--accent)">Referees</h3><p class="t" style="font-size:1.4cqw">Recommended referees for each manuscript.</p></div><div style="display:grid;grid-template-columns:17cqw 1fr;align-items:baseline;gap:2cqw;padding:.8cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.6cqw;color:var(--accent)">Decision letters</h3><p class="t" style="font-size:1.4cqw">AI-assisted drafting of decision letters.</p></div><div style="display:grid;grid-template-columns:17cqw 1fr;align-items:baseline;gap:2cqw;padding:.8cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.6cqw;color:var(--accent)">Custom settings</h3><p class="t" style="font-size:1.4cqw">Settings that adapt to each editor’s understanding and habits.</p></div></div><p class="eq-note" style="font-size:1.9cqw;padding-top:1.4cqw">Designed so editors and referees can evaluate the Why and What faster and well-informed.<span>Built for editors facing a gradually increasing volume of manuscripts.</span></p></div><div class="s-foot"><span></span><span>07</span></div></div></div></section>
+<section class="slide" id="review" aria-label="Slide 8 of 11" data-notes="Why does the review process matter? Peer review is how new research output enters the scientific community. Authors propose new output, editors and referees review it, accepted work becomes shared knowledge, and that knowledge opens new directions for the next research.
+ProReview supports the review stage of this cycle. It shows how the manuscript changed across versions, which review points have been addressed, and what has not been addressed yet, so authors, referees, and editors can exchange ideas, reach consensus, and improve." style="background:#fdfcfb"><div class="dk"><div class="dslide"><div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div><h2><span>ProReview:</span> From Review to Scientific Discovery</h2><div class="sbody" style="margin-top:1.8cqw;gap:1.2cqw"><div style="display:grid;grid-template-columns:37.5cqw 1fr;gap:5cqw;align-items:center"><div><svg viewBox="46 8 670 515" style="width:100%;height:auto;display:block" role="img" aria-label="The scientific discovery cycle: authors propose new research output; editors and referees review it in ProReview; accepted work becomes shared knowledge in the scientific community; that knowledge opens new directions for researchers, who produce new output."><defs><marker id="cyA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#592A2E"/></marker></defs><circle cx="380" cy="265" r="215" fill="none" stroke="#CBC6C6" stroke-width="1" stroke-dasharray="3 6"/><path d="M506.4 91.1A215 215 0 0 1 586.7 205.7" fill="none" stroke="#592A2E" stroke-width="2.2" marker-end="url(#cyA)"/><path d="M586.7 324.3A215 215 0 0 1 506.4 438.9" fill="none" stroke="#592A2E" stroke-width="2.2" marker-end="url(#cyA)"/><path d="M253.6 438.9A215 215 0 0 1 173.3 324.3" fill="none" stroke="#592A2E" stroke-width="2.2" marker-end="url(#cyA)"/><path d="M173.3 205.7A215 215 0 0 1 253.6 91.1" fill="none" stroke="#592A2E" stroke-width="2.2" marker-end="url(#cyA)"/><text x="380" y="259" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#592A2E">Scientific</text><text x="380" y="289" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-size="25" fill="#592A2E">discovery cycle</text><rect x="267.0" y="13.0" width="226" height="74" rx="10" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.6"/><text x="380" y="46" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="21" fill="#1C1C1D">New research output</text><text x="380" y="74" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="19" fill="#545052">Authors</text><rect x="477.0" y="228.0" width="236" height="74" rx="10" fill="#592A2E" stroke="#592A2E" stroke-width="1.6"/><text x="595" y="261" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="21" fill="#FDFCFB">Review in ProReview</text><text x="595" y="289" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="19" fill="#EADCDD">Editors and referees</text><rect x="267.0" y="443.0" width="226" height="74" rx="10" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.6"/><text x="380" y="476" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="21" fill="#1C1C1D">Shared knowledge</text><text x="380" y="504" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="19" fill="#545052">Scientific community</text><rect x="52.0" y="228.0" width="226" height="74" rx="10" fill="#FDFCFB" stroke="#1C1C1D" stroke-width="1.6"/><text x="165" y="261" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-weight="600" font-size="21" fill="#1C1C1D">New directions</text><text x="165" y="289" text-anchor="middle" font-family="'Source Serif 4',Georgia,serif" font-style="italic" font-size="19" fill="#545052">Researchers</text></svg></div><div><p style="font-family:var(--serif);font-style:italic;font-size:1.6cqw;color:var(--ink);margin-bottom:1cqw">Within each review, everyone sees:</p><div style="display:flex;flex-direction:column;gap:.3cqw;padding:1.1cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.75cqw;color:var(--accent)">Improvements</h3><p class="t" style="font-size:1.4cqw">How the manuscript changed across versions.</p></div><div style="display:flex;flex-direction:column;gap:.3cqw;padding:1.1cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.75cqw;color:var(--accent)">Accomplished</h3><p class="t" style="font-size:1.4cqw">Which review points have been addressed.</p></div><div style="display:flex;flex-direction:column;gap:.3cqw;padding:1.1cqw 0;border-top:1px solid var(--line)"><h3 style="font-size:1.75cqw;color:var(--accent)">Remaining</h3><p class="t" style="font-size:1.4cqw">What has not been addressed yet.</p></div></div></div><p class="eq-note" style="font-size:1.9cqw;padding-top:1.4cqw">Review is how new research enters the scientific community.<span>ProReview helps authors, referees, and editors exchange ideas, reach consensus, and improve.</span></p></div><div class="s-foot"><span></span><span>08</span></div></div></div></section>
+<section class="slide" id="leannexus" aria-label="Slide 9 of 11" data-notes="Lastly, let us introduce LeanNexus, our verification engine.
+Recent advances in AI have enabled increasingly sophisticated formalization. LeanNexus aims to automatically transform research manuscripts into interpretable, verified graphs that represent the structure and correctness of their arguments.
+This process involves multiple steps, including interpreting statements, understanding their logical relationships, identifying dependencies, translating arguments into machine-verifiable code, and verifying the resulting code." style="background:#fdfcfb"><div class="dk"><div class="dslide"><div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div><h2><span>LeanNexus:</span> From Manuscript to Verified Research</h2><div class="sbody eqbody" style="gap:2.6cqw;margin-top:1cqw"><div style="position:relative; width:1664px; height:470px; flex:none">
+      <svg aria-label="LeanNexus workflow: manuscript, then interpret statements and contexts, understand logical and contextual relationships, model the logical graph, formalize in machine-verifiable code, verify the code, producing a verified graph. Steps 1 to 3 are modeling with specialized workflows, step 4 is formalization in machine-verifiable code, and step 5 is verification." width="1664" height="470" viewBox="0 0 1664 470" style="position:absolute; left:0; top:0"><defs><marker id="b6" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#592A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="M10 80H82L114 112V222H10Z" fill="#FDFCFB" stroke="#592A2E" stroke-width="2" stroke-linejoin="round"/><path d="M82 80V112H114" fill="none" stroke="#592A2E" stroke-width="2" stroke-linejoin="round"/><path d="M28 128H96" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M28 148H72" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M28 168H96" stroke="#592A2E" stroke-width="5" stroke-linecap="round"/><path d="M28 188H72" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M28 206H96" stroke="#CBC6C6" stroke-width="5" stroke-linecap="round"/><path d="M138 150H230" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M366 150H480" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M616 150H730" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M866 150H980" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M1116 150H1230" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><path d="M1366 150H1434" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" marker-end="url(#b6)"/><circle cx="300" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="550" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="800" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="1050" cy="150" r="56" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><circle cx="1300" cy="150" r="56" fill="#592A2E" stroke="#592A2E" stroke-width="2"/><path d="M1288.0 150.8l7.5 7.5l16.5 -16.5" fill="none" stroke="#F3F2F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1464 210L1494 150" stroke="#8F898A" stroke-width="2"/><path d="M1524 210L1494 150" stroke="#8F898A" stroke-width="2"/><path d="M1524 210L1614 150" stroke="#8F898A" stroke-width="2"/><path d="M1584 210L1614 150" stroke="#8F898A" stroke-width="2"/><path d="M1644 210L1614 150" stroke="#8F898A" stroke-width="2"/><path d="M1494 150L1554 90" stroke="#8F898A" stroke-width="2"/><path d="M1614 150L1554 90" stroke="#8F898A" stroke-width="2"/><circle cx="1554" cy="90" r="15" fill="#592A2E" stroke="#592A2E" stroke-width="2"/><path d="M1548.8 90.3l3.2 3.2l7.1 -7.1" fill="none" stroke="#F3F2F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1494" cy="150" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1489.9 150.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1614" cy="150" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1609.9 150.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1464" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1459.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1524" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1519.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1584" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1579.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1644" cy="210" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1639.9 210.3l2.6 2.6l5.7 -5.7" fill="none" stroke="#592A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M244 378V390H856V378" fill="none" stroke="#592A2E" stroke-width="1.6"/><path d="M1244 378V390H1356V378" fill="none" stroke="#592A2E" stroke-width="1.6"/><path d="M800 128L778 150" stroke="#592A2E" stroke-width="2"/><path d="M800 128L822 150" stroke="#592A2E" stroke-width="2"/><path d="M778 150L800 172" stroke="#592A2E" stroke-width="2"/><path d="M822 150L800 172" stroke="#592A2E" stroke-width="2"/><path d="M778 150L822 150" stroke="#592A2E" stroke-width="2"/><circle cx="800" cy="128" r="6" fill="#592A2E"/><circle cx="778" cy="150" r="6" fill="#592A2E"/><circle cx="822" cy="150" r="6" fill="#592A2E"/><circle cx="800" cy="172" r="6" fill="#592A2E"/><path d="M994 378V390H1106V378" fill="none" stroke="#592A2E" stroke-width="1.6"/><path d="M244 76V64H856V76" fill="none" stroke="#592A2E" stroke-width="1.6"/></svg><p style="position:absolute; left:244px; top:24px; width:612px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e; line-height:1">Specialized workflows</p><p style="position:absolute; left:244px; top:406px; width:612px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:21px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e; line-height:1">Modeling</p><p style="position:absolute; left:920px; top:406px; width:260px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:21px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e; line-height:1">Formalization</p><p style="position:absolute; left:1170px; top:406px; width:260px; text-align:center; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:21px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#592a2e; line-height:1">Verification</p>
+      <p style="position:absolute; left:240px; top:120px; width:120px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#592a2e">∀x</p><p style="position:absolute; left:490px; top:120px; width:120px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:56px; line-height:1; color:#592a2e">⇒</p><p style="position:absolute; left:990px; top:120px; width:120px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#592a2e">λ</p><p style="position:absolute; left:185px; top:226px; width:230px; text-align:center; font-family:'Source Serif 4', Georgia, serif; font-size:26px; line-height:1.3; color:#333234">Interpret statements and contexts</p><p style="position:absolute; left:435px; top:226px; width:230px; text-align:center; font-family:'Source Serif 4', Georgia, serif; font-size:26px; line-height:1.3; color:#333234">Understand logical and contextual relationships</p><p style="position:absolute; left:685px; top:226px; width:230px; text-align:center; font-family:'Source Serif 4', Georgia, serif; font-size:26px; line-height:1.3; color:#333234">Model the logical graph</p><p style="position:absolute; left:935px; top:226px; width:230px; text-align:center; font-family:'Source Serif 4', Georgia, serif; font-size:26px; line-height:1.3; color:#333234">Formalize in machine-verifiable code</p><p style="position:absolute; left:1185px; top:226px; width:230px; text-align:center; font-family:'Source Serif 4', Georgia, serif; font-size:26px; line-height:1.3; color:#333234">Verify the code</p><p style="position:absolute; left:0px; top:240px; width:200px; text-align:left; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1.1; color:#592a2e">Manuscript</p><p style="position:absolute; left:1454px; top:240px; width:210px; text-align:center; font-family:Newsreader, Georgia, serif; font-size:30px; font-style:italic; line-height:1.1; color:#592a2e">Verified graph</p>
+  </div><p class="eq-note" style="font-size:1.9cqw;padding-top:1.4cqw">Each step requires different capabilities,<span>so each has its own specialized context and workflow.</span></p></div><div class="s-foot"><span></span><span>09</span></div></div></div></section>
+<section class="slide" id="workflows" aria-label="Slide 10 of 11" data-notes="Each step requires different capabilities, so LeanNexus uses a customized automated workflow that combines specialized AI models and verification procedures, rather than relying on a fully agentic approach. For complex, long-context tasks, this structured design offers greater predictability and consistency.
+Our goal is not simply to formalize mathematical proofs, but to make mathematical reasoning more interpretable and accessible, supporting better scientific discovery." style="background:#fdfcfb"><div class="dk"><div class="dslide"><div class="s-bar"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><div class="tag">Guiding AI-assisted scientific discovery toward what matters</div></div><h2><span>LeanNexus:</span> A Structured Workflow, Not a Fully Agentic Approach</h2><div class="sbody eqbody" style="gap:2.6cqw;margin-top:1cqw"><div style="position:relative; width:1664px; height:410px; flex:none">
+      <svg aria-label="Comparison: a fully agentic approach takes a winding, unpredictable path; the LeanNexus structured workflow takes a straight path through five checked steps." width="1664" height="260" viewBox="0 20 1664 260" style="position:absolute; left:0; top:0"><path d="M40 150C160 0 300 280 220 190S100 60 340 70S510 300 420 240S370 30 560 90S704 220 744 150" fill="none" stroke="#8F898A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="40" cy="150" r="12" fill="#FDFCFB" stroke="#8F898A" stroke-width="2.4"/><circle cx="744" cy="150" r="12" fill="#8F898A"/><path d="M832 20V280" stroke="#CBC6C6" stroke-width="1"/><path d="M920 150H1624" stroke="#592A2E" stroke-width="2.4"/><circle cx="990" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M982.8 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1131" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1123.6 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1272" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1264.4 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1413" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1405.2 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1554" cy="150" r="22" fill="#FDFCFB" stroke="#592A2E" stroke-width="2"/><path d="M1546.0 150.5l4.8 4.8l10.4 -10.4" fill="none" stroke="#592A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="920" cy="150" r="12" fill="#FDFCFB" stroke="#592A2E" stroke-width="2.4"/><circle cx="1624" cy="150" r="12" fill="#592A2E"/></svg>
+      <p style="position:absolute; left:40px; top:262px; width:704px; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#6f696a">Fully agentic</p><p style="position:absolute; left:40px; top:332px; width:704px; font-family:'Source Serif 4', Georgia, serif; font-size:28px; line-height:1.4; color:#545052">One agent decides each next step on its own.</p><p style="position:absolute; left:920px; top:262px; width:704px; font-family:Newsreader, Georgia, serif; font-size:56px; font-style:italic; line-height:1; color:#592a2e">Structured workflow</p><p style="position:absolute; left:920px; top:332px; width:704px; font-family:'Source Serif 4', Georgia, serif; font-size:28px; line-height:1.4; color:#545052">Fixed steps and checks: more predictable and consistent on complex, long-context tasks.</p>
+  </div><p class="eq-note" style="font-size:1.9cqw;padding-top:1.4cqw">Humans decide what matters. AI and verification check how.<span>Together, a more traceable and verifiable research ecosystem.</span></p></div><div class="s-foot"><span></span><span>10</span></div></div></div></section>
+<section class="slide" id="closing" aria-label="Slide 11 of 11" data-notes="Together, these tools aim to bridge scientific understanding and technical verification, supporting more meaningful scientific discovery in the age of AI." style="background:#f3f2f1"><div class="dk"><div class="dslide hero thanks tone"><canvas class="contour" data-seed="41" data-t="8" aria-hidden="true"></canvas><div class="hero-top"><div class="lg"><span class="wm"><i>R</i>igoris<i>AI</i></span></div><a href="https://rigorisai.io" target="_blank" rel="noopener" style="font-family:Newsreader, Georgia, serif; font-size:32px; font-weight:400; letter-spacing:.3px; color:#545052; text-decoration:none; border-bottom:1px solid #cbc6c6; padding-bottom:4px">rigorisai.io</a></div><h1 style="font-size:6.2cqw">Thank you. Together, toward <i>Better Scientific Discovery.</i></h1></div></div></section>
+</div></main>
+<div id="notes" role="region" aria-label="Speaker notes"><b>Script</b><span id="notes-text"></span></div>
+<nav id="ui" aria-label="Slide controls">
+<button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<span id="count">1 / 11</span>
+<button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+<button id="nbtn" aria-label="Toggle script (N)" title="Script (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+<button id="fs" aria-label="Fullscreen (F)" title="Fullscreen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</nav>
+<script>
+(function(){
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],N=slides.length;
+const count=document.getElementById('count'),prog=document.getElementById('progress'),notes=document.getElementById('notes'),nt=document.getElementById('notes-text');
+let cur=0,scale=1;
+function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+scale+')';contours.forEach(c=>c.size())}
+function go(i,push){i=Math.max(0,Math.min(N-1,i));
+ slides.forEach((s,k)=>{const on=k===i;s.classList.toggle('active',on);s.querySelectorAll('.dslide').forEach(d=>d.classList.toggle('on',on));s.setAttribute('aria-hidden',on?'false':'true')});
+ cur=i;count.textContent=(i+1)+' / '+N;prog.style.width=((i+1)/N*100)+'%';nt.textContent=slides[i].dataset.notes||'';
+ const h='#'+slides[i].id;if(push!==false&&location.hash!==h)history.replaceState(null,'',h)}
+function fromHash(){const id=location.hash.slice(1),k=slides.findIndex(s=>s.id===id);go(k<0?0:k,false)}
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='f'||k==='F')toggleFs();else if(k==='n'||k==='N')notes.classList.toggle('on')});
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');document.getElementById('fs').onclick=toggleFs;
+function toggleFs(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+document.getElementById('viewport').addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth*0.3?cur+1:cur-1)});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?cur+1:cur-1);tx=null});
+let hideT;addEventListener('mousemove',()=>{document.body.classList.add('show-ui');clearTimeout(hideT);hideT=setTimeout(()=>document.body.classList.remove('show-ui'),2200)});
+addEventListener('hashchange',fromHash);
+/* contour backdrop (marching squares), ported from the RigorisAI hero */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function Contour(c){const x=c.getContext('2d'),w=1920,h=1080,seed=+c.dataset.seed,t0=+c.dataset.t,slide=c.closest('.slide');
+ const cell=Math.round(w/76),cols=Math.ceil(w/cell)+1,rows=Math.ceil(h/cell)+1,g=new Float32Array(cols*rows);let lo0=0,hi0=1,first=true;
+ function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+ const r=R(seed),B=[];for(let i=0;i<7;i++)B.push({x:0.22+r()*0.82,y:r(),a:(r()<0.3?-1:1)*(0.55+r()*0.85),s:0.10+r()*0.20,vx:(r()-.5)*0.035,vy:(r()-.5)*0.03,ph:r()*6.28});
+ function size(){const d=Math.min(2,(devicePixelRatio||1)*scale);c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);if(reduce)draw(0)}
+ function pos(b,T){return[(b.x+Math.sin(T*b.vx*3.4+b.ph)*0.16)*w,(b.y+Math.cos(T*b.vy*3.4+b.ph)*0.14)*h]}
+ function field(T){const P=B.map(b=>{const p=pos(b,T);return{x:p[0],y:p[1],a:b.a,s2:Math.pow(b.s*h,2)}});
+  const mx=w*(0.72+0.14*Math.cos(T*0.11)),my=h*(0.5+0.24*Math.sin(T*0.13)),ms2=Math.pow(h*0.13,2);let k=0,lo=1e9,hi=-1e9;
+  for(let j=0;j<rows;j++){const y=j*cell;for(let i=0;i<cols;i++,k++){const X=i*cell;let v=0;for(const b of P){const dx=X-b.x,dy=y-b.y;v+=b.a/(1+(dx*dx+dy*dy)/b.s2)}
+   const dx=X-mx,dy=y-my;v+=0.85/(1+(dx*dx+dy*dy)/ms2);g[k]=v;if(v<lo)lo=v;if(v>hi)hi=v}}
+  const sp=Math.max(hi-lo,0.001),tl=lo+sp*0.06,th=hi-sp*0.10;if(first){lo0=tl;hi0=th;first=false}else{lo0+=(tl-lo0)*0.08;hi0+=(th-hi0)*0.08}}
+ function iso(L){for(let j=0;j<rows-1;j++){for(let i=0;i<cols-1;i++){const k=j*cols+i,a=g[k],b=g[k+1],cc=g[k+cols+1],d=g[k+cols];let id=0;if(a>L)id|=8;if(b>L)id|=4;if(cc>L)id|=2;if(d>L)id|=1;
+  if(id===0||id===15)continue;const x0=i*cell,y0=j*cell,x1=x0+cell,y1=y0+cell;
+  const T_=()=>[x0+((L-a)/(b-a))*cell,y0],Rg=()=>[x1,y0+((L-b)/(cc-b))*cell],B_=()=>[x0+((L-d)/(cc-d))*cell,y1],Lf=()=>[x0,y0+((L-a)/(d-a))*cell];let s;
+  switch(id){case 1:case 14:s=[Lf(),B_()];break;case 2:case 13:s=[B_(),Rg()];break;case 3:case 12:s=[Lf(),Rg()];break;case 4:case 11:s=[T_(),Rg()];break;case 6:case 9:s=[T_(),B_()];break;case 7:case 8:s=[Lf(),T_()];break;
+   case 5:{const p=Lf(),q=T_(),u=B_(),v=Rg();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.moveTo(u[0],u[1]);x.lineTo(v[0],v[1]);continue}
+   case 10:{const p=Lf(),q=B_(),u=T_(),v=Rg();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.moveTo(u[0],u[1]);x.lineTo(v[0],v[1]);continue}}
+  x.moveTo(s[0][0],s[0][1]);x.lineTo(s[1][0],s[1][1])}}}
+ function draw(now){const T=now/1000+t0;x.clearRect(0,0,w,h);field(T);const hot=(T*0.34)%11,lw=1.4;x.lineCap='round';x.lineJoin='round';
+  for(let n=0;n<11;n++){const L=lo0+(n/10)*(hi0-lo0),dd=Math.abs(n-hot),near=Math.max(0,1-dd/1.35),on=near>0.35;
+   x.beginPath();iso(L);x.strokeStyle=on?'#592A2E':'#8F898A';x.lineWidth=on?(1.2+near*0.9)*lw:lw;x.globalAlpha=on?0.45+near*0.5:0.32;x.stroke()}
+  x.strokeStyle='#8F898A';x.lineWidth=lw;B.slice(0,3).forEach(b=>{const p=pos(b,T);x.globalAlpha=0.5;x.beginPath();x.moveTo(p[0]-6*lw,p[1]);x.lineTo(p[0]+6*lw,p[1]);x.moveTo(p[0],p[1]-6*lw);x.lineTo(p[0],p[1]+6*lw);x.stroke();
+   x.globalAlpha=0.28;x.beginPath();x.arc(p[0],p[1],10*lw,0,7);x.stroke()});
+  x.globalAlpha=1;const gr=x.createRadialGradient(w*0.3,h*0.5,0,w*0.3,h*0.5,w*0.62);gr.addColorStop(0,'rgba(243,242,241,0.94)');gr.addColorStop(0.45,'rgba(243,242,241,0.66)');gr.addColorStop(0.82,'rgba(243,242,241,0)');
+  x.fillStyle=gr;x.fillRect(0,0,w,h)}
+ function loop(now){if(slide.classList.contains('active')&&!document.hidden)draw(now);requestAnimationFrame(loop)}
+ if(!reduce)requestAnimationFrame(loop);
+ return{size}}
+const contours=[...document.querySelectorAll('canvas.contour')].map(Contour);
+addEventListener('resize',fit);fit();fromHash();
+document.body.classList.add('show-ui');hideT=setTimeout(()=>document.body.classList.remove('show-ui'),2500);
+})();
+</script>
+</body>
+</html>
